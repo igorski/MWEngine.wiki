@@ -6,7 +6,7 @@ AudioBuffer, Engine, Sequencer, AudioChannel and AudioEvent.
 
 _audiobuffer.h_
 
-An AudioBuffer is in essence what the whole shebang boils down to as it is the Object that contains the bytes that are written into the audio hardware. An AudioBuffer contains a snippet (or snippets when multichannel) of audio of variable length. Audio is represented as a list of floating point values in the -1 to 1 range. For the ringbuffer that is used by the render thread (see Engine) the buffer size should be as short as is feasible to ensure low latency response, while it is also possible to have a single AudioBuffer that contains audio that lasts for minutes, hours (or rather for as long you can supply it with RAM).
+An AudioBuffer is in essence what the whole shebang boils down to (!) as it is the object that contains the bytes that are written into the audio hardware. An AudioBuffer contains a snippet (or snippets when multichannel) of audio of variable length. Audio is represented as a list of floating point values in the -1.0 to 1.0 range. For the ringbuffer that is used by the render thread (see Engine) the buffer size should be as short as is feasible to ensure low latency response, while it is also possible to have a single AudioBuffer that contains audio that lasts for minutes, hours (or rather for as long you can supply it with RAM).
 
 An AudioBuffer describes the amount of channels it contains and the size of the buffer (which is equal for all channels within the buffer). It supplies methods to retrieve individual channels from the buffer, as well as convenience methods to clone and merge buffer contents.
 
