@@ -4,15 +4,15 @@ The main MWEngine configuration is described in _global.h_ first up there is the
 
 The other configuration values you can edit at runtime, but note that the render thread must be restarted when changing these. These configurations are :
 
-namespace audio_engine
-{
-    const int INPUT_CHANNELS  = 1;
-    const int OUTPUT_CHANNELS = 1;
-    const bool USE_CACHING    = false; 
+    namespace audio_engine
+    {
+        const int INPUT_CHANNELS  = 1;
+        const int OUTPUT_CHANNELS = 1;
+        const bool USE_CACHING    = false; 
 
-    extern int SAMPLE_RATE;
-    extern int BUFFER_SIZE;
-}
+        extern int SAMPLE_RATE;
+        extern int BUFFER_SIZE;
+    }
 
 _INPUT_CHANNELS_ describe how many input we can use for recording audio, this is likely to be 0 (if you don't require audio recording) or 1 (to use the internal microphone of the Android device) in most applications.
 
