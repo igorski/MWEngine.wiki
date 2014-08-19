@@ -2,7 +2,7 @@ While mobile devices are getting more and more powerful with increased memory si
 
 ## object pooling
 
-Pre-initialize objects whose initialization is expensive and keep them ready in a pool. If a object is required, it is retrieved from the pool and its properties updated accordingly to fit the new usage context. After the object usage has run its course, it is returned to the pool instead of destroyed. On the Java side of things, this is especially convenient as it avoids the hit of the garbage collector, though in MikroWave Java is only used for rendering the graphics and application logic, not for audio output.
+Pre-initialize objects whose initialization is expensive and keep them ready in a pool. If a object is required, it is retrieved from the pool and its properties updated accordingly to fit the new usage context. After the object usage has run its course, it is returned to the pool instead of destroyed. On the Java side of things, this is especially convenient as it avoids the hit of the garbage collector, though for the MWEngine this wouldn't apply to the audio rendering which runs outside the Dalvik VM.
 
 ## caching
 
