@@ -51,7 +51,7 @@ _native_audio_engine.h_
 
 The engine contains actually very little logic and it brain that binds together all of the above actors into a coherent, musical story :)
 
-It runs the output process which continually enqueues an AudioBuffer inside a ring buffer ( enqueuing and dequeuing the same two buffers after each other ) which in turn is fed into the audio hardware for audible output. Each cycle of this thread is executed after the currently enqueued buffer has been dequeued after the former buffer has finished playing. Each cycle writes only the amount of samples available to a single buffer, which should be as small as feasible ( in essence we're writing the audio for the buffer which playback lies _in the future_ ).
+It runs the output process which continually enqueues an AudioBuffer inside a ring buffer ( enqueuing and dequeuing the same two buffers after each other ) which in turn is fed into the audio hardware for audible output. Each cycle of this thread is executed after the currently enqueued buffer has been dequeued after the former buffer has finished playing. Each cycle writes only the amount of samples available to a single buffer, which should be as small as feasible ( in essence we're writing the audio for the buffer whose playback lies _in the future_ ).
 
 The engine has no rendering logic ( as in: synthesis or signal processing ) apart from that it mixes all the available AudioChannels into a single output. In other words : the engine is only reading channel buffers and writing into a single output AudioBuffer ( i.e. the "master"-strip on a mixer ). What the render process looks like in detail is as follows:
 
