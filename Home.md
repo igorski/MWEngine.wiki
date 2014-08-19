@@ -7,6 +7,7 @@ In this wiki, the API for the MWEngine and related objects is exposed and additi
 
 ### API overview:
 
-* [MWEngine's "Core actors"](https://github.com/igorski/MWEngine/wiki/MWEngine-%22core-actors%22)
+* [Understanding MWEngine's "Core actors"](https://github.com/igorski/MWEngine/wiki/MWEngine-%22core-actors%22)
+* [Configuration and initialization](https://github.com/igorski/MWEngine/wiki/Configuration-and-initialization)
 
-TODO : write pages on processors / classes of note, etc.
+TODO : write pages on Sequencer API / JNI / processors / classes of note, etc.
