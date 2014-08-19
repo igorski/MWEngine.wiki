@@ -18,6 +18,8 @@ The engine contains actually very little logic. It starts the output process whi
 
 ## Sequencer
 
+_sequencer.h_
+
 Each request "steps" the sequencer position ( you can see it as "playback head" ) by the buffer size. Rather than relying on timers ( DON'T! ), sequences are calculated at the buffer level.
 
 To elaborate in musical terms : say we're looping a single measure at 120 beats per minute in 4/4 time. There are 4 beats per measure, so the entire measure lasts for 4 beats / ( 120 beats per minute / 60 seconds ) = 2 seconds.
@@ -31,9 +33,13 @@ The sequencers job is to return each sequenced instrument ( represented by an Au
 
 ## AudioChannel 
 
+_audiochannel.h_
+
 An AudioChannel can be thought of as a track on a mixer. In MWEngine each channel can represent an instrument, either a synthesizer, or a drummachine or sequenced sample player, etc. The AudioChannel holds a vector of AudioEvents which represent musical notes at a given pitch and time. The channel also contains mixer properties ( for instance panning position and output volume ) as well as a processing chain. The processing chain contains effects processors ( let's say oscillated filters or delays for echo-generation, etc. ) which apply to the instrument. When queried by the engine, all AudioEvents that are made elligible for output by the sequencer are written into a single AudioBuffer ( the channel-strip on a mixer ), to which the processors apply their process in series. This AudioBuffer is then written by the engine into the combined, single output (i.e. the current AudioBuffer that will be enqueued into the ring buffer for output).
 
 ## AudioEvent
+
+_baseaudioevent.h_, _sampleevent.h_, _synthevent.h_
 
 Basically a musical instruction for the instrument it corresponds to. An AudioEvent contains :
 
