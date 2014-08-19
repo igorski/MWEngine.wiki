@@ -34,7 +34,7 @@ Certain events are also cacheable ( see the optimization section ) and contain t
 
 _sequencer.h_
 
-Each request "steps" the sequencer position ( you can see it as "playback head" ) by the buffer size. Rather than relying on timers ( DON'T! ), sequences are calculated at the buffer level.
+Each request "steps" the sequencer position ( you can think of it as a "playback head" ) by the buffer size. Rather than relying on timers ( DON'T! ), sequences are calculated at the buffer level.
 
 To elaborate in musical terms : say we're looping a single measure at 120 beats per minute in 4/4 time. There are 4 beats per measure, so the entire measure lasts for 4 beats / ( 120 beats per minute / 60 seconds ) = 2 seconds.
 
@@ -43,7 +43,7 @@ The amount of samples for a single measure is : round(( 44100 Hz * 60 seconds ) 
 
 For the sake of argument, let's say that after 10 steps and using a buffer size of 512 samples, the sequencer position is at 5120 samples. The current sequencer-step is looking to gather AudioEvents that are audible in the 5120 - 5632 range of the current measure. Just to return to a musical context : the second sixteenth note of the measure starts at 5512 samples.
 
-The sequencers job is to return each sequenced instrument ( represented by an AudioChannel ) as well as the calculated buffer range to the engine, so it can output the AudioEvents that are elligible for playing. If the step exceeds the end position of the available ( or looping ) measure(s), the sequencer begins counting from the first available position for the current loop. ( i.e. after 172 steps the sequencer will request the 88064 - 88576 range, which exceeds the maximum end position of 88199 by 377 samples. When looping, this means the sequencer performs a request for the 88064 - 88199 range and an additional request for the 0 - 377 range for seamless audio. The new sequencer position is now 377.
+The sequencers job is to return each sequenced instrument ( represented by an AudioChannel ) as well as the calculated buffer range to the engine, so it can output the AudioEvents that are elligible for playing. If the step exceeds the end position of the available ( or looping ) measure(s), the sequencer begins counting from the first available position for the current loop. ( i.e. after 172 steps the sequencer will request the 88064 - 88576 range, which exceeds the maximum end position of 88199 by 377 samples. When looping, this means the sequencer performs a request for the 88064 - 88199 range and an additional request for the 0 - 377 range for seamless audio. The new sequencer / "playback head" position is now 377.
 
 ## Engine
 
