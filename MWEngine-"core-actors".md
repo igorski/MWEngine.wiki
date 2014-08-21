@@ -1,12 +1,12 @@
 The important "actors" for getting sequenced audio out of MWEngine are just these five:
 
-**AudioBuffer**, **AudioChannel**, **AudioEvent**, **Sequencer** and **Engine**.
+**AudioBuffer**, **AudioChannel**, **AudioEvent**, **Sequencer** and **AudioEngine**.
 
 ## AudioBuffer
 
 _audiobuffer.h_
 
-An AudioBuffer is in essence what the whole shebang boils down to (!) as it is the object that contains the bytes that are written into the audio hardware. An AudioBuffer contains a snippet (or snippets when multichannel) of audio of variable length. Audio is represented as a list of floating point values in the -1.0 to 1.0 range. For the ringbuffer that is used by the render thread (see Engine) the buffer size should be as small as is feasible to ensure low latency response, while it is also possible to have a single AudioBuffer that contains audio that lasts for seconds /minutes / hours (or rather for as long you can supply it with RAM at the requested sample rate).
+An AudioBuffer is in essence what the whole shebang boils down to (!) as it is the object that contains the bytes that are written into the audio hardware. An AudioBuffer contains a snippet (or snippets when multichannel) of audio of variable length. Audio is represented as a list of floating point values in the -1.0 to 1.0 range. For the ringbuffer that is used by the render thread (see AudioEngine) the buffer size should be as small as is feasible to ensure low latency response, while it is also possible to have a single AudioBuffer that contains audio that lasts for seconds /minutes / hours (or rather for as long you can supply it with RAM at the requested sample rate).
 
 An AudioBuffer describes the amount of channels it contains and the size of the buffer (which is equal for all channels within the buffer). It supplies methods to retrieve individual channels from the buffer, as well as convenience methods to clone and merge buffer contents.
 
@@ -14,7 +14,7 @@ An AudioBuffer describes the amount of channels it contains and the size of the 
 
 _audiochannel.h_
 
-An AudioChannel can be thought of as a track on a mixer. In MWEngine each channel can represent an instrument, either a synthesizer, or a drummachine or sequenced sample player, etc. The AudioChannel holds a vector of AudioEvents which represent musical notes at a given pitch and time. The channel also contains mixer properties (for instance: panning position and output volume) as well as a processing chain. The processing chain contains effects processors (let's say oscillated filters or delays for echo-generation, etc.) which apply to the instrument. When queried by the engine, all AudioEvents that are made elligible for output by the sequencer are written into a single AudioBuffer, to which the processors apply their process in series (see _Engine_).
+An AudioChannel can be thought of as a track on a mixer. In MWEngine each channel can represent an instrument, either a synthesizer, or a drummachine or sequenced sample player, etc. The AudioChannel holds a vector of AudioEvents which represent musical notes at a given pitch and time. The channel also contains mixer properties (for instance: panning position and output volume) as well as a processing chain. The processing chain contains effects processors (let's say oscillated filters or delays for echo-generation, etc.) which apply to the instrument. When queried by the engine, all AudioEvents that are made elligible for output by the sequencer are written into a single AudioBuffer, to which the processors apply their process in series (see _ AudioEngine_).
 
 ## AudioEvent
 
@@ -47,9 +47,9 @@ The sequencers job is to return each sequenced instrument (represented by an Aud
 
 ## Engine
 
-_native_audio_engine.h_
+_audioengine.h_
 
-The engine contains actually very little logic and is the brain that binds together all of the above actors into a coherent, musical story :)
+The AudioEngine contains actually very little logic and is the brain that binds together all of the above actors into a coherent, musical story :)
 
 It runs the output process which continually enqueues an AudioBuffer inside a ring buffer (enqueuing and dequeuing the same two buffers after each other) which in turn is fed into the audio hardware for audible output. Each cycle of this thread is executed after the currently enqueued buffer has been dequeued after the former buffer has finished playing. Each cycle writes only the amount of samples available to a single buffer, which should be as small as feasible (in essence we're writing the audio for the buffer whose playback lies _in the future_).
 
