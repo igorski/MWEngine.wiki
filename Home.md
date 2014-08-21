@@ -9,5 +9,6 @@ In this wiki, the API for the MWEngine and related objects is exposed and additi
 
 * [Understanding MWEngine's "Core actors"](https://github.com/igorski/MWEngine/wiki/MWEngine-%22core-actors%22)
 * [Configuration and initialization](https://github.com/igorski/MWEngine/wiki/Configuration-and-initialization)
+* [Configuring for two-way JNI communication](https://github.com/igorski/MWEngine/wiki/Configuring-for-two-way-JNI-communication)
 
 TODO : write pages on Sequencer API / JNI / processors / classes of note, etc.
