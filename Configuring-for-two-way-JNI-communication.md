@@ -25,7 +25,7 @@ So onto:
 
 ## Configuring the build for different scenarios
 
-h3. Scenario 1. "So I can run high performance native code with Java ? Yes please!"
+### Scenario 1. "So I can run high performance native code with Java ? Yes please!"
 
 Excellent. To ensure the *JavaBridge* is available, firstly make sure the following compiler directive is present in _global.h_ :
 
@@ -46,10 +46,10 @@ And finally add the following file into the makefile _Android.mk_ :
 
 which ensures the **JavaBridge** is part of the compiled library. Note that by not adding the _javabridge.h_ file to the _mwengine.i_-file the JavaBridge is not accessible from Java (and it shouldn't!). The Java side merely needs to ensure that it has public (static) methods available for the native layer to call (and that these are mapped in _javabridge.h_). 
 
-h5. ProGuard
+#### ProGuard
 
 When obfuscating and minimizing the Java code for a production build, keep in mind that the methods callable from the native layer should NOT be removed NOR renamed. The _javabridge.h_ requires a specific signature for the Java side of things, otherwise communications will fail (!).
 
-h3. Scenario 2. "I will be using the MWEngine solely from C++"
+### Scenario 2. "I will be using the MWEngine solely from C++"
 
 And why not? In _global.h_ simply make sure **USE_JNI** isn't defined and update the build shell script to omit using SWIG for a pure native library.
