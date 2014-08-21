@@ -45,7 +45,7 @@ For the sake of argument, let's say that after 10 steps and using a buffer size 
 
 The sequencers job is to return each sequenced instrument (represented by an AudioChannel) as well as the calculated buffer range to the engine, so it can output the AudioEvents that are elligible for playing. If the step exceeds the end position of the available (or looping) measure(s), the sequencer begins counting from the first available position for the current loop. For instance: after 172 steps the sequencer will request the 88064 - 88576 range, which exceeds the maximum end position of 88199 by 377 samples. When looping, this means the sequencer performs a request for the 88064 - 88199 range and an additional request for the 0 - 377 range for seamless audio. The new sequencer / "playback head" position is now at 377.
 
-## Engine
+## AudioEngine
 
 _audioengine.h_
 
