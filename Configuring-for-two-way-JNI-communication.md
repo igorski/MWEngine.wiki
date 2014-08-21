@@ -27,20 +27,20 @@ So onto:
 
 h3. Scenario 1. "So I can run high performance native code with Java ? Yes please!"
 
-Excellent. To ensure the *JavaBridge* is available, make sure the following compiler directive is present in _global.h_ :
+Excellent. To ensure the *JavaBridge* is available, firstly make sure the following compiler directive is present in _global.h_ :
 
     #define USE_JNI
 
-This will add some JNI specific operations to the AudioEngine and the Observer so it automatically broadcasts the default set of messages (to the *NativeAudioRenderer* Java class, which is a standard part of the MWEngine library and defined in _javabridge.h_ as the mediating class).
+...to add some JNI specific operations to the AudioEngine and the Observer so they automatically broadcast the default messages (to the *NativeAudioRenderer* Java class - which is a standard part of the MWEngine library and by default defined in _javabridge.h_ as the mediating class -).
 
-However, you must make sure that _mwengine.i_ (the descriptor file that tells SWIG which native classes to make available to JNI) contains the following include:
+Secondly, you must make sure that _mwengine.i_ (the descriptor file that tells SWIG which native classes to make available to JNI) contains the following includes:
 
     #include "javabridge_api.h"
     %include "javabridge_api.h"
 
 which is a header file that contains methods to manipulate the AudioEngine's thread via proxy (the reason for this is that the proxied method allows us to grab a reference to the Java VM (and the calling Java object, which by default is the mediating class *NativeAudioRenderer*) prior to starting the method of the same name in the AudioEngine. This allows us to update the reference to the Java environment to overcome concurrency errors when the Java environment is threading.
 
-The other additional step is to add the following file into the makefile _Android.mk_ :
+And finally add the following file into the makefile _Android.mk_ :
 
     javabridge.cpp \
 
