@@ -47,22 +47,22 @@ And finally add the following file into the makefile _Android.mk_ :
 
 which ensures the **JavaBridge** is part of the compiled library. Note that by not adding the _javabridge.h_ file to the _mwengine.i_-file the JavaBridge is not accessible from Java (and it shouldn't!). The Java side merely needs to ensure that it has public (static) methods available for the native layer to call (and that these are mapped in _javabridge.h_).
 
-#### On garbage collection
+#### A note on garbage collection
 
-Whenever you construct a native Object in Java, keep in mind that the garbage collector is keeping an eye on the reference! If the reference to an Object in Java is broken, it is eligible for garbage collection. Prior to garbage collection Java will finalize the Object and then clear memory. In SWIG this finalization process will also invoke the C++ destructor. As such, be sure that both layers are aware that the object being finalized shouldn't be used anymore!
+Whenever you construct a native object in Java, keep in mind that the garbage collector is keeping an eye on the reference! If the reference to an object in Java is broken, it is eligible for garbage collection. Prior to disposal of the object, the garbage collector will finalize the object and then clear memory. In SWIG this finalization process will also invoke the C++ destructor. As such, be aware that for both layers the object that is about to be finalized isn't in actually _use_ anymore!
 
 Consider this example:
 
     _synthesizer = new SynthInstrument();
     synthesizer.getProcessingChain().addProcessor( new Delay( 250f, 2000f, .35f, .5f, 1 ));
 
-Here we have a reference to a member variable _synthesizer_ which we here construct as a new instance of _SynthInstrument_. We then create a new _Delay_-module inline and add it to the synthesizers processing chain.
+Here we have a reference to a member variable _synthesizer_ which we construct as a new instance of _SynthInstrument_. We then create a new _Delay_-module inline and add it to the synthesizers processing chain.
 
-The Delay now exists in the native layer and as it is part of a processing chain, it is in use by the engine to render the AudioChannel the SynthInstrument belongs to. However if the body of the Java function that holds above declaration exits, the reference to Delay is lost and it will be picked up by the Garbage Collector whenever its next cycle is scheduled. If it is finalized by the garbage collector, the audio engine is unaware of this and still has a reference to a *BaseProcessor* (the Delay) inside the Audiochannels ProcessingChain. When it tries to applies the processor to the channel it will cause a crash as the processor points to deleted memory.
+The Delay now exists in the native layer and as it is part of a processing chain, so it is in use by the engine to render the output of the AudioChannel the SynthInstrument belongs to. However: if the body of the Java function that holds above declarations exits, the reference to Delay is lost and it will be picked up by the garbage collector whenever its next cycle is scheduled. When it is finalized by the garbage collector, the audio engine is unaware of this and it still has a reference to a *BaseProcessor* (the Delay) inside the Audiochannels ProcessingChain. When it tries to apply the processor to the channel it will cause a crash as the ProcessingChain now points to deleted memory.
 
-As such, hold a strong reference to these modules that are constructed on the Java side, and when disposing of them, also take the necessary steps to dispose of them in the audio engine. For the above example, invoke:
+As such, hold a strong reference to these modules that are constructed on the Java side, and when disposing of them, also take the necessary steps to dispose of them in the audio engine. For the above example, simply create a member variable for the Delay and once you decide it is of no use anymore, invoke:
 
-    synthesizer.getProcessingChain().removeProcessor( referenceToDelay );
+    synthesizer.getProcessingChain().removeProcessor( _referenceToDelay );
 
 prior to nullifying the actual _referenceToDelay_-Object.
 
