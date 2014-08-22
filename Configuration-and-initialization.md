@@ -4,7 +4,7 @@ The main MWEngine configuration is described in _global.h_ first up there is the
 
 The other configuration values you can edit at runtime, but note that the render thread must be restarted when changing these. These configurations are :
 
-    namespace audio_engine
+    namespace AudioEngineProps
     {
         const int INPUT_CHANNELS  = 1;
         const int OUTPUT_CHANNELS = 1;
