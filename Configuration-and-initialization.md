@@ -7,7 +7,7 @@ The other configuration values you can edit at runtime, but note that the render
     namespace AudioEngineProps
     {
         const int INPUT_CHANNELS  = 1;
-        const int OUTPUT_CHANNELS = 1;
+        const int OUTPUT_CHANNELS = 2;
         const bool USE_CACHING    = false; 
 
         extern int SAMPLE_RATE;
