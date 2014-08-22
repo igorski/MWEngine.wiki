@@ -15,11 +15,12 @@ And quickly create an environment like so:
 
     SynthInstrument synthesizer = new SynthInstrument();
     synthesizer.setWaveform( 2 );
-    synthesizer.getProcessingChain().addProcessor( new Delay( 250f, 2000f, .35f, .5f, 1 ));
+    Delay delay = new Delay( 250f, 2000f, .35f, .5f, 1 );
+    synthesizer.getProcessingChain().addProcessor( delay );
 
 ...continuing to add AudioEvents, start the sequencer, etc. etc.
 
-It is however desirable that you can also receive messages from the engine from the native layer (for instance: to follow changes in the sequencers playback position so you can change the state of a progress bar, to create custom notifications, etc.). MWEngine can do this task using the *JavaBridge*. The engine contains some default messages that are broadcast (on step position update, a change in recording status, to request an error callback on initialization failure, etc.) to the static *Observer*-class. If you choose to use JNI in your build, this class already has some default methods that broadcast messages via JNI onto the a Java class that acts as a mediator between the Java layer and the native layer.
+It is however desirable that you can also receive messages from the engine from the native layer (for instance: to follow changes in the sequencers playback position so you can change the state of a progress bar, to create custom notifications, etc.). MWEngine can do this task using the *JavaBridge*. The engine contains some default messages that are broadcast (on step position update, a change in recording status, to request an error callback on initialization failure, etc.) to the static *Observer*-class. If you choose to use JNI in your build, this class already has some default methods that broadcast messages via JNI onto the Java class that acts as the mediator between the Java layer and the native layer.
 
 So onto:
 
@@ -44,7 +45,26 @@ And finally add the following file into the makefile _Android.mk_ :
 
     javabridge.cpp \
 
-which ensures the **JavaBridge** is part of the compiled library. Note that by not adding the _javabridge.h_ file to the _mwengine.i_-file the JavaBridge is not accessible from Java (and it shouldn't!). The Java side merely needs to ensure that it has public (static) methods available for the native layer to call (and that these are mapped in _javabridge.h_). 
+which ensures the **JavaBridge** is part of the compiled library. Note that by not adding the _javabridge.h_ file to the _mwengine.i_-file the JavaBridge is not accessible from Java (and it shouldn't!). The Java side merely needs to ensure that it has public (static) methods available for the native layer to call (and that these are mapped in _javabridge.h_).
+
+#### On garbage collection
+
+Whenever you construct a native Object in Java, keep in mind that the garbage collector is keeping an eye on the reference! If the reference to an Object in Java is broken, it is eligible for garbage collection. Prior to garbage collection Java will finalize the Object and then clear memory. In SWIG this finalization process will also invoke the C++ destructor. As such, be sure that both layers are aware that the object being finalized shouldn't be used anymore!
+
+Consider this example:
+
+    _synthesizer = new SynthInstrument();
+    synthesizer.getProcessingChain().addProcessor( new Delay( 250f, 2000f, .35f, .5f, 1 ));
+
+Here we have a reference to a member variable _synthesizer_ which we here construct as a new instance of _SynthInstrument_. We then create a new _Delay_-module inline and add it to the synthesizers processing chain.
+
+The Delay now exists in the native layer and as it is part of a processing chain, it is in use by the engine to render the AudioChannel the SynthInstrument belongs to. However if the body of the Java function that holds above declaration exits, the reference to Delay is lost and it will be picked up by the Garbage Collector whenever its next cycle is scheduled. If it is finalized by the garbage collector, the audio engine is unaware of this and still has a reference to a *BaseProcessor* (the Delay) inside the Audiochannels ProcessingChain. When it tries to applies the processor to the channel it will cause a crash as the processor points to deleted memory.
+
+As such, hold a strong reference to these modules that are constructed on the Java side, and when disposing of them, also take the necessary steps to dispose of them in the audio engine. For the above example, invoke:
+
+    synthesizer.getProcessingChain().removeProcessor( referenceToDelay );
+
+prior to nullifying the actual _referenceToDelay_-Object.
 
 #### ProGuard
 
