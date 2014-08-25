@@ -62,7 +62,7 @@ The Delay now exists in the native layer and as it is part of a processing chain
 
 As such, hold a strong reference to these modules that are constructed on the Java side, and when disposing of them, also take the necessary steps to dispose of them in the audio engine. For the above example, simply create a member variable for the Delay and once you decide it is of no use anymore, invoke:
 
-    synthesizer.getProcessingChain().removeProcessor( _referenceToDelay );
+    _synthesizer.getProcessingChain().removeProcessor( _referenceToDelay );
 
 prior to nullifying the actual _referenceToDelay_-Object.
 
