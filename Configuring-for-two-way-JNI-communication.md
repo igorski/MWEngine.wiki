@@ -20,7 +20,7 @@ And quickly create an environment like so:
 
 ...continuing to add AudioEvents, start the sequencer, etc. etc.
 
-It is however desirable that you can also receive messages from the engine from the native layer (for instance: to follow changes in the sequencers playback position so you can change the state of a progress bar, to create custom notifications, etc.). MWEngine can do this task using the *JavaBridge*. The engine contains some default messages that are broadcast (on step position update, a change in recording status, to request an error callback on initialization failure, etc.) to the static *Observer*-class. If you choose to use JNI in your build, this class already has some default methods that broadcast messages via JNI onto the Java class that acts as the mediator between the Java layer and the native layer.
+It is however desirable that you can also receive messages from the engine in the native layer (for instance: to follow changes in the sequencers playback position so you can change the state of a progress bar / create custom notifications, etc.). MWEngine can do this task using the *JavaBridge* (_javabridge.h_). The engine by default contains some messages that are broadcast on step position update, a change in recording status, to request an error callback on initialization failure, etc., to the static *Observer*-class (_observer.h_). If you choose to use JNI in your build, this class already has some default methods that broadcast messages via JNI onto the Java class that acts as the mediator between the Java layer and the native layer, by default the static _nl.igorski.lib.audio.NativeAudioRenderer_-class.
 
 So onto:
 
