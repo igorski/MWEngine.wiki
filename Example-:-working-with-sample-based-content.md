@@ -20,7 +20,7 @@ Is the base class for all AudioEvents which differs from the _BaseAudioEvent_ in
 
 Let's keep the drum machine example in mind and let's say we'd like to create a _SampleEvent_ that should sound the snare sample. We simply retrieve the snare sample from the SampleManager by using it's unique identifier and set is as the source for the SampleEvent, like so:
 
-    SampleEvent snareEvent = new SampleEvent();
+    SampleEvent* snareEvent = new SampleEvent();
     snareEvent->setSample( SampleManager->getSample( "snare" ));
 
 ### Creating a sequenced sample based pattern
