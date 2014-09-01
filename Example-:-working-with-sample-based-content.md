@@ -1,6 +1,6 @@
 This page looks into a practical example in sequencing sample based content using nothing but the MWEngine's core library. You can easily extend the core classes for creating your custom glitchy triggers, or to create an element of randomness (i.e. randomly choosing between different sample types to avoid a static sounding retrigger, for instance: different snares).
 
-The examples are written using C++ syntax, however if you wish to use these classes using JNI, simply exchange the _->_'s with dots. ;)
+The examples are written using C++ syntax, however if you wish to use these classes using JNI, simply exchange all pointer operators (such as the _->_'s with dots, and remove the _*_'s ;-) )
 
 ### SampleManager
 
