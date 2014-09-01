@@ -14,4 +14,8 @@ In this wiki, the API for the MWEngine and related objects is exposed and additi
 
 * [Understanding MWEngine's "Core actors"](https://github.com/igorski/MWEngine/wiki/MWEngine-%22core-actors%22)
 
+### Usage examples:
+
+* [Example : Working with sample-based content](https://github.com/igorski/MWEngine/wiki/Example-:-working-with-sample-based-content)
+
 TODO : write pages on Sequencer API / processors / classes of note, etc.
