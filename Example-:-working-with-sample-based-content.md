@@ -29,7 +29,7 @@ In order to play sequenced samples, you need a _SampleInstrument_. It is basical
 
 In this example we're going to assume you'll be making a single SampleInstrument, so it's index in the sequencers SampleInstrument-list will be 0.
 
-Going back to the SampleEvent we created for the snare sound, we make it audible by adding it to this newly created SampleInstrument:
+Going back to the SampleEvent we created for the snare sound, we make it audible by adding it to this newly created SampleInstrument (which, as we previously stated, is present at index 0 in the sequencers instrument list):
 
      snareEvent.addToSequencer( 0 );
 
