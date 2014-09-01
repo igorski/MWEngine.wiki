@@ -16,6 +16,8 @@ In this wiki, the API for the MWEngine and related objects is exposed and additi
 
 ### Usage examples:
 
+The example code is written in Java, assuming exposal of the MWEngine through JNI. For those interested in using the MWEngine solely through C++, the same methods and properties will hold up, just remember to use pointer operators where applicable ;)
+
 * [Example : Working with sample-based content](https://github.com/igorski/MWEngine/wiki/Example-:-working-with-sample-based-content)
 
 TODO : write pages on Sequencer API / processors / classes of note, etc.
