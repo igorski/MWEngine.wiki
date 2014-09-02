@@ -39,8 +39,8 @@ and the second event:
 
 The actual render loop (in *AudioEngine*) keeps an eye on the *Sequencer*s "playback position" to determine which events are to be rendered in the current buffer rendering iteration.
 
-If for instance the buffer size is defined as 512 samples per buffer, the second event in this example (that starts at offset 44100), will be rendered on the 86th iteration of the loop. To be precise : the "playback position" on this iteration will start at 44032 samples (and end at 44544), this means that for this event (buffer size 512 - ( start offset 44100 - playback position 44032 )) = 444 samples will be written.
+If for instance the buffer size is defined as 512 samples per buffer, the second event in this example (that starts at offset 44100), will be rendered on the 86th iteration of the loop. To be precise : the "playback position" on this iteration will start at 44032 samples (and end at 44544), this means that for this event (buffer size 512 - ( start offset 44100 - playback position 44032 )) = 444 samples will be written during this iteration.
 
-A further (event length 11025 - 444) = 10581 samples will be written until the 108th iteration of the rendering iteration (where the Sequencer will have reached "playback position" 55296).
+A further (event length 11025 - 444) = 10581 samples will be written until the 108th iteration of the render loop (when the Sequencer will reach "playback position" 55296, 171 samples after the last sample of the event has been written into the output buffer).
 
 As you can see we're dealing with large numbers (and this is just for a single measure!) and endless iterations of the render loop. Luckily, the convenience math mentioned above and *BufferUtility*-class will ensure you don't need to _consciously_ think about these figures when using the basic MWEngine classes to create an application.
