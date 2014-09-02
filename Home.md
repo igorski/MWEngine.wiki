@@ -2,7 +2,10 @@ Welcome to the MWEngine wiki!
 
 In this wiki, the API for the MWEngine and related objects is exposed and additionally we delve into some use cases showing real world usage of this library.
 
+### A musical audio engine for Android:
+
 * [Understanding Android audio towards achieving low-latency response](https://github.com/igorski/MWEngine/wiki/Understanding-Android-audio-towards-achieving-low-latency-response)
+* [Timing audio "events" in a musical context](https://github.com/igorski/MWEngine/wiki/Timing-audio-%22events%22-in-a-musical-context)
 * [Optimizing CPU and memory usage](https://github.com/igorski/MWEngine/wiki/Optimizing-CPU-and-memory-usage)
 
 ### MWEngine setup:
