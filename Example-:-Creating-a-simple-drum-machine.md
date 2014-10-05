@@ -6,7 +6,7 @@ For all explanations on this page, we'll assume we're working with a sample rate
 
 If you desire more precision (such as for working with 64th notes, you can change this number accordingly).
 
-When working with the engine from Java using JNI, all calls to SequencerAPI can be made in the _NativeAudioRenderer_-class. When working directly from C++ you have to construct an instance of _SequencerAPI_ (the reason for its omission in the Java approach is the NativeAudioRenderer doubles as a sequencer wrapper). The other examples might show C++ code using pointer logic, but just replace all occurances of _->_ with a dot and you should have your instant translation right there ;)
+When working with the engine from Java using JNI, all calls to SequencerAPI can be made in the _NativeAudioRenderer_-class. When working directly from C++ you have to construct an instance of _SequencerAPI_ (the reason for its omission in the Java approach is the NativeAudioRenderer doubles as a sequencer wrapper). The other examples might show C++ code using pointer logic, but just replace all occurances of _->_ with a dot, and remove all instances of _*_ and you should have your instant translation right there ;)
 
 This example also assumes you're familiar with [loading audio content into the SampleManager.](https://github.com/igorski/MWEngine/wiki/Example-:-working-with-sample-based-content).
 
@@ -26,7 +26,7 @@ C++ code using _SequencerAPI_ :
 
 What has happened now is that the engine's Sequencer will adjust its tempo to 100 BPM at the time signature of 4/4 upon the next iteration of the render loop (in case the engine hasn't been running yet, you can use its "setTempoNow"-method instead). The reason for this delayed approach is that it ensures it is possible to change tempo and time signature while running.
 
-The "updateMeasures"-invocation will tell the sequencer to work between a range of 0 to 846720 samples. (A single bar of 4/4 time at 100 BPM at 44.1 kHz will hold 105840 samples (also see _BufferUtility::getSamplesPerBar_-convenience method for this calculations).
+The "updateMeasures"-invocation will tell the sequencer to work between a range of 0 to 846720 samples. (A single bar of 4/4 time at 100 BPM at 44.1 kHz will hold 105840 samples (also see _BufferUtility::getSamplesPerBar_-convenience method for this calculation).
 
 The sample start offset of the first note of the second bar would be at position 105840. Now these numbers might get quite large, but luckily this isn't an issue for the processor, it is just cumbersome during development having to think that the position of a note is relative to the _start_ of the song/loop. So for these purposes you might resort to have a convenience method which allows you to translate musically timed concepts into engine buffer offsets:
 
@@ -71,13 +71,15 @@ Once more : first argument is the SampleEvent, the two indicates the third measu
 
 ### Playing a simple beat
 
-We'll assume we have a single measure pattern that goes :+1: 
+We'll assume we have a single measure pattern that goes : 
 
     KICK x x x | KICK x SNARE x | KICK x x x | KICK x SNARE x |
 
 where x is silence. Note we don't have to consciously think about silence (i.e. enqueuing a "silent buffer"), we simply enqueue nothing at all at that point.
 
 Let's assume we have SampleEvents (holding a reference to a kick sample inside the SampleManager) called kickEvent1, kickEvent2, kickEvent3 and kickEvent4 and two SampleEvents (holding a reference to a snare sample inside the SampleManager) called snareEvent1 and snareEvent2.
+
+Note all references to samples inside the SampleManager can be shared. For instance : if you want all the kickEvents to sound the same, they can all point to the _same_ sample (via the same unique identifier) inside the SampleManager. You don't have to reload the same sample under a different identifier, this will just cause unnecessary memory consumption!
 
 Let's first enqueue all the kick drums:
 
