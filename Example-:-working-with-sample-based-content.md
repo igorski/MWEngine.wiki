@@ -54,6 +54,6 @@ Note you can change AudioEvent-offsets while playing as the _Sequencer_ is respo
 
 For these above calculations you can use the _BufferUtility_ which translates the concept of time and musical paradigms to buffer samples.
 
-### TODO : 
+### How about a practical (musical) example ?
 
-Write up on range based playback.
+Will do. Please continue to : [creating a simple drum machine](https://github.com/igorski/MWEngine/wiki/Example-:-Creating-a-simple-drum-machine).
