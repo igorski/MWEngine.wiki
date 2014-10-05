@@ -59,7 +59,7 @@ C++:
 
 Where the use case is that you pass in the SampleEvent you'd like to work with (loaded with a valid AudioBuffer sample and with a valid sampleLength-value!), the measure in which the SampleEvent should be played (note that the first measure starts at 0, just think of it as an Array index) and where offset is a bar subdivision relative to MEASURE_SUBDIVISIONS, stating the offset of the note within the given measure (where 0 is the first note). So for a single bar subdivided into 16th notes, the strong beats occur on indices 0, 4, 8 and 12 :
 
- *0* 1 2 3 | *4* 5 6 7 | *8* 9 10 11 | *12* 13 14 15
+ **0** 1 2 3 | **4** 5 6 7 | **8** 9 10 11 | **12** 13 14 15
 
 By having set MEASURE_SUBDIVISIONS to be 16 (as mentioned above) valid values for "offset" in above list are between 0 to 15 (sixteen minus 1).
 
@@ -99,16 +99,16 @@ Quite right! By default _SampleEvent_s define the time and length at which a ref
 
 A SampledInstrument can, in this case, be thought of as the "drum machine". It has its own *AudioChannel* (i.e. "track on the mixer") which in turn has its own *ProcessingChain* (for effects modules). We create and instantly add the SampledInstrument to the *Sequencer* (so it can query its contents, like so:)
 
-    new SampledInstrument();
+    SampledInstrument instrument = new SampledInstrument();
 
 under the hood, this constructor will add it to the Sequencer by pushing it into the sampler Vector:
 
     sequencer::samplers.push_back( this );
 
-The SampledInstrument will now have a _index_ which is an integer merely stating its index inside the Sequencers samplers-Vector. Let's assume this is the first and only SampledInstrument in our application, so we can safely say its index is 0.
+The SampledInstrument will now have a _index_-property which is an integer merely stating its index inside the Sequencers samplers-Vector. If this is the first and only SampledInstrument in our application, we can safely say its index is 0.
 
 Now we add all our kickEvents and sampledEvents one by one to this instrument by invoking their _addToSequencer_-methods:
 
-    _sampleEvent_->addToSequencer( 0 );
+    _sampleEvent_->addToSequencer( instrument->index );
 
 Et voila. We now have a sequencer looping through eight measures, playing a simple drum pattern during the first measure ;)
