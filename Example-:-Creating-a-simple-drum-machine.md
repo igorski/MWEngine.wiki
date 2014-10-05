@@ -77,7 +77,7 @@ We'll assume we have a single measure pattern that goes :+1:
 
 where x is silence. Note we don't have to consciously think about silence (i.e. enqueuing a "silent buffer"), we simply enqueue nothing at all at that point.
 
-Let's assume we have _SampleEvent_s (holding a reference to a kick sample inside the SampleManager) called kickEvent1, kickEvent2, kickEvent3 and kickEvent4 and two _SampleEvent_s (holding a reference to a snare sample inside the SampleManager) called snareEvent1 and snareEvent2.
+Let's assume we have SampleEvents (holding a reference to a kick sample inside the SampleManager) called kickEvent1, kickEvent2, kickEvent3 and kickEvent4 and two SampleEvents (holding a reference to a snare sample inside the SampleManager) called snareEvent1 and snareEvent2.
 
 Let's first enqueue all the kick drums:
 
@@ -95,11 +95,11 @@ you're all done.
 
 ### but I don't hear anything...
 
-Quite right! By default _SampleEvent_s define the time and length at which a referenced sample should play, however it has no connection to the sequencer yet. We must first create a *SampledInstrument*.
+Quite right! By default SampleEvents define the time and length at which a referenced sample should play, however it has no connection to the sequencer yet. We must first create a **SampledInstrument**.
 
-A SampledInstrument can, in this case, be thought of as the "drum machine". It has its own *AudioChannel* (i.e. "track on the mixer") which in turn has its own *ProcessingChain* (for effects modules). We create and instantly add the SampledInstrument to the *Sequencer* (so it can query its contents, like so:)
+A SampledInstrument can, in this case, be thought of as the "drum machine". It has its own **AudioChannel** (i.e. "track on the mixer") which in turn has its own **ProcessingChain** (for effects modules). We create and instantly add the SampledInstrument to the **Sequencer** (so it can query its contents, like so:)
 
-    SampledInstrument instrument = new SampledInstrument();
+    SampledInstrument* instrument = new SampledInstrument();
 
 under the hood, this constructor will add it to the Sequencer by pushing it into the sampler Vector:
 
@@ -109,6 +109,6 @@ The SampledInstrument will now have a _index_-property which is an integer merel
 
 Now we add all our kickEvents and sampledEvents one by one to this instrument by invoking their _addToSequencer_-methods:
 
-    _sampleEvent_->addToSequencer( instrument->index );
+    _sampleEvent->addToSequencer( instrument->index );
 
 Et voila. We now have a sequencer looping through eight measures, playing a simple drum pattern during the first measure ;)
