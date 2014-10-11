@@ -1,8 +1,10 @@
-Chances are you think the contents of your AudioChannels buffer aren't... that exciting. This is where processors come on.
+Chances are you think the contents of your AudioChannels buffer aren't... that exciting. This is where processors come in.
 
 A processor is basically a class that provides an operation to be performed on incoming audio. A processor can be part of a **ProcessingChain** which is nothing more than a _collection of processors_ belonging to an **AudioChannel**.
 
-The basic infrastructure to keep in mind when working with processors is that when the audio engine is running, it will render / query the contents of a given AudioChannel, and then apply the active processors _in series_ to the signal. For instance, let's say you have an AudioChannel whose ProcessingChain holds both a **BitCrusher** and a **Filter**. What happens is that _first_ the bit crushing process is applied, after which the bit crushed signal is fed into the Filter process, which will then apply its effect.
+The basic infrastructure to keep in mind when working with processors is that when the audio engine is running, it will render / query the contents of a given AudioChannel, and then apply the active processors _in series_ to the signal. For instance, let's say you have an AudioChannel whose ProcessingChain holds both a **BitCrusher** and a **Filter**. What happens is that _first_ the bit crushing process is applied, after which the bit crushed signal is fed into the Filter process, which will then apply its effect onto the outgoing buffer.
+
+MWEngine comes with a range of processors such as *BitCrusher*, *Filter*, *Formant Filter*, *Phaser*, *Delay*, *Limiter*, etc. But the engine is written in such a manner that creating your own custom DSP process is very simple. As a matter of fact, you only have to focus on the logic of the DSP process, which is the _hard bit_.
 
 ## BaseProcessor
 
