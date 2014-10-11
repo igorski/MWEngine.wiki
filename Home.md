@@ -16,8 +16,9 @@ In this wiki, the API for the MWEngine and related objects is exposed and additi
 ### API overview:
 
 * [Understanding MWEngine's "Core actors"](https://github.com/igorski/MWEngine/wiki/MWEngine-%22core-actors%22)
+[Processors / applying effects / DSP](https://github.com/igorski/MWEngine/wiki/Processors)
 
-TODO : write pages on Sequencer API / processors / classes of note, etc.
+TODO : write pages on Sequencer API / classes of note, etc. If you have a burning question, send a message to my Github account or contact me via e-mail (see www.igorski.nl for contact form).
 
 ### Usage examples:
 
