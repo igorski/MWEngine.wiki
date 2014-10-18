@@ -50,7 +50,7 @@ Example : let's assume the Sequencer tempo is 120 BPM in 4/4 time. The output sa
 
 We'd like the event to become audible on the third beat of the measure. It's _sampleStart_ should then be at (88200 / 4 * 3 == ) 66150 samples.
 
-We don't like the events audio to be cut off, as such it's _sampleEnd_ should be at ( sampleStart 66150 + sampleLength 22050 == ) 88200 samples.
+We don't like the events audio to be cut off before having played for the total _sampleLength_, as such its _sampleEnd_ should be at ( sampleStart 66150 + sampleLength 22050 == ) 88200 samples.
 
 _bool_ **deletable**()
 
@@ -58,7 +58,7 @@ Whether the AudioEvent instance can be deleted.
 
 **setDeletable**( bool _value_ )
 
-Whether the AudioEvent instance is deletable. If boolean _value_ is true, the next time the Sequencer requests events from the AudioEvent instance's associated instrument, it will check whether it is _deletable_() and then remove it from the instruments queue, so it can be actually deleted. The reason of delegating this action instead of directly invoking **delete** on the instance is to overcome deletion of of the instance _when it is in use_, which will crash the engine, violently.
+Whether the AudioEvent instance is deletable. If boolean _value_ is true, the next time the Sequencer requests events from the AudioEvent instance's associated instrument, it will check whether it is _deletable_() and then remove it from the instruments queue, so it can be actually deleted. The reason of delegating this action instead of directly invoking **delete** on the instance is to overcome deletion of of the instance _when it is in use_, which will crash the engine, violently (for instance because it tries to read from the events buffer which has been deleted by the events destructor).
 
 _bool_ **isEnabled**()
 
