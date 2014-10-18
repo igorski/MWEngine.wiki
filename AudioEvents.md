@@ -295,7 +295,7 @@ Used to initialize a SynthEvent for use in a _sequenced context_. _aFrequency_ d
 
     BaseSynthEvent( float aFrequency, SynthInstrument *aInstrument )
 
-Initializes a SynthEvent to be used in a live context, for instance to become audible immediately when the user presses a key on a keyboard corresponding to the given _aInstrument_. Note that caching is disabled for "live SynthEvents" as the user can adjust the instrument properties while holding during the events lifetime (e.g. the duration the "key" is held down on the "keyboard");
+Initializes a SynthEvent to be used in a _live context_, for instance to become audible immediately when the user presses a key on a keyboard corresponding to the given _aInstrument_. Note that caching is disabled for "live SynthEvents" as the user can adjust the instrument properties while holding during the events lifetime (e.g. the duration the "key" is held down on the "keyboard");
 
     ~BaseSynthEvent()
 
@@ -303,22 +303,73 @@ Removes the event from the **Sequencer** and deletes the **ADSR** envelopes. The
 
 ### public methods
 
-**override*
+    float getFrequency()
+
+Returns the frequency (in Hz) of the note the SynthEvent instance should render.
+
+    setFrequency( float value )
+
+Set the frequency (in Hz) of the note the SynthEvent instance should render to _value_.
+
+    ADSR* getADSR()
+
+Returns a pointer to the ADSR instance that will apply the envelopes onto the events contents.
+
+    float getVolume()
+
+Retrieves the output volume of the event.
+
+    setVolume( float value )
+
+Sets the output volume of the event to _value_.
+
+    invalidateProperties( int aPosition, float aLength, SynthInstrument *aInstrument )
+
+Requests an update of the SynthEvent instances properties. _aPosition_ and _aLength_ will override the values given during construction, while _aInstrument_ describes the **SynthInstrument** the event belongs to. If _aInstrument_ is a different pointer than the one supplied during construction, the SynthEvent will remove itself from the previous instruments sequence, and attach itself to the new instruments sequence (this allows you to exchange sequenced patterns between different instruments).
+
+If the SynthEvent was busy rendering its contents, _update will be set to true to request a delayed invocation of protected method _updateProperties_() when it is safe to do so (e.g. when no operations requiring the events _buffer are running). If the SynthEvent was idle _updateProperties_() is invoked immediately.
+
+Note that if caching was enabled and the event is caching, a _cancel will be requested to abort the current rendering operation requested by the cache.
+
+    calculateBuffers()
+
+This method calculates the (new) position and duration of the SynthEvent instance from its length and position, as well as allocate the events _buffer at the size necessary to render the events contents.
+
+If caching was enabled and auto cache is true, this method will automatically invoke _cache_() (in turn invoking a _render_()-request).
+
+    AudioBuffer* synthesize( int aBufferLength )
+
+Invoked by the **Sequencer** for _"live" SynthEvents_. This will invoke a _render_request for the length of given _aBufferLength_.
+
+**override**
+
     mixBuffer( AudioBuffer* outputBuffer, int bufferPos,
                int minBufferPosition, int maxBufferPosition,
                bool loopStarted, int loopOffset, bool useChannelRange )
 
-Override from **BaseAudioEvent**. Invoked by the Sequencer for _sequenced SynthEvents_. If caching is enabled, the base method is invoked. If caching was disabled, this method will invoke a _render_-request for the length of given _outputBuffer_s bufferSize.
+Override from **BaseAudioEvent**. Invoked by the **Sequencer** for _sequenced SynthEvents_. If caching is enabled, the base method is invoked. If caching was disabled, this method will invoke a _render_-request for the length of given _outputBuffer_s bufferSize.
 
 **override**
+
     AudioBuffer* getBuffer()
 
 Override from **BaseAudioEvent**. If caching is enabled, this will invoke a _cache_-request (subsequently invoking a _render_) if the events cache hadn't been built yet, prior to returning the buffer pointer.
 
+    unlock()
+
+Override from **BaseAudioEvent**. Will invoke _calculateBuffers_() if an _updateAfterUnlock-request was pending.
+
 **override**
+
     cache( bool doCallback )
 
 Override from **BaseCacheableAudioEvent**. This will invoke a _render_-request on the event instances _buffer for the full _sampleLength_ of the event.
+
+### protected methods
+
+    updateProperties()
+
+Will perform all operations necessary to update the properties after a previous _invalidateProperties_()-request. This will adjust the properties of the **ADSR**-instance of the SynthEvent to match the associated **SynthInstrument** envelopes and invoke _calculateBuffers_() as it is now safe to mutate the SynthEvents _buffer. After this invocation both _update and _cancel are set to false so rendering can continue / cache can be re-built.
 
 ### public properties
 
