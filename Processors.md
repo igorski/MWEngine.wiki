@@ -12,13 +12,13 @@ If you wish to create a custom effect / DSP you can quickly integrate it within 
 
 The only method you need to override / implement is
 
-**process**( AudioBuffer* sampleBuffer, bool isMonoSource )
+**process**( AudioBuffer* _sampleBuffer_, bool _isMonoSource_ )
 
 this is the method that is invoked by the engine when it is applying the ProcessingChain. Given _sampleBuffer_ is the incoming AudioBuffer, boolean value _isMonoSource_ describes whether the source of the signal was mono (the sampleBuffer can be multi channel, but these can all be equal in content, e.g. mono-aural).
 
 All the superhuman mathematics you can come up with to add excitement to the signal should occur inside this method.
 
-The only thing you should keep in mind is that the incoming signal is possible multi-channel, and that you should operate on all samples inside the incoming buffer. As such it is likely the body of your process-function will look like this:
+The only thing you should keep in mind is that the incoming signal is possibly multi-channel, and that you should operate on all samples inside the incoming buffer. As such it is likely the body of your process-function will look like this:
 
     int bufferSize = sampleBuffer->bufferSize; // size of a single buffer
 
