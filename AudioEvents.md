@@ -155,7 +155,7 @@ Whether this event can be cached as part of a larger queue using the **BulkCache
 
 Whether this event should automatically cache its contents. When true, the rendering method of the event can query protected property _autoCache to check whether it should immediately write the rendered contents into the cache buffer.
 
-    doCache( bool doCallback )
+    cache( bool doCallback )
 
 Starts a caching invocation. This can render the content "offline" (i.e. without having to immediately return the rendered content for playback to the **AudioEngine**). As such, this method can be invoked to prepare a particularly expensive events contents prior to playback (for instance : when the application is idle).
 
@@ -282,9 +282,9 @@ Index of the associated **SamplerInstrument** inside the **Sequencer**.
 
 ## BaseSynthEvent
 
-A BaseSynthEvent is a subclass of **BaseCacheableAudioEvent**, meaning it is provided with the interface methods for caching its content. In order to use caching with a BaseSynthEvent, ensure **EVENT_CACHING** (see _global.h_ is set to true). If caching is enabled, the events _buffer-channels will be of _sampleLength_ in size. If caching is however disabled, the _buffer-channels size will be equal to the **BUFFER_SIZE** of the engine to omit unnecessary memory allocation.
+A BaseSynthEvent describes an AudioEvent that synthesizes its contents, i.e. it doesn't reference a buffer containing audio sampled from a recording, but it is self contained in providing its _buffer with audio. As such, your subclass of BaseSynthEvent (see the provided **SynthEvent** in the repository as an example) should provide your own custom methods of synthesizing content.
 
-A BaseSynthEvent describes an AudioEvent that synthesizes its contents, i.e. it doesn't reference a buffer containing audio sampled from a recording, but it is self contained in providing its _buffer with audio. As such, your subclass of BaseSynthEvent (see the provided **SynthEvent** in the repository as an example) should provide your own custom methods of synthesizing content, and optionally the means to write this content into a cached buffer when desired / applicable.
+A BaseSynthEvent is a subclass of **BaseCacheableAudioEvent**, meaning it is provided with the interface methods for caching its content. In order to use caching with a BaseSynthEvent, ensure **EVENT_CACHING** (see _global.h_) is set to true. If caching is enabled, the events _buffer-channels will be of _sampleLength_ in size. However, if caching is disabled, the _buffer-channels size will be equal to the **BUFFER_SIZE** of the engine to omit unnecessary memory allocation.
 
 ### constructors / destructor
 
