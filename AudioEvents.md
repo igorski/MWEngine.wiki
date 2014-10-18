@@ -86,7 +86,7 @@ Whether the AudioEvent is locked. Queried by the engine prior to mixing in the e
                int minBufferPosition, int maxBufferPosition,
                bool loopStarted, int loopOffset, bool useChannelRange )
 
-Queried by the **Sequencer** when the AudioEvent is audible and its contents should be mixed into its associated **AudioChannel** buffer by the **AudioEngine**. As such, it is unlikely you will ever have to call this method manually from your application (nor override it).
+Queried by the **Sequencer** when the AudioEvent is audible (i.e. _sampleStart_ and _sampleEnd_ are within range of the current sequencer position) and its contents should be mixed into its associated **AudioChannel** buffer by the **AudioEngine**. As such, you shouldn't call this method manually.
 
 Given _outputBuffer_ is the **AudioBuffer** the events contents should be mixed into. _bufferPos_ describes the _sequencers playback position_, and is queried against the AudioEvents _sampleStart_ to verify at which offset the buffer mix operation should occur. _minBufferPosition_ and _maxBufferPosition_ describe the Sequencers playback range, which are queried to determine whether the AudioEvent is audible because the Sequencer has started its loop and the event is at the opposite end of the loop range (see arguments _loopStarted_ and _loopOffset_ which describe this situation and the amount of samples that should be rendered from the range's start after the loop commences). Additionally, _useChannelRange_ describes whether the event is part of an **AudioChannel** that has its own loop range, separated from the Sequencers range.
 
@@ -281,7 +281,7 @@ Will perform all operations necessary to update the properties after a previous 
 
     render( AudioBuffer* aOutputBuffer )
 
-Will render the SynthEvents contents into given _aOutputBuffer_. Depending on the invocation, _aOutputBuffer_ is either the events _buffer (for caching purposes), or a temporary buffer given by the associated **AudioChannel**.
+This will render the SynthEvents contents into given _aOutputBuffer_. Depending on the invocation, _aOutputBuffer_ is either the event instances _buffer (when caching), or a temporary buffer (for output) provided by the associated **AudioChannel**.
 
 The body of this method should be extended by your inheriting class as a BaseSynthEvent has no logic to render audio! Keep the base class wrapping code intact to facilitate :
 
@@ -289,10 +289,12 @@ The body of this method should be extended by your inheriting class as a BaseSyn
 * be able to invoke _updateProperties_() if the events properties have been invalidated during a render
 * apply the ADSR envelopes onto the rendered output
 
-and in case caching was enabled:
+and in case caching is enabled:
 
 * be able to cancel rendering if the event was caching
 * be able to set caching as completed when the cached buffer has been filled completely
+
+note this function is in essence what your custom SynthEvent is _all about_ : here the characteristic of the event (i.e. its unique audio content) is generated. In other words : another place to write in your awesome mathematical skills!
 
     addToSequencer()
 
