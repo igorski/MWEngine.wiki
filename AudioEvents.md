@@ -4,7 +4,7 @@ AudioEvents should be seen as value objects, describing the state of an _instrum
 
 More specifically : an AudioEvent defines a space in time when the instrument should _do something_ for a _given length_ of time. It is used in conjunction with the Sequencer, which will request events within a specific range ("time slot") from the instrument the event belongs to. If the events lifetime is in the given range, the instrument will return the event so the Sequencer can make it audible in the audio engine.
 
-AudioEvents are eligible for audio output as long as they are present in the Sequencer (see specific inheriting classes **SampleEvent** and **BaseSynthEvent** for lifetime-usage examples.
+AudioEvents are eligible for audio output as long as they are present in the Sequencer via their associated instrument (see specific inheriting classes **SampleEvent** and **BaseSynthEvent** for lifetime-usage examples).
 
 ## BaseAudioEvent
 
@@ -370,6 +370,34 @@ Override from **BaseCacheableAudioEvent**. This will invoke a _render_-request o
     updateProperties()
 
 Will perform all operations necessary to update the properties after a previous _invalidateProperties_()-request. This will adjust the properties of the **ADSR**-instance of the SynthEvent to match the associated **SynthInstrument** envelopes and invoke _calculateBuffers_() as it is now safe to mutate the SynthEvents _buffer. After this invocation both _update and _cancel are set to false so rendering can continue / cache can be re-built.
+
+    render( AudioBuffer* aOutputBuffer )
+
+Will render the SynthEvents contents into given _aOutputBuffer_. Depending on the invocation, _aOutputBuffer_ is either the events _buffer (for caching purposes), or a temporary buffer given by the associated **AudioChannel**.
+
+The body of this method should be extended by your inheriting class as a BaseSynthEvent has no logic to render audio! Keep the base class wrapping code intact to facilitate :
+
+* calculate the renders read / write offsets (as this method should be able to render _snippets_ of the full event, instead of only being able to render the audio in one go from _sampleStart_ to _sampleEnd_, it should be able to render at any offset within that range for any fraction of _sampleLength_ !!).
+* be able to invoke _updateProperties_() if the events properties have been invalidated during a render
+* apply the ADSR envelopes onto the rendered output
+
+and in case caching was enabled:
+
+* be able to cancel rendering if the event was caching
+* be able to set caching as completed when the cached buffer has been filled completely
+
+    addToSequencer()
+
+Adds the SynthEvent to the **SynthInstrument**s event queue by registering it inside the **Sequencer**.
+
+    removeFromSequencer()
+
+Removes the SynthEvent from the **Sequencer**.
+
+    init( SynthInstrument *aInstrument, float aFrequency, int aPosition,
+          int aLength, bool aIsSequenced )
+
+Invoked by the constructors to set initial properties.
 
 ### public properties
 
