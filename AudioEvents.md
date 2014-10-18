@@ -88,7 +88,7 @@ Queried by the **Sequencer** when the AudioEvent is audible and its contents sho
 
 Given _outputBuffer_ is the **AudioBuffer** the events contents should be mixed into. _bufferPos_ describes the _sequencers playback position_, and is queried against the AudioEvents _sampleStart_ to verify at which offset the buffer mix operation should occur. _minBufferPosition_ and _maxBufferPosition_ describe the Sequencers playback range, which are queried to determine whether the AudioEvent is audible because the Sequencer has started its loop and the event is at the opposite end of the loop range (see arguments _loopStarted_ and _loopOffset_ which describe this situation and the amount of samples that should be rendered from the range's start after the loop commences). Additionally, _useChannelRange_ describes whether the event is part of an **AudioChannel** that has its own loop range, separated from the Sequencers range.
 
-During this functions execution the AudioEvent is _locked_.
+This function is what makes an event "play" when it is a sequenced event. Note that during execution the AudioEvent is _locked_.
 
     AudioBuffer* synthesize( int aBufferLength )
 
@@ -130,7 +130,59 @@ Describes whether this event may invoke a **delete** upon its buffer when the ev
 
 ## BaseCacheableAudioEvent
 
-TODO : documentation is in progress. If the update of this page takes too long for your liking and you'd like to ask a question, refer to the contact page at [www.igorski.nl](http://www.igorski.nl)
+A BaseCacheableAudioEvent is a convenient subclass of BaseAudioEvent that provides an interface allowing you to cache the contents of the event. If you're creating an extension of a BaseCacheableAudioEvent, you're likely to be creating an events that synthesizes audio, as **SampleEvent**s are cached by their nature!
+
+A practical use case would be a synthesized event that uses expensive mathematical operations to generate a soundwave. Instead of re-rendering this content each time the event should be played, we can cache the first render and read from the cached buffer for all repeated read cycles, until the contents of the cache should be invalidated (for instance : because a property affecting the rendering soundwave changes) and rebuilt.
+
+### constructor / destructor
+
+    BaseCacheableAudioEvent();
+    ~BaseCacheableAudioEvent();
+
+Nothing inside these. Keep in mind that the base class _BaseAudioEvent_-destructor is executed as well upon deletion.
+
+### public methods
+
+    bool isCached()
+
+Whether this event contains cached content.
+
+    setBulkCacheable( bool value )
+
+Whether this event can be cached as part of a larger queue using the **BulkCacher** utility.
+
+    setAutoCache( bool value )
+
+Whether this event should automatically cache its contents. When true, the rendering method of the event can query protected property _autoCache to check whether it should immediately write the rendered contents into the cache buffer.
+
+    doCache( bool doCallback )
+
+Starts a caching invocation. This can render the content "offline" (i.e. without having to immediately return the rendered content for playback to the **AudioEngine**). As such, this method can be invoked to prepare a particularly expensive events contents prior to playback (for instance : when the application is idle).
+
+_doCallback_ describes whether the event should inform the BulkCacher it has completed its caching when completed. This allows the BulkCacher to continue caching the next event in the queue.
+
+    resetCache()
+
+Resets the _cacheWriteIndex (the progress of the cache routine) and sets protected property _cachingCompleted to false.
+
+### protected properties
+
+    bool _cancel
+
+Can be queried during a render / cache routine to check whether caching should be cancelled (for instance: properties affecting the rendered content change during rendering of the cache).
+
+    bool _caching
+
+Can be queried during a render routine to check whether the rendered samples should also be written into the cache buffer.
+
+    bool _cachingCompleted
+    bool _bulkCacheable
+
+Properties used by the public getters described above.
+
+    int _cacheWriteIndex
+
+A "write pointer" that tracks the caching progress. You can for instance cache when contents are requested (i.e. don't cache everything at once, but cache small snippets for each subsequent render invocation) and increment this index. When the index is equal to the cached buffer length (_sampleLength) the caching sequence has completed.
 
 ## SampleEvent
 
