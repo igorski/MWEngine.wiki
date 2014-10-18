@@ -261,6 +261,8 @@ Override from **BaseAudioEvent**. Invoked by the **Sequencer** for _sequenced Sy
 
 Override from **BaseAudioEvent**. If caching is enabled, this will invoke a _cache_-request (subsequently invoking a _render_) if the events cache hadn't been built yet, prior to returning the buffer pointer.
 
+**override**
+
     unlock()
 
 Override from **BaseAudioEvent**. Will invoke _calculateBuffers_() if an _updateAfterUnlock-request was pending.
