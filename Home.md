@@ -22,6 +22,11 @@ TODO : write pages on Sequencer API / classes of note, etc. If you have a burnin
 
 ### Core classes
 
+ * [AudioBuffer](https://github.com/igorski/MWEngine/wiki/AudioBuffer)
+ * [AudioChannel](https://github.com/igorski/MWEngine/wiki/AudioChannel)
+ * [AudioEvents](https://github.com/igorski/MWEngine/wiki/AudioEvents)
+ * [Sequencer](https://github.com/igorski/MWEngine/wiki/Sequencer) 
+
 ### Usage examples:
 
 The example code is written in Java, assuming exposal of the MWEngine through JNI. For those interested in using the MWEngine solely through C++, the same methods and properties will hold up, just remember to use pointer operators where applicable ;)
