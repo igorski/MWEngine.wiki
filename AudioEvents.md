@@ -345,7 +345,7 @@ Whether the event is requesting an invocation of _updateProperties_ to adjust to
 
 ## SampleEvent
 
-A SampleEvent is a direct subclass of **BaseAudioEvent** and describes and AudioEvent whose source comes from an _external point_, i.e. a recording made of another source in the application, or it contains the contents of an external file, etc. For instance : a SampleEvent can hold the contents of a recording of a snare drum, to be played back as part of a drum machine.
+A SampleEvent is a direct subclass of **BaseAudioEvent** and describes an AudioEvent whose source comes from an _external source_, i.e. a recording made from another source in the application, or the contents of an external file, etc. For instance : a SampleEvent can hold the contents of a recording of a snare drum, to be played back as part of a drum machine.
 
 Additionally, a SampleEvent can also have its own playback range _relative to its own buffered content_. This means that while the regular _sampleStart_, _sampleEnd_ and _sampleLength_-properties are used to describe the events duration and position to the Sequencer, the internal playback range will allow the event to playback snippets of its own contents relative to the **Sequencer**s request. For instance : you have a sample of a spoken sentence : "I love this engine" and you want to loop the word "love" for the duration of the event. You set the internal range start and end to the corresponding positions where the word "love" occurs in the buffer, and listen in awe how the SampleEvent will loop that range for the duration of the _sampleLength_. You can see it as an _internal sequencer_ on top of the engine's sequencer.
 
