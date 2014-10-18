@@ -6,11 +6,19 @@ All samples are to be loaded in the SampleManager and given a unique key. For in
 
 You simply register a sample like so:
 
-    SampleManager.setSample( "uniqueID", bufferSize, channelAmount, bufferLeft, bufferRight );
+    SampleManager.setSample( "uniqueID", audioBuffer );
 
-Where "uniqueID" is the unique identifier used to retrieve the sample from the SampleManager. _bufferSize_ indicates the size of the the samplebuffer, _channelAmount_ the amount of channels (i.e. "1" for mono, "2" for stereo), _bufferLeft_ and _bufferRight_ are _double*-lists containing the samples for both the left and right channel. If the sample is mono, you can null the value for _bufferRight_. The SampleManager will create a _AudioBuffer_ of the given arguments, which you can now retrieve by simply invoking : 
+Where "uniqueID" is the unique identifier used to retrieve the sample from the SampleManager. audioBuffer is the AudioBuffer containing the sample data. The SampleManager will now map the given AudioBuffer to the string identifier, which you can now retrieve by simply invoking : 
 
     AudioBuffer* sampleBuffer = SampleManager.getSample( "uniqueID" );
+
+#### Notes on working with audio files as samples
+
+In the not wholly unlikely event that you wish to use audio files as the source of sampled content, you can consider two approaches :
+
+one is to load raw audio resources from the _/res_-folder of your application, meaning you must use JNI to transfer their content to the native layer. The other is to load the from the device storage (internal / SD / other applications, etc.) directly.
+
+MWEngine does NOT supply classes to directly open any kind of audio format. There are many open source libraries available that will open WAV, AIFF, FLAC, etc. It's up to you to implement them. What you need to do is get these libraries to open the file of choice and _extract the uncompressed raw audio data buffer(s)_ from these files and _store them inside an AudioBuffer-instance_. An AudioBuffer basically represents uncompressed multi-channel audio without a file header (it is basically a WAV).
 
 ### SampleEvent
 
