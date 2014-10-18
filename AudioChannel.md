@@ -56,6 +56,12 @@ Will clear the contents of the event buffers (but _will not delete the associate
 
 ### public properties
 
+_ProcessingChain*_ **processingChain**
+
+The ProcessingChain that holds the collection of Processors that should be applied to the output of this AudioChannel instance.
+
+By having ProcessingChains available across AudioChannels it is possible to for instance add a delay to one AudioChannel, and add a distortion effect to another AudioChannel, without having the processors work on each others signals.
+
 _bool_ **hasLiveEvents**
 
 Whether the AudioChannel instance also holds a queue of live synthesized events.
