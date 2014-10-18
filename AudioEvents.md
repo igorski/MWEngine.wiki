@@ -294,11 +294,11 @@ and in case caching is enabled:
 * be able to cancel rendering if the event was caching
 * be able to set caching as completed when the cached buffer has been filled completely
 
-note this function is in essence what your custom SynthEvent is _all about_ : here the characteristic of the event (i.e. its unique audio content) is generated. In other words : another place to write in your awesome mathematical skills!
+note this function is in essence what your custom SynthEvent is _all about_ : here the characteristic of the event (i.e. its unique audio content) is generated. In other words : another place to write your awesome mathematics skills!
 
     addToSequencer()
 
-Adds the SynthEvent to the **SynthInstrument**s event queue by registering it inside the **Sequencer**.
+Adds the SynthEvent to the **SynthInstrument** s event queue by registering it inside the **Sequencer**.
 
     removeFromSequencer()
 
