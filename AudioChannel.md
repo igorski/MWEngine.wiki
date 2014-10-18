@@ -1,6 +1,14 @@
 For the use case of an AudioChannel, please read "[Understanding MWEngine's core actors](https://github.com/igorski/MWEngine/wiki/MWEngine-%22core-actors%22)" first.
 
-### constructor / destructor
+An AudioChannel describes a unique track ("strip" on a mixer) that holds content separated from other tracks. For instance : you can have an AudioChannel for a synthesizer, and another one for a drum machine, etc. The benefit is that the synthesized audio doesn't interfere with the drum machine's output in the way that it can be _processed separately_.
+
+For instance : an AudioChannel has its own volume, so you can balance certain instruments at a different level to others. An AudioChannel also has its own **ProcessingChain**, meaning you can apply effects and manipulate the channels audio separately from other channels.
+
+Additionally, AudioChannels can hold a cached reference to their events contents in case some very expensive processing is going on. If the AudioChannels **ProcessingChain**-output is fixed (i.e. _doesn't change upon repeated invocations on the same source buffers_), the AudioChannel can safely cache its contents and repeatedly return this to the Sequencer.
+
+If an AudioChannel shouldn't be cacheable, it will contain no **AudioBuffer** of its own, the **AudioEngine** will supply it with a temporary buffer to render its contents into.
+
+### constructors / destructor
 
 **AudioChannel**( float _aMixVolume_ )
 
@@ -32,7 +40,7 @@ If the AudioChannel instance has its owns cached buffer, this method can merge t
 
 _bool_ **canCache**()
 
-Whether the AudioChannel instance can cache a internal buffer. AudioChannels can hold a cached reference to their events contents in case some very expensive processing is going on. If the AudioChannels ProcessingChain output is fixed (i.e. _doesn't change upon repeated invocations on the same source buffers_), the AudioChannel can safely cache its contents and repeatedly return this to the Sequencer.
+Whether the AudioChannel instance can cache its contents in an internal buffer.
 
 **canCache**( bool _value_, int _aBufferSize_, int _aCacheStartOffset_, int _aCacheEndOffset_ )
 
