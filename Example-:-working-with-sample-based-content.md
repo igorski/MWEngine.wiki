@@ -1,5 +1,7 @@
 This page looks into a practical example in sequencing sample based content using nothing but the MWEngine's core library. You can easily extend the core classes for creating your custom glitchy triggers, or to create an element of randomness (i.e. randomly choosing between different sample types to avoid a static sounding retrigger, for instance: different snares).
 
+Recommended reading concerning MWEngine classes : [SampleEvent](https://github.com/igorski/MWEngine/wiki/AudioEvents)
+
 ### SampleManager
 
 All samples are to be loaded in the SampleManager and given a unique key. For instance : if you're to create a drum machine with alternate kick and snare patterns, you simply have one sample of each available inside the SampleManager. The AudioEvents that reference these samples simply point to the respective AudioBuffers inside the Samplemanager and thus consume no extra memory for each individual "drum hit".
