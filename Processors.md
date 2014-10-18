@@ -25,7 +25,7 @@ The only thing you should keep in mind is that the incoming signal is possibly m
     // loop through all available channels in the sampleBuffer (likely to be 2 for stereo, 1 for mono output)
     for ( int i = 0, l = sampleBuffer->amountOfChannels; i < l; ++i )
     {
-        // grab a reference to the sample buffer of the current channel
+        // grab a pointer to the sample buffer of the current channel
         SAMPLE_TYPE* channelBuffer = sampleBuffer->getBufferForChannel( i );
 
         // loop through all samples inside the current channels buffer
