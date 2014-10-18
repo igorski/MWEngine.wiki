@@ -1,5 +1,89 @@
 For the use case of an AudioChannel, please read "[Understanding MWEngine's core actors](https://github.com/igorski/MWEngine/wiki/MWEngine-%22core-actors%22)" first.
 
-### constructor
+### constructor / destructor
 
-TODO : documentation is in progress. If the update of this page takes too long for your liking and you'd like to ask a question, refer to the contact page at [www.igorski.nl](http://www.igorski.nl)
+**AudioChannel**( float _aMixVolume_ )
+
+Constructs an AudioChannel. Given _aMixVolume_ should be a floating point value between 0 - 1 to describe the volume level at which the channel will be mixed into the output / master strip.
+
+**AudioChannel**( float _aMixVolume_, int _aMaxBufferPosition_ )
+
+Overload of the original constructor. _aMaxBufferPosition_ will however describe the max buffer offset the channel holds. In the original constructor this value is 0 to indicate that the AudioChannels allowed range is equal to that of the Sequencer.
+
+Should you desire your AudioChannel to play a loop (for instance: the AudioChannel holds a sequenced drumloops events) over the total Sequence length, you specify the max buffer position. See description of public property _maxBufferPosition_ below.
+
+**~AudioChannel**()
+
+Will invoke public method _reset_ and delete the ProcessingChain.
+
+### public methods
+
+**addEvent**( BaseAudioEvent* _aEvent_ )
+
+This will add an AudioEvent to this AudioChannel instances queue. Whenever the Sequencer queries the AudioChannel for returning it events (so they can be synthesized / processed by the engine), it will return this event (when its eligible for playing).
+
+**addLiveEvent**( BaseAudioEvent* _aLiveEvent_ )
+
+Same as _addEvent_, only the given _aLiveEvent_ will be pushed into a different queue for easier separation.
+
+**readCachedBuffer**( AudioBuffer* _aOutputBuffer_, int _aReadOffset_ )
+
+If the AudioChannel instance has its owns cached buffer, this method can merge the buffer (from the given _aReadOffset_) into the given _aOutputBuffer_.
+
+_bool_ **canCache**()
+
+Whether the AudioChannel instance can cache a internal buffer. AudioChannels can hold a cached reference to their events contents in case some very expensive processing is going on. If the AudioChannels ProcessingChain output is fixed (i.e. _doesn't change upon repeated invocations on the same source buffers_), the AudioChannel can safely cache its contents and repeatedly return this to the Sequencer.
+
+**canCache**( bool _value_, int _aBufferSize_, int _aCacheStartOffset_, int _aCacheEndOffset_ )
+
+Toggle the cacheable state of the AudioChannel using boolean value _value_. When true, the AudioChannel instance will create an internal AudioBuffer equal in length to given _aBufferSize_ with an equal amount of output channels as defined in _global.h_ (e.g. the amount of outputs that the engine is rendering).
+
+Values _aCacheStartOffset_ and _aCacheEndOffset_ describe the range (_relative to the Sequencer_) in which the AudioChannel can cache its contents.
+
+**writeCache**( AudioBuffer* _aBuffer_, int _aReadOffset_ )
+
+Mixes in the contents of given _aBuffer_ (starting at given _aReadOffset_) into the cached buffer (note that that write offset is handled internally and thus not present in the argument list).
+
+If the cache is full (i.e. a invocation of this method has written at the end of the cached buffer, the value of the instances public properties _isCaching_ is set to false, and _hasCache_ to true.
+
+**clearCachedBuffer**()
+
+Flushes the content of this AudioChannels internal cached buffer (if it existed). Will also set the instance's public property _hasCache_ to false.
+
+**reset**()
+
+Will clear the contents of the event buffers (but _will not delete the associated AudioEvents_!).
+
+### public properties
+
+_bool_ **hasLiveEvents**
+
+Whether the AudioChannel instance also holds a queue of live synthesized events.
+
+_bool_ **isMono**
+
+Whether the AudioChannel actually holds single channel content (note its amount of output buffers is equal to the output channels described in _global.h_).
+
+_bool_ **muted**
+
+When true, the AudioChannel will not be mixed in into the master output (nor will its contents be processed to save CPU overhead).
+
+_bool_ **hasCache**
+
+Whether the AudioChannel has an internal cache to read from. When true, its events are not synthesized, nor processed, but instead the internal cache is mixed into the master output (by the engine). This property should only be mutated using _canCache_()-method.
+
+_bool_ **isCaching**
+
+Whether the AudioChannel is currently caching its contents. This will instruct the engine that all processed events output should be appended to the cached buffer of the AudioChannel instance. This property is mutated internally by the caching methods.
+
+_float_ **mixVolume**
+
+Floating point value between 0 - 1. The volume at which the channel will be mixed into the master output.
+
+_int_ **maxBufferPosition**
+
+Specifies the maximum buffer position (relative to the Sequencers "playback head") the AudioChannel spans. When 0, this is equal to the entire range of the Sequencer, any other value will indicate that the AudioChannel should loop its contents when reaching the value of subset _maxBufferPosition_.
+
+Should you desire your AudioChannel to play a loop (for instance: the AudioChannel holds a sequenced drumloops events) over the total Sequence length, you specify a max buffer position other than 0.
+
+An example : the Sequencers tempo is 120 BPM at 4/4 time and the engine is synthesizing at 44.1 kHz. Each measure is 88200 samples in length. The Sequencer is looping for 8 measures, as such its maximum buffer position is at ( 88200 * 8 == ) 705600 samples. The current AudioChannel instance however should endlessly loop its events for a single measure, as such its _aMaxBufferPosition_ should be 88200. This indicates that when the Sequencer starts reading beyond the first measure, it will read from this AudioChannel instances first measure instead.
