@@ -4,7 +4,9 @@ AudioEvents should be seen as value objects, describing the state of an _instrum
 
 More specifically : an AudioEvent defines a space in time when the instrument should _do something_ for a _given length_ of time. It is used in conjunction with the Sequencer, which will request events within a specific range ("time slot") from the instrument the event belongs to. If the events lifetime is in the given range, the instrument will return the event so the Sequencer can make it audible in the audio engine.
 
-AudioEvents are eligible for audio output as long as they are present in the Sequencer via their associated instrument (see specific inheriting classes **SampleEvent** and **BaseSynthEvent** for lifetime-usage examples).
+AudioEvents are eligible for audio output as long as they are present in the Sequencer via their associated instrument (see specific inheriting classes **SampleEvent** and **SynthEvent** for lifetime-usage examples).
+
+Note that of the following classes, all those prefixed with "_Base_" should be extended prior to use, they describe and implement universal methods that should be shared between events of their type, but when used in an application you'll notice they remain frighteningly quiet!
 
 ## BaseAudioEvent
 
@@ -184,102 +186,6 @@ Properties used by the public getters described above.
 
 A "write pointer" that tracks the caching progress. You can for instance cache when contents are requested (i.e. don't cache everything at once, but cache small snippets for each subsequent render invocation) and increment this index. When the index is equal to the cached buffer length (_sampleLength) the caching sequence has completed.
 
-## SampleEvent
-
-A SampleEvent is a direct subclass of **BaseAudioEvent** and describes and AudioEvent whose source comes from an _external point_, i.e. a recording made of another source in the application, or it contains the contents of an external file, etc. For instance : a SampleEvent can hold the contents of a recording of a snare drum, to be played back as part of a drum machine.
-
-Additionally, a SampleEvent can also have its own playback range _relative to its own buffered content_. This means that while the regular _sampleStart_, _sampleEnd_ and _sampleLength_-properties are used to describe the events duration and position to the Sequencer, the internal playback range will allow the event to playback snippets of its own contents relative to the **Sequencer**s request. For instance : you have a sample of a spoken sentence : "I love this engine" and you want to loop the word "love" for the duration of the event. You set the internal range start and end to the corresponding positions where the word "love" occurs in the buffer, and listen in awe how the SampleEvent will loop that range for the duration of the _sampleLength_. You can see it as an _internal sequencer_ on top of the engine's sequencer.
-
-### constructors / destructor
-
-    SampleEvent();
-
-Constructs a new SampleEvent and invokes its protected _init_-method.
-
-    ~SampleEvent();
-
-Invokes _removeFromSequencer_-method. Note that base **BaseAudioEvent** destructor is also invoked.
-
-### public methods
-
-    int getBufferRangeStart()
-
-Gets the start offset of the SampleEvents custom playback range.
-
-    setBufferRangeStart( int value )
-
-Sets the start offset of the SampleEvents custom playback range to _value_.
-
-    int getBufferRangeEnd()
-
-Gets the end offset of the SampleEvents custom playback range.
-
-    setBufferRangeEnd( int value )
-
-Sets the end offset of the SampleEvents custom playback range to _value_.
-
-    int getBufferRangeLength()
-
-Gets the length of the SampleEvents custom playback range.
-
-    setBufferRangeLength( int value )
-
-Sets the length of the SampleEvents custom playback range to _value_.
-
-    int getReadPointer()
-
-Retrieves the offset of the SampleEvents custom playback range "playback-head position".
-
-    playNow()
-
-Instant audition of the SampleEvent by changing its _sampleStart_-position to the _current position of the Sequencer_ (in other words: now!)
-
-    bool getLoopeable()
-
-Whether this SampleEvent can be looped.
-
-    setLoopeable( bool value )
-
-Enable / disable looping for this SampleEvent.
-
-    setSample( AudioBuffer* sampleBuffer )
-
-Sets the contents of given _sampleBuffer_ as the _buffer for the SampleEvent instance. By default this will set the internal buffer range playback equal to the _sampleStart_, _sampleEnd_ and _sampleLength_ values for 1:1 playback of the source buffer content.
-
-If inherited protected property _destroyableBuffer is set to true, the incoming _sampleBuffer_ is _cloned_ and unique to the SampleEvent (it will be destroyed by the base destructor upon deletion of the SampleEvent). If it set to false, the SampleEvents _buffer will be a pointer to the _sampleBuffer_. This can be used to conserve memory when sharing samples between events (for instance : re-using the same drum snare-sample between SampleEvents).
-
-You can repeatedly call this method to update the contents of the SampleEvent instance. Previous buffers will be deleted (or not) relating to the value of _destroyableBuffer.
-
-    addToSequencer( int samplerNum )
-
-Adds the SampleEvent to the **Sequencer** so it is eligible for playback. SamplerNum corresponds with the index of the SampleEvents associated **SamplerInstrument** inside the sequencers sampler-list.
-
-    removeFromSequencer()
-
-Removes the SampleEvent from the **Sequencer**.
-
-    bool getBufferForRange( AudioBuffer* buffer, int readPos )
-
-Mix in the contents of the SampleEvents buffer starting at given _readPos_, returns boolean value whether or not something was written to given _buffer_.
-
-### protected methods
-
-    init()
-
-Pre-initializes instance properties.
-
-### protected properties
-
-    int _bufferRangeStart
-    int _bufferRangeEnd
-    int _bufferRangeLength
-
-Hold the values of the public getters / setters described above.
-
-    int _samplerNum
-
-Index of the associated **SamplerInstrument** inside the **Sequencer**.
-
 ## BaseSynthEvent
 
 A BaseSynthEvent describes an AudioEvent that synthesizes its contents, i.e. it doesn't reference a buffer containing audio sampled from a recording, but it is self contained in providing its _buffer with audio. As such, your subclass of BaseSynthEvent (see the provided **SynthEvent** in the repository as an example) should provide your own custom methods of synthesizing content.
@@ -432,3 +338,99 @@ Whether the event is executing a rendering operation.
     bool _update
 
 Whether the event is requesting an invocation of _updateProperties_ to adjust to changes.
+
+## SampleEvent
+
+A SampleEvent is a direct subclass of **BaseAudioEvent** and describes and AudioEvent whose source comes from an _external point_, i.e. a recording made of another source in the application, or it contains the contents of an external file, etc. For instance : a SampleEvent can hold the contents of a recording of a snare drum, to be played back as part of a drum machine.
+
+Additionally, a SampleEvent can also have its own playback range _relative to its own buffered content_. This means that while the regular _sampleStart_, _sampleEnd_ and _sampleLength_-properties are used to describe the events duration and position to the Sequencer, the internal playback range will allow the event to playback snippets of its own contents relative to the **Sequencer**s request. For instance : you have a sample of a spoken sentence : "I love this engine" and you want to loop the word "love" for the duration of the event. You set the internal range start and end to the corresponding positions where the word "love" occurs in the buffer, and listen in awe how the SampleEvent will loop that range for the duration of the _sampleLength_. You can see it as an _internal sequencer_ on top of the engine's sequencer.
+
+### constructors / destructor
+
+    SampleEvent();
+
+Constructs a new SampleEvent and invokes its protected _init_-method.
+
+    ~SampleEvent();
+
+Invokes _removeFromSequencer_-method. Note that base **BaseAudioEvent** destructor is also invoked.
+
+### public methods
+
+    int getBufferRangeStart()
+
+Gets the start offset of the SampleEvents custom playback range.
+
+    setBufferRangeStart( int value )
+
+Sets the start offset of the SampleEvents custom playback range to _value_.
+
+    int getBufferRangeEnd()
+
+Gets the end offset of the SampleEvents custom playback range.
+
+    setBufferRangeEnd( int value )
+
+Sets the end offset of the SampleEvents custom playback range to _value_.
+
+    int getBufferRangeLength()
+
+Gets the length of the SampleEvents custom playback range.
+
+    setBufferRangeLength( int value )
+
+Sets the length of the SampleEvents custom playback range to _value_.
+
+    int getReadPointer()
+
+Retrieves the offset of the SampleEvents custom playback range "playback-head position".
+
+    playNow()
+
+Instant audition of the SampleEvent by changing its _sampleStart_-position to the _current position of the Sequencer_ (in other words: now!)
+
+    bool getLoopeable()
+
+Whether this SampleEvent can be looped.
+
+    setLoopeable( bool value )
+
+Enable / disable looping for this SampleEvent.
+
+    setSample( AudioBuffer* sampleBuffer )
+
+Sets the contents of given _sampleBuffer_ as the _buffer for the SampleEvent instance. By default this will set the internal buffer range playback equal to the _sampleStart_, _sampleEnd_ and _sampleLength_ values for 1:1 playback of the source buffer content.
+
+If inherited protected property _destroyableBuffer is set to true, the incoming _sampleBuffer_ is _cloned_ and unique to the SampleEvent (it will be destroyed by the base destructor upon deletion of the SampleEvent). If it set to false, the SampleEvents _buffer will be a pointer to the _sampleBuffer_. This can be used to conserve memory when sharing samples between events (for instance : re-using the same drum snare-sample between SampleEvents).
+
+You can repeatedly call this method to update the contents of the SampleEvent instance. Previous buffers will be deleted (or not) relating to the value of _destroyableBuffer.
+
+    addToSequencer( int samplerNum )
+
+Adds the SampleEvent to the **Sequencer** so it is eligible for playback. SamplerNum corresponds with the index of the SampleEvents associated **SamplerInstrument** inside the sequencers sampler-list.
+
+    removeFromSequencer()
+
+Removes the SampleEvent from the **Sequencer**.
+
+    bool getBufferForRange( AudioBuffer* buffer, int readPos )
+
+Mix in the contents of the SampleEvents buffer starting at given _readPos_, returns boolean value whether or not something was written to given _buffer_.
+
+### protected methods
+
+    init()
+
+Pre-initializes instance properties.
+
+### protected properties
+
+    int _bufferRangeStart
+    int _bufferRangeEnd
+    int _bufferRangeLength
+
+Hold the values of the public getters / setters described above.
+
+    int _samplerNum
+
+Index of the associated **SamplerInstrument** inside the **Sequencer**.
