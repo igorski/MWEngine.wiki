@@ -16,9 +16,9 @@ Where "uniqueID" is the unique identifier used to retrieve the sample from the S
 
 In the not wholly unlikely event that you wish to use audio files as the source of sampled content, you can consider two approaches :
 
-one is to load raw audio resources from the _/res_-folder of your application, meaning you must use JNI to transfer their content to the native layer. The other is to load the from the device storage (internal / SD / other applications, etc.) directly.
+one is to load raw audio resources from the _/res_-folder of your application, meaning you must use JNI to transfer their content to the native layer. The other is to load them from the device storage (internal / SD / other applications, etc.) directly via the filesystem.
 
-MWEngine does NOT supply classes to directly open any kind of audio format. There are many open source libraries available that will open WAV, AIFF, FLAC, etc. It's up to you to implement them. What you need to do is get these libraries to open the file of choice and _extract the uncompressed raw audio data buffer(s)_ from these files and _store them inside an AudioBuffer-instance_. An AudioBuffer basically represents uncompressed multi-channel audio without a file header (it is basically a WAV).
+MWEngine does NOT supply classes to directly open any kind of audio format. There are many open source libraries available that will open WAV, AIFF, FLAC, etc. It's up to you to implement these alongside the MWEngine-library. What you need to do is get these libraries to open the file of choice and _extract the uncompressed, raw audio data buffer(s)_ from these files and _store them inside an AudioBuffer-instance_, remembering that an AudioBuffer represents uncompressed multi-channel audio without a file header (it is basically a headerless WAV).
 
 ### SampleEvent
 
