@@ -8,7 +8,7 @@ If you desire more precision (such as for working with 64th notes, you can chang
 
 When working with the engine from Java using JNI, all calls to SequencerAPI can be made in the _NativeAudioRenderer_-class. When working directly from C++ you have to construct an instance of _SequencerAPI_ (the reason for its omission in the Java approach is the NativeAudioRenderer doubles as a sequencer wrapper). The other examples might show C++ code using pointer logic, but just replace all occurances of _->_ with a dot, and remove all instances of _*_ and you should have your instant translation right there ;)
 
-This example also assumes you're familiar with [loading audio content into the SampleManager.](https://github.com/igorski/MWEngine/wiki/Example-:-working-with-sample-based-content).
+This example also assumes you're familiar with [loading audio content into the SampleManager.](https://github.com/igorski/MWEngine/wiki/Example-:-working-with-sample-based-content) and [SampleEvent](https://github.com/igorski/MWEngine/wiki/AudioEvents)
 
 ### Setting up the Sequencer
 
