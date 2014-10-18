@@ -282,8 +282,21 @@ Index of the associated **SamplerInstrument** inside the **Sequencer**.
 
 ## BaseSynthEvent
 
-A BaseSynthEvent is a subclass of **BaseCacheableAudioEvent**, meaning it is provided with the interface methods for caching its content.
+A BaseSynthEvent is a subclass of **BaseCacheableAudioEvent**, meaning it is provided with the interface methods for caching its content. In order to use caching with a BaseSynthEvent, ensure **EVENT_CACHING** (see _global.h_ is set to true).
 
 A BaseSynthEvent describes an AudioEvent that synthesizes its contents, i.e. it doesn't reference a buffer containing audio sampled from a recording, but it is self contained in providing its _buffer with audio. As such, your subclass of BaseSynthEvent (see the provided **SynthEvent** in the repository as an example) should provide your own custom methods of synthesizing content, and optionally the means to write this content into a cached buffer when desired / applicable.
 
-TODO : documentation is in progress. If the update of this page takes too long for your liking and you'd like to ask a question, refer to the contact page at [www.igorski.nl](http://www.igorski.nl)
+### constructors / destructor
+
+    BaseSynthEvent( float aFrequency, int aPosition, float aLength,
+                    SynthInstrument *aInstrument, bool aAutoCache )
+
+Used to initialize a SynthEvent for use in a _sequenced context_. _aFrequency_ describes the pitch (in Hz) of the note that the event will synthesize. _aPosition_ is the position (in BAR_SUBDIVISIONS) of the event _relative to the Sequencer_ (for instance a value between 0 - 15 per measure when BAR_SUBDIVISIONS is set to 16 to operate in a 16-step sequenced context). _aLength_ is the _duration of the event_ (in BAR_SUBDIVISIONS, note it is floating point). _aInstrument_ is the **SynthInstrument** the SynthEvent instance should correspond to. _aAutoCache_ describes whether the event should automatically cache its contents (see **BaseCacheableAudioEvent**)
+
+    BaseSynthEvent( float aFrequency, SynthInstrument *aInstrument )
+
+Initializes a SynthEvent to be used in a live context, for instance to become audible immediately when the user presses a key on a keyboard corresponding to the given _aInstrument_. Note that caching is disabled for "live SynthEvents" as the user can adjust the instrument properties while holding during the events lifetime (e.g. the duration the "key" is held down on the "keyboard");
+
+    ~BaseSynthEvent()
+
+Removes the event from the **Sequencer** and deletes the **ADSR** envelopes. The base destructors are also invoked automatically.
