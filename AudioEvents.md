@@ -282,7 +282,7 @@ Index of the associated **SamplerInstrument** inside the **Sequencer**.
 
 ## BaseSynthEvent
 
-A BaseSynthEvent is a subclass of **BaseCacheableAudioEvent**, meaning it is provided with the interface methods for caching its content. In order to use caching with a BaseSynthEvent, ensure **EVENT_CACHING** (see _global.h_ is set to true).
+A BaseSynthEvent is a subclass of **BaseCacheableAudioEvent**, meaning it is provided with the interface methods for caching its content. In order to use caching with a BaseSynthEvent, ensure **EVENT_CACHING** (see _global.h_ is set to true). If caching is enabled, the events _buffer-channels will be of _sampleLength_ in size. If caching is however disabled, the _buffer-channels size will be equal to the **BUFFER_SIZE** of the engine to omit unnecessary memory allocation.
 
 A BaseSynthEvent describes an AudioEvent that synthesizes its contents, i.e. it doesn't reference a buffer containing audio sampled from a recording, but it is self contained in providing its _buffer with audio. As such, your subclass of BaseSynthEvent (see the provided **SynthEvent** in the repository as an example) should provide your own custom methods of synthesizing content, and optionally the means to write this content into a cached buffer when desired / applicable.
 
@@ -300,6 +300,25 @@ Initializes a SynthEvent to be used in a live context, for instance to become au
     ~BaseSynthEvent()
 
 Removes the event from the **Sequencer** and deletes the **ADSR** envelopes. The base destructors are also invoked recursively.
+
+### public methods
+
+**override*
+    mixBuffer( AudioBuffer* outputBuffer, int bufferPos,
+               int minBufferPosition, int maxBufferPosition,
+               bool loopStarted, int loopOffset, bool useChannelRange )
+
+Override from **BaseAudioEvent**. Invoked by the Sequencer for _sequenced SynthEvents_. If caching is enabled, the base method is invoked. If caching was disabled, this method will invoke a _render_-request for the length of given _outputBuffer_s bufferSize.
+
+**override**
+    AudioBuffer* getBuffer()
+
+Override from **BaseAudioEvent**. If caching is enabled, this will invoke a _cache_-request (subsequently invoking a _render_) if the events cache hadn't been built yet, prior to returning the buffer pointer.
+
+**override**
+    cache( bool doCallback )
+
+Override from **BaseCacheableAudioEvent**. This will invoke a _render_-request on the event instances _buffer for the full _sampleLength_ of the event.
 
 ### public properties
 
