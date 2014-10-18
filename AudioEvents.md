@@ -299,4 +299,38 @@ Initializes a SynthEvent to be used in a live context, for instance to become au
 
     ~BaseSynthEvent()
 
-Removes the event from the **Sequencer** and deletes the **ADSR** envelopes. The base destructors are also invoked automatically.
+Removes the event from the **Sequencer** and deletes the **ADSR** envelopes. The base destructors are also invoked recursively.
+
+### public properties
+
+    bool isSequenced
+
+Whether the event is sequenced, or is a "live" event that is made audible instantly.
+
+    int position
+    float length
+
+The position and duration of the event (in BAR_SUBDIVISIONS)
+
+### protected properties
+
+    SynthInstrument* _instrument
+
+Pointer to the **SynthInstrument** this event corresponds to.
+
+    float _frequency
+    float _volume
+
+Hold the values referenced by the public getters / setters defined above.
+
+    ADSR* _adsr
+
+An **ADSR** instance that is used to apply the instruments envelope properties onto the rendered content.
+
+    bool _rendering
+
+Whether the event is executing a rendering operation.
+
+    bool _update
+
+Whether the event is requesting an invocation of _updateProperties_ to adjust to changes.
