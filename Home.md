@@ -20,6 +20,8 @@ In this wiki, the API for the MWEngine and related objects is exposed and additi
 
 TODO : write pages on Sequencer API / classes of note, etc. If you have a burning question, send a message to my Github account or contact me via e-mail (see www.igorski.nl for contact form).
 
+### Core classes
+
 ### Usage examples:
 
 The example code is written in Java, assuming exposal of the MWEngine through JNI. For those interested in using the MWEngine solely through C++, the same methods and properties will hold up, just remember to use pointer operators where applicable ;)
