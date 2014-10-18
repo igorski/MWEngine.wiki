@@ -30,7 +30,7 @@ TODO : write pages on Sequencer API / classes of note, etc. If you have a burnin
 
 ### Usage examples:
 
-The example code is written in Java, assuming exposal of the MWEngine through JNI. For those interested in using the MWEngine solely through C++, the same methods and properties will hold up, just remember to use pointer operators where applicable ;)
+There is an example Activity inside the repository showcasing a basic synthesis example using MikroWave's synthesis classes. Further examples are listed below:
 
 * [Example : Working with sample-based content](https://github.com/igorski/MWEngine/wiki/Example-:-working-with-sample-based-content)
 * [Example : Creating a simple drum machine](https://github.com/igorski/MWEngine/wiki/Example-:-Creating-a-simple-drum-machine)
