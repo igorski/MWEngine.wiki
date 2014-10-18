@@ -12,7 +12,7 @@ If you wish to create a custom effect / DSP you can quickly integrate it within 
 
 The only method you need to override / implement is
 
-**process**( AudioBuffer* _sampleBuffer_, bool _isMonoSource_ )
+    process( AudioBuffer* sampleBuffer, bool isMonoSource )
 
 this is the method that is invoked by the engine when it is applying the ProcessingChain. Given _sampleBuffer_ is the incoming AudioBuffer, boolean value _isMonoSource_ describes whether the source of the signal was mono (the sampleBuffer can be multi channel, but these can all be equal in content, e.g. mono-aural).
 
@@ -26,6 +26,7 @@ The only thing you should keep in mind is that the incoming signal is possibly m
     for ( int i = 0, l = sampleBuffer->amountOfChannels; i < l; ++i )
     {
         // grab a pointer to the sample buffer of the current channel
+
         SAMPLE_TYPE* channelBuffer = sampleBuffer->getBufferForChannel( i );
 
         // loop through all samples inside the current channels buffer
@@ -43,6 +44,7 @@ If your operation doesn't alter the stereo spread of the incoming sampleBuffer a
 
     // omit unnecessary cycles by copying the mono content
     // at the end of the first iteration of the outer/channel loop
+
     if ( isMonoSource )
     {
         sampleBuffer->applyMonoSource();
