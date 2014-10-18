@@ -130,7 +130,7 @@ Describes whether this event may invoke a **delete** upon its buffer when the ev
 
 ## BaseCacheableAudioEvent
 
-A BaseCacheableAudioEvent is a convenient subclass of BaseAudioEvent that provides an interface allowing you to cache the contents of the event. If you're creating an extension of a BaseCacheableAudioEvent, you're likely to be creating an events that synthesizes audio, as **SampleEvent**s are cached by their nature!
+A BaseCacheableAudioEvent is a convenient subclass of **BaseAudioEvent** that provides an interface allowing you to cache the contents of the event. If you're creating an extension of a BaseCacheableAudioEvent, you're likely to be creating an events that synthesizes audio, as **SampleEvent**s are cached by their nature!
 
 A practical use case would be a synthesized event that uses expensive mathematical operations to generate a soundwave. Instead of re-rendering this content each time the event should be played, we can cache the first render and read from the cached buffer for all repeated read cycles, until the contents of the cache should be invalidated (for instance : because a property affecting the rendering soundwave changes) and rebuilt.
 
@@ -186,8 +186,104 @@ A "write pointer" that tracks the caching progress. You can for instance cache w
 
 ## SampleEvent
 
-TODO : documentation is in progress. If the update of this page takes too long for your liking and you'd like to ask a question, refer to the contact page at [www.igorski.nl](http://www.igorski.nl)
+A SampleEvent is a direct subclass of **BaseAudioEvent** and describes and AudioEvent whose source comes from an _external point_, i.e. a recording made of another source in the application, or it contains the contents of an external file, etc. For instance : a SampleEvent can hold the contents of a recording of a snare drum, to be played back as part of a drum machine.
+
+Additionally, a SampleEvent can also have its own playback range _relative to its own buffered content_. This means that while the regular _sampleStart_, _sampleEnd_ and _sampleLength_-properties are used to describe the events duration and position to the Sequencer, the internal playback range will allow the event to playback snippets of its own contents relative to the **Sequencer**s request. For instance : you have a sample of a spoken sentence : "I love this engine" and you want to loop the word "love" for the duration of the event. You set the internal range start and end to the corresponding positions where the word "love" occurs in the buffer, and listen in awe how the SampleEvent will loop that range for the duration of the _sampleLength_. You can see it as an _internal sequencer_ on top of the engine's sequencer.
+
+### constructors / destructor
+
+    SampleEvent();
+
+Constructs a new SampleEvent and invokes its protected _init_-method.
+
+    ~SampleEvent();
+
+Invokes _removeFromSequencer_-method. Note that base **BaseAudioEvent** destructor is also invoked.
+
+### public methods
+
+    int getBufferRangeStart()
+
+Gets the start offset of the SampleEvents custom playback range.
+
+    setBufferRangeStart( int value )
+
+Sets the start offset of the SampleEvents custom playback range to _value_.
+
+    int getBufferRangeEnd()
+
+Gets the end offset of the SampleEvents custom playback range.
+
+    setBufferRangeEnd( int value )
+
+Sets the end offset of the SampleEvents custom playback range to _value_.
+
+    int getBufferRangeLength()
+
+Gets the length of the SampleEvents custom playback range.
+
+    setBufferRangeLength( int value )
+
+Sets the length of the SampleEvents custom playback range to _value_.
+
+    int getReadPointer()
+
+Retrieves the offset of the SampleEvents custom playback range "playback-head position".
+
+    playNow()
+
+Instant audition of the SampleEvent by changing its _sampleStart_-position to the _current position of the Sequencer_ (in other words: now!)
+
+    bool getLoopeable()
+
+Whether this SampleEvent can be looped.
+
+    setLoopeable( bool value )
+
+Enable / disable looping for this SampleEvent.
+
+    setSample( AudioBuffer* sampleBuffer )
+
+Sets the contents of given _sampleBuffer_ as the _buffer for the SampleEvent instance. By default this will set the internal buffer range playback equal to the _sampleStart_, _sampleEnd_ and _sampleLength_ values for 1:1 playback of the source buffer content.
+
+If inherited protected property _destroyableBuffer is set to true, the incoming _sampleBuffer_ is _cloned_ and unique to the SampleEvent (it will be destroyed by the base destructor upon deletion of the SampleEvent). If it set to false, the SampleEvents _buffer will be a pointer to the _sampleBuffer_. This can be used to conserve memory when sharing samples between events (for instance : re-using the same drum snare-sample between SampleEvents).
+
+You can repeatedly call this method to update the contents of the SampleEvent instance. Previous buffers will be deleted (or not) relating to the value of _destroyableBuffer.
+
+    addToSequencer( int samplerNum )
+
+Adds the SampleEvent to the **Sequencer** so it is eligible for playback. SamplerNum corresponds with the index of the SampleEvents associated **SamplerInstrument** inside the sequencers sampler-list.
+
+    removeFromSequencer()
+
+Removes the SampleEvent from the **Sequencer**.
+
+    bool getBufferForRange( AudioBuffer* buffer, int readPos )
+
+Mix in the contents of the SampleEvents buffer starting at given _readPos_, returns boolean value whether or not something was written to given _buffer_.
+
+### protected methods
+
+    init()
+
+Pre-initializes instance properties.
+
+### protected properties
+
+    int _bufferRangeStart
+    int _bufferRangeEnd
+    int _bufferRangeLength
+
+Hold the values of the public getters / setters described above.
+
+    int _samplerNum
+
+Index of the associated **SamplerInstrument** inside the **Sequencer**.
 
 ## BaseSynthEvent
+
+A BaseSynthEvent is a subclass of **BaseCacheableAudioEvent**, meaning it is provided with the interface methods for caching its content.
+
+A BaseSynthEvent describes an AudioEvent that synthesizes its contents, i.e. it doesn't reference a buffer containing audio sampled from a recording, but it is self contained in providing its _buffer with audio. As such, your subclass of BaseSynthEvent (see the provided **SynthEvent** in the repository as an example) should provide your own custom methods of synthesizing content, and optionally the means to write this content into a cached buffer when desired / applicable.
 
 TODO : documentation is in progress. If the update of this page takes too long for your liking and you'd like to ask a question, refer to the contact page at [www.igorski.nl](http://www.igorski.nl)
