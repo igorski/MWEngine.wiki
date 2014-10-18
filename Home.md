@@ -25,6 +25,7 @@ TODO : write pages on Sequencer API / classes of note, etc. If you have a burnin
  * [AudioBuffer](https://github.com/igorski/MWEngine/wiki/AudioBuffer)
  * [AudioChannel](https://github.com/igorski/MWEngine/wiki/AudioChannel)
  * [AudioEvents](https://github.com/igorski/MWEngine/wiki/AudioEvents)
+ * [Instruments](https://github.com/igorski/MWEngine/wiki/Instruments)
  * [Sequencer](https://github.com/igorski/MWEngine/wiki/Sequencer) 
 
 ### Usage examples:
