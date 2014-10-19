@@ -6,7 +6,7 @@ For all explanations on this page, we'll assume we're working with a sample rate
 
 If you desire more precision (such as for working with 64th notes, you can change this number accordingly).
 
-When working with the engine from Java using JNI, all calls to SequencerAPI can be made in the _NativeAudioRenderer_-class. When working directly from C++ you have to construct an instance of _SequencerAPI_ (the reason for its omission in the Java approach is the NativeAudioRenderer doubles as a sequencer wrapper). The other examples might show C++ code using pointer logic, but just replace all occurances of _->_ with a dot, and remove all instances of _*_ and you should have your instant translation right there ;)
+When working with the engine from Java using JNI, all calls to SequencerAPI can be made using the **NativeAudioRenderer**-class. When working directly from C++ you'll have to construct an instance of **SequencerAPI** (the reason for its omission in the Java approach is that the NativeAudioRenderer doubles as a sequencer wrapper). The other examples might show C++ code using pointer logic, but just replace all occurances of _->_ with a dot, and remove all instances of _*_ and you should have your instant translation right there ;)
 
 This example also assumes you're familiar with [loading audio content into the SampleManager](https://github.com/igorski/MWEngine/wiki/Example-:-working-with-sample-based-content) and [SampleEvents](https://github.com/igorski/MWEngine/wiki/AudioEvents).
 
@@ -14,12 +14,12 @@ This example also assumes you're familiar with [loading audio content into the S
 
 First up we instruct the sequencer that it should loop through 8 measures, run at a tempo of 100 BPM and we are using 4/4 time.
 
-Java code using _NativeAudioRenderer_ :
+Java code using **NativeAudioRenderer** :
 
     _audioRendererInstance.setTempo( 100, 4, 4 );
     _audioRendererInstance.updateMeasures( 8 );
 
-C++ code using _SequencerAPI_ :
+C++ code using **SequencerAPI** :
 
     _sequencerAPIinstance->setTempo( 100, 4, 4 );
     _sequencerAPIinstance->updateMeasures( 8, MEASURE_SUBDIVISIONS );
@@ -92,25 +92,5 @@ and now the snare drums:
 
     enqueueSample( snareEvent1, 0, 6 );  // first measure, seventh sixteenth note
     enqueueSample( snareEvent2, 0, 14 ); // first measure, fifteenth sixteenth note
-
-you're all done.
-
-### but I don't hear anything...
-
-Quite right! By default SampleEvents define the time and length at which a referenced sample should play, however it has no connection to the sequencer yet. We must first create a **SampledInstrument**.
-
-A SampledInstrument can, in this case, be thought of as the "drum machine". It has its own **AudioChannel** (i.e. "track on the mixer") which in turn has its own **ProcessingChain** (for effects modules). We create and instantly add the SampledInstrument to the **Sequencer** (so it can query its contents, like so:)
-
-    SampledInstrument* instrument = new SampledInstrument();
-
-under the hood, this constructor will add it to the Sequencer by pushing it into the sampler Vector:
-
-    sequencer::samplers.push_back( this );
-
-The SampledInstrument will now have a _index_-property which is an integer merely stating its index inside the Sequencers samplers-Vector. If this is the first and only SampledInstrument in our application, we can safely say its index is 0.
-
-Now we add all our kickEvents and sampledEvents one by one to this instrument by invoking their _addToSequencer_-methods:
-
-    _sampleEvent->addToSequencer( instrument->index );
 
 Et voila. We now have a sequencer looping through eight measures, playing a simple drum pattern during the first measure ;)
