@@ -54,6 +54,14 @@ We'd like the event to become audible on the third beat of the measure. It's _sa
 
 We don't like the events audio to be cut off before having played for the total _sampleLength_, as such its _sampleEnd_ should be at ( sampleStart 66150 + sampleLength 22050 == ) 88200 samples.
 
+    bool getLoopeable()
+
+Whether this event instance can loop its contents.
+
+    setLoopeable( bool value )
+
+Enable / disable looping for this event instance.
+
     bool deletable()
 
 Whether the AudioEvent instance can be deleted.
@@ -116,6 +124,7 @@ Will delete the buffer contents when the AudioEvent has its _destroyableBuffer_-
     int  _sampleEnd
     int  _sampleLength
     bool _enabled
+    bool _loopeable
     bool _deleteMe
     bool _locked
 
@@ -351,9 +360,9 @@ Additionally, a SampleEvent can also have its own playback range _relative to it
 
 ### constructors / destructor
 
-    SampleEvent();
+    SampleEvent( BaseInstrument* aInstrument );
 
-Constructs a new SampleEvent and invokes its protected _init_-method.
+Constructs a new SampleEvent and invokes its protected _init_-method. _aInstrument_ is the **SamplerInstrument** the event instance belongs to.
 
     ~SampleEvent();
 
@@ -393,14 +402,6 @@ Retrieves the offset of the SampleEvents custom playback range "playback-head po
 
 Instant audition of the SampleEvent by changing its _sampleStart_-position to the _current position of the Sequencer_ (in other words: now!)
 
-    bool getLoopeable()
-
-Whether this SampleEvent can be looped.
-
-    setLoopeable( bool value )
-
-Enable / disable looping for this SampleEvent.
-
     setSample( AudioBuffer* sampleBuffer )
 
 Sets the contents of given _sampleBuffer_ as the _buffer for the SampleEvent instance. By default this will set the internal buffer range playback equal to the _sampleStart_, _sampleEnd_ and _sampleLength_ values for 1:1 playback of the source buffer content.
@@ -409,9 +410,9 @@ If inherited protected property _destroyableBuffer is set to true, the incoming 
 
 You can repeatedly call this method to update the contents of the SampleEvent instance. Previous buffers will be deleted (or not) relating to the value of _destroyableBuffer.
 
-    addToSequencer( int samplerNum )
+    addToSequencer()
 
-Adds the SampleEvent to the **Sequencer** so it is eligible for playback. SamplerNum corresponds with the index of the SampleEvents associated **SamplerInstrument** inside the sequencers sampler-list.
+Adds the SampleEvent to its associated instruments event queue, so the **Sequencer** can make the event eligible for playback.
 
     removeFromSequencer()
 
@@ -423,7 +424,7 @@ Mix in the contents of the SampleEvents buffer starting at given _readPos_, retu
 
 ### protected methods
 
-    init()
+    init( BaseInstrument* instrument )
 
 Pre-initializes instance properties.
 
@@ -435,6 +436,6 @@ Pre-initializes instance properties.
 
 Hold the values of the public getters / setters described above.
 
-    int _samplerNum
+    BaseInstrument* _instrument
 
-Index of the associated **SamplerInstrument** inside the **Sequencer**.
+The **SampledInstrument** the event belongs to.
