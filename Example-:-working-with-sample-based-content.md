@@ -24,19 +24,19 @@ MWEngine does NOT supply classes to directly open any kind of audio format. Ther
 
 ### SampleEvent
 
-Is the base class for all AudioEvents which differs from the **BaseAudioEvent** in that it supplies a method to set an external source as the events **AudioBuffer**, along with different methods to allow range-based playback (for instance to only play parts of the buffer in a loop, for auditioning, etc.).
+Is the base class for all AudioEvents that differs from its parent **BaseAudioEvent** in that it supplies a method to set an external source as the events **AudioBuffer**, along with different methods to allow range-based playback (for instance to only play parts of the buffer in a loop, for auditioning, etc.).
 
-However, before we can create a SampleEvent instance, we first need an instrument it should reference.
+However, before we can create a new SampleEvent instance, we first need an instrument it should reference.
 
 ### Creating a sequenced sample based pattern
 
 So how do we (quickly) get sequenced sound going ?
 
-In order to play sequenced samples, you will need a **SampledInstrument**, which is basically a class that will hold SampleEvents in an event queue which can be read by the **Sequencer**. Additionally the instrument holds a unique **AudioChannel** (meaning the instrument has its own "mixer track"), containing a **ProcessingChain**. We create one like so:
+In order to play sequenced samples, you will need a **SampledInstrument**, which is basically a class that will hold SampleEvents in an event queue which can be read by the **Sequencer**. Additionally the instrument holds a unique **AudioChannel** (meaning the instrument has its own "mixer track" and **ProcessingChain**). We create one like so:
 
     SampledInstrument* instrument = new SampledInstrument();
 
-Now that we have an instrument, let's get back to our exercise and keep the drum machine example in mind; let's say we'd like to create a SampleEvent that should sound the snare sample. Let's start by constructing the SampleEvent instance:
+Now that we have an instrument (which has automatically registered itself into the sequencer), let's get back to our exercise by keeping the drum machine-example in mind; let's say we'd like to create a SampleEvent that should sound the snare sample. Let's start by constructing the SampleEvent instance:
 
     SampleEvent* snareEvent = new SampleEvent( instrument );
 
