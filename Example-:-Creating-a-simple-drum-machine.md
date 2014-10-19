@@ -47,7 +47,7 @@ C++:
 
     void enqueueSample( SampleEvent* sample, int startMeasure, int offset )
     {
-        final int bytesPerBar = AudioEngine::bytes_per_bar; // will always match current tempo, time sig at right sample rate
+        int bytesPerBar = AudioEngine::bytes_per_bar; // will always match current tempo, time sig at right sample rate
   
         int startOffset = bytesPerBar * startMeasure; // is start of given measure
         startOffset   += ( bytesPerBar / MEASURE_SUBDIVISIONS ) * offset;
