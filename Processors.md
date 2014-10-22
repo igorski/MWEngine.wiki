@@ -14,11 +14,11 @@ The only method you need to override / implement is
 
     process( AudioBuffer* sampleBuffer, bool isMonoSource )
 
-this is the method that is invoked by the engine when it is applying the ProcessingChain. Given _sampleBuffer_ is the incoming AudioBuffer, boolean value _isMonoSource_ describes whether the source of the signal was mono (the sampleBuffer can be multi channel, but these can all be equal in content, e.g. mono-aural).
+this is the method that is invoked by the engine when it is applying the ProcessingChain. Given _sampleBuffer_ is the source **AudioBuffer** to operate on while boolean value _isMonoSource_ describes whether the source of the signal was/is mono (the sampleBuffer can be multi-channel, but the channels can all be equal in content and thus be mono-aural).
 
 All the superhuman mathematics you can come up with to add excitement to the signal should occur inside this method.
 
-The only thing you should keep in mind is that the incoming signal is possibly multi-channel, and that you should operate on all samples inside the incoming buffer. As such it is likely the body of your process-function will look like this:
+Keeping in mind that the incoming buffer is possibly multi-channel, it is likely the body of your process-function will look like this:
 
     int bufferSize = sampleBuffer->bufferSize; // size of a single buffer
 
@@ -36,6 +36,8 @@ The only thing you should keep in mind is that the incoming signal is possibly m
         }
     }
 
+When the processor is applied from a ProcessingChain the _sampleBuffer_ is a temporary buffer (of the corresponding AudioChannel) with a length of **BUFFER_SIZE** (defined in _global.h_), which contains the mixed-in contents of the channels AudioEvents. As such the processor is _not_ operating directly on the source content (e.g. SampleEvents, SynthEvents, etc.) but merely applying its effect for the current output buffer only.
+
 ### Making a process light on CPU resources
 
 It is recommended that all properties of your DSP are cached outside of the _process_-method instead of re-calculating these upon each iteration.
@@ -50,3 +52,20 @@ If your operation doesn't alter the stereo spread of the incoming sampleBuffer a
         sampleBuffer->applyMonoSource();
         break;
     }
+
+Additionally, you can consider caching the output of a Processor by storing the result as a separate AudioBuffer or even a **SampleEvent** (see below). This is especially feasible for heavy DSP operations that can be taxing on the processor or on processors whose output is equal at any given time (if the incoming buffer is also equal!).
+
+### Committing the result of a DSP process to a SampleEvent
+
+If you intend to apply a DSP process only once and have the affected output stored as a SampleEvent, it must be nice to know that this is possible! ;)
+
+A BaseProcessor will operate directly on the contents of the given _sampleBuffer_ and _overwrite_ the source. As stated above, when the processor is applied in the ProcessingChain of an AudioChannel the incoming _sampleBuffer_ is a _temporary_ buffer. You can however, pass in in _any kind_ of **AudioBuffer**-instance to overwrite its contents: 
+
+    processorInstance->process( sampleEventInstance->getBuffer(), sampleEventInstance->amountOfChannels == 1 );
+
+In the code above, the result of _processorInstance_ has been applied directly to the AudioBuffer of given _sampleEventInstance_. If you wish to keep a copy of the original data of _sampleEventInstance_, you can create a clone and process that instead : 
+
+    SampleEvent* sampleEventClone = sampleEventInstance->clone();
+    processorInstance->process( sampleEventClone->getBuffer(), sampleEventClone->amountOfChannels == 1 );
+
+In the code above, we have cloned _sampleEventInstance_ to _sampleEventClone_ and applied the result of _processorInstance_ directly to the clone's AudioBuffer.
