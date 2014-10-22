@@ -58,13 +58,14 @@ The engine has no rendering logic (as in: synthesis or signal processing) apart 
 * engine requests from the Sequencer all AudioChannels, which will contain the AudioEvents that are playing during the given _buffer start position_ to _buffer end position_-range (buffer end equals the start position plus the buffer size).
 * engine checks if recording mode is active, if so, records input for a single buffer size.
 * engine processes each individual AudioChannel as follows:
- 1. each AudioEvent inside the channel renders its content (i.e. synthesizes audio/writes its cached sample) for the given buffer range into the channels buffer.
+ 1. each AudioEvent inside the channel renders its content (i.e. synthesizes audio/writes its cached sample) for the given buffer range into the channels temporary buffer.
  1. if the AudioChannel contains "live" events (i.e. channel belongs to an instrument playing non-sequenced input) these are mixed into the channel buffer.
- 1. the AudioChannels processing chain is applied to the channel buffer for application of effects and processing.
- 1. in case caching is enabled, the engine now writes the cache into the channels cached buffer.
-* after all AudioChannels buffers are merged into the "master strip"-buffer the engine applies limiting and both a LP and HP filter to prevent output clipping.
+ 1. the AudioChannels **ProcessingChain** is applied to the channel buffer for application of effects and processing.
+ 1. in case caching is enabled, the engine now appends the buffer contents into the channels cache.
+* after all AudioChannels buffers are merged into the "master strip"-buffer the engine applies the master bus ProcessingChain (for instance: limiting and/or HP filtering to prevent output clipping).
 * audio is now written into queued output buffer.
 * if output recording was enabled, this iteration is now written into the DiskWriter.
+* all AudioChannel buffers are cleared for the next iteration.
 * engine increments _buffer_start_position_ with the buffer size for next iteration.
 
 This is where the thread is now complete and locks execution until the ring buffer has finished playing the currently queued buffer and enqueues the just rendered buffer for the next play cycle, once this occurs, the loop continues onto its next cycle.
