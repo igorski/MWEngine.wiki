@@ -2,7 +2,7 @@ An Instrument is basically a convenient wrapping object which provides you with 
 
 An Instrument will take care of registering your events into the **Sequencer**, so the **AudioEngine** can render the contents of the instrument into audible output.
 
-In the average application it is likely that each audio source that you desire to be a separate entity from the other sources, is registered into a unique Instrument. For instance, you can have a **SynthInstrument** for a bass synthesizer, another one for a lead synthesizer, a **SamplerInstrument** for playing drumloops, etc. Anything that you basically want to be able to process / blend independently from other sources warrants its own instrument.
+In the average application it is likely that each audio source that you desire to be a separate entity from the other sources, is registered into a unique Instrument. For instance, you can have a **SynthInstrument** for a bass synthesizer, another one for a lead synthesizer, a **SampledInstrument** for playing drumloops, etc. Anything that you basically want to be able to process / blend independently from other sources warrants its own instrument.
 
 There is no limit on the amount of instruments you use in MWEngine, as long as the CPU of the device running the application can handle them!
 
@@ -24,11 +24,11 @@ The destructor will invoke _unregisterFromSequencer_() and will _delete_ the ins
 
     bool hasEvents()
 
-Should return whether this instrument instance holds any events that can be collected by the Sequencer. Must be implemented by inheriting classes.
+Should return whether this instrument instance holds any events that can be collected by the Sequencer. Returns false and must be implemented by inheriting classes when applicable.
 
     bool hasLiveEvents()
 
-Should return whether this instrument instance holds any live events that should be made audible instantly by the Sequencer. These events are separated from _sequenced events_ (see _hasEvents_()) for clearer separation. Must be implemented by inheriting classes.
+Should return whether this instrument instance holds any live events that should be made audible instantly by the Sequencer. These events are separated from _sequenced events_ (see _hasEvents_()) for clearer separation. Returns false and must be implemented by inheriting classes when applicable.
 
     std::vector<BaseAudioEvent*>* getEvents()
 
@@ -58,10 +58,89 @@ Will register the instrument instance inside the **Sequencer**. From this point 
 
 Will unregister the instrument instance from the **Sequencer**. This will ensure that the instruments AudioEvents are not played back by the Sequencer. This is likely to be used only when deleting the instrument, if you wish to temporarily silence the instrument, you can mute its **AudioChannel** as this will also omit unnecessary CPU usage.
 
-## SamplerInstrument
+### public properties
+
+    AudioChannel* audioChannel
+
+Pointer to the **AudioChannel** that is used to output the instruments contents.
+
+## SampledInstrument
+
+A SampledInstrument is the base Instrument class to use when all its AudioEvents are **SampleEvents** (i.e. their source holds a constant value, likely from an external file). A SampledInstrument has no live events (And will not override the BaseInstrument-declarations related to these event types).
+
+### constructor / destructor
+
+    SampledInstrument()
+
+Will create a new SampledInstrument instance, construct its **AudioChannel**, initialize its _audioEvents_-vector and register it inside the Sequencer (see _registerInSequencer_()).
+
+    ~SampledInstrument()
+
+Clears the instruments _audioEvents_-vector (NOTE : this will NOT delete the individual AudioEvents). Will also invoke **BaseInstrument**-destructor by default.
+
+### public properties
+
+    int index
+
+Is the index of the instruments-vector inside the Sequencer.
+
+    std::vector<BaseAudioEvent*>* audioEvents
+
+The vector holding all the **AudioEvents** registered inside the instrument instance.
 
 ## SynthInstrument
 
-TODO : write up on these.
+A SynthInstrument describes an instrument that will synthesize its audio, rather than play back samples. It has both sequenced and live events.
 
-If you can't wait and have a burning question, send a message using the contact form on www.igorski.nl
+### constructor / destructor
+
+    SynthInstrument()
+
+Will invoke the _init_-method and register the instrument inside the **Sequencer** (see _registerInSequencer_()).
+
+    ~SynthInstrument()
+
+Will delete the **ADSR**, **RouteableOscillator** and **AudioEvent**-vectors for both the _sequenced_ and _live_ events. Will also invoke **BaseInstrument**-destructor by default.
+
+### public methods
+
+**override**
+
+    void updateEvents()
+
+Will invoke the _invalidateProperties_ (see **SynthEvent**) for both the _sequenced_ and _live_ events.
+
+### protected methods
+
+    void init()
+
+Will construct new **ADSR-**, **Arpeggiator-** and **RouteableOscillator**-instances which can be used by the added **AudioEvents** to apply envelopes and additional effects to the synthesized content. Will also initialize public properties and construct the instruments **AudioChannel** and its vectors for holding the _sequenced_ and _live_ events.
+
+### public properties
+
+    int waveform;
+    int octave;
+    int keyboardOctave;
+    float keyboardVolume;
+
+Properties of the synthesizer.
+ 
+    bool osc2active;
+    int osc2waveform;
+    float osc2detune;
+    int osc2octaveShift;
+    int osc2fineShift;
+
+Properties of the synthesizers secondary oscillator (see **SynthEvent**).
+
+    Arpeggiator* arpeggiator; 
+    bool arpeggiatorActive;
+    RouteableOscillator *rOsc;
+    ADSR* adsr;
+
+The modules that are applied to the synthesized contents of the AudioEvents.
+
+    std::vector<BaseAudioEvent*>* audioEvents;
+    std::vector<BaseAudioEvent*>* liveAudioEvents;
+
+The vectors that will hold the _sequenced_ and _live_ events.
