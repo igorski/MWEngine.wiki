@@ -118,29 +118,29 @@ Will construct new **ADSR-**, **Arpeggiator-** and **RouteableOscillator**-insta
 
 ### public properties
 
-    int waveform;
-    int octave;
-    int keyboardOctave;
-    float keyboardVolume;
+    int waveform
+    int octave
+    int keyboardOctave
+    float keyboardVolume
 
 Properties of the synthesizer.
  
-    bool osc2active;
-    int osc2waveform;
-    float osc2detune;
-    int osc2octaveShift;
-    int osc2fineShift;
+    bool osc2active
+    int osc2waveform
+    float osc2detune
+    int osc2octaveShift
+    int osc2fineShift
 
 Properties of the synthesizers secondary oscillator (see **SynthEvent**).
 
-    Arpeggiator* arpeggiator; 
-    bool arpeggiatorActive;
-    RouteableOscillator *rOsc;
-    ADSR* adsr;
+    Arpeggiator* arpeggiator
+    bool arpeggiatorActive
+    RouteableOscillator *rOsc
+    ADSR* adsr
 
 The modules that are applied to the synthesized contents of the AudioEvents.
 
-    std::vector<BaseAudioEvent*>* audioEvents;
-    std::vector<BaseAudioEvent*>* liveAudioEvents;
+    std::vector<BaseAudioEvent*>* audioEvents
+    std::vector<BaseAudioEvent*>* liveAudioEvents
 
 The vectors that will hold the _sequenced_ and _live_ events.
