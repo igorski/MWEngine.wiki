@@ -101,3 +101,8 @@ Specifies the maximum buffer position (relative to the Sequencers "playback head
 Should you desire your AudioChannel to play a loop (for instance: the AudioChannel holds a sequenced drumloops events) over the total Sequence length, you specify a max buffer position other than 0.
 
 An example : the Sequencers tempo is 120 BPM at 4/4 time and the engine is synthesizing at 44.1 kHz. Each measure is 88200 samples in length. The Sequencer is looping for 8 measures, as such its maximum buffer position is at ( 88200 * 8 == ) 705600 samples. The current AudioChannel instance however should endlessly loop its events for a single measure, as such its _aMaxBufferPosition_ should be 88200. This indicates that when the Sequencer starts reading beyond the first measure, it will read from this AudioChannel instances first measure instead.
+
+    std::vector<BaseAudioEvent*> audioEvents
+    std::vector<BaseAudioEvent*> liveEvents
+
+These vectors will _temporarily_ hold all **AudioEvents** that should be played back for the current render cycle of the **AudioEngine**. The contents of these vectors are maintained by the _add(Live)Event_()-methods which are invoked by the **Sequencer**.
