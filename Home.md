@@ -25,6 +25,7 @@ In this wiki, the API for the MWEngine and related objects is exposed and additi
  * [AudioEvents](https://github.com/igorski/MWEngine/wiki/AudioEvents)
  * [Instruments](https://github.com/igorski/MWEngine/wiki/Instruments)
  * [Sequencer](https://github.com/igorski/MWEngine/wiki/Sequencer) 
+ * [ProcessingChain](https://github.com/igorski/MWEngine/wiki/ProcessingChain)
 
 ### Usage examples:
 
