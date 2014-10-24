@@ -27,6 +27,12 @@ In this wiki, the API for the MWEngine and related objects is exposed and additi
  * [Sequencer](https://github.com/igorski/MWEngine/wiki/Sequencer) 
  * [ProcessingChain](https://github.com/igorski/MWEngine/wiki/ProcessingChain)
 
+### Monitoring changes of the engine
+
+How to follow state changes (i.e. updates of tempo, sequence position) either on the native side in C++ or via JNI in Java : 
+
+ * [Monitoring state changes of the engine[(https://github.com/igorski/MWEngine/wiki/Monitoring-state-changes-of-the-engine)
+
 ### Usage examples:
 
 There is an example Activity inside the repository showcasing a basic synthesis example using MikroWave's synthesis classes. Further examples are listed below:
