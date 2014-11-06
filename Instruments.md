@@ -50,6 +50,8 @@ Should flush all registered AudioEvents from the instrument. Must be implemented
 
 Convenience method to remove a single given _aEvent_ from the instrument. Returns boolean value indicating whether the event has actually been removed. Must be implemented by inheriting classes.
 
+This method is invoked by the Sequencer when, for instance, a SynthEvent has been marked as deletable (i.e. it will no longer be used by the instrument and can be disposed). As it is possible that the AudioEngine might be reading from the events buffers at this moment, the deletion is actually postponed (by marking it as deletable) until the Sequencer is querying whether the event is eligible for playback. When it finds its marked as deleted, it will _remove the event from the Instruments audioEvents-list_ and invoke this method. It is up to the instrument to determine what should happen (for instance invoke an actual destructor now it is safe to dispose the event, or keep the event in a pool if it is likely to be re-used at a later stage). 
+
     void registerInSequencer()
 
 Will register the instrument instance inside the **Sequencer**. From this point on, the Sequencer will query the instrument for **AudioEvents** that are eligible for playback at the Sequencers current playback position. This method also has a safeguard to prevent the same instrument from being added multiple times.
