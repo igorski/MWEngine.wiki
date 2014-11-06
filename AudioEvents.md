@@ -64,7 +64,7 @@ Enable / disable looping for this event instance.
 
     bool deletable()
 
-Whether the AudioEvent instance can be deleted.
+Whether the AudioEvent instance can be deleted (also see _removeEvent_ in **BaseInstrument**).
 
     setDeletable( bool value )
 
