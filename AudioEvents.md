@@ -398,11 +398,11 @@ Sets the length of the SampleEvents custom playback range to _value_.
 
 Retrieves the offset of the SampleEvents custom playback range "playback-head position".
 
-    playNow()
+    void playNow()
 
 Instant audition of the SampleEvent by changing its _sampleStart_-position to the _current position of the Sequencer_ (in other words: now!)
 
-    setSample( AudioBuffer* sampleBuffer )
+    void setSample( AudioBuffer* sampleBuffer )
 
 Sets the contents of given _sampleBuffer_ as the _buffer for the SampleEvent instance. By default this will set the internal buffer range playback equal to the _sampleStart_, _sampleEnd_ and _sampleLength_ values for 1:1 playback of the source buffer content.
 
@@ -410,13 +410,17 @@ If inherited protected property _destroyableBuffer is set to true, the incoming 
 
 You can repeatedly call this method to update the contents of the SampleEvent instance. Previous buffers will be deleted (or not) relating to the value of _destroyableBuffer.
 
-    addToSequencer()
+    void addToSequencer()
 
 Adds the SampleEvent to its associated instruments event queue, so the **Sequencer** can make the event eligible for playback.
 
-    removeFromSequencer()
+    void removeFromSequencer()
 
 Removes the SampleEvent from the **Sequencer**.
+
+    void swapInstrument( BaseInstrument* aInstrument )
+
+Switch the instrument the event belongs to. You can invoke this method to use the same event over different processing chains (for instance because you want a certain accent / effect to occur at a dynamic interval, e.g. : playing a snare sound over a chain with a delay effect on each 2nd loop, etc.). If the event instance was added to the **Sequencer** (and thus eligible for playback) it will automatically be added for the new _aInstrument_ (after being unregistered from the current instrument).
 
     bool getBufferForRange( AudioBuffer* buffer, int readPos )
 
