@@ -37,7 +37,7 @@ In this wiki, the API for the MWEngine and related objects is exposed and additi
  * [BufferUtility]
  * [DiskWriter]
  * [SampleManager]
- * [TablePool]
+ * [TablePool](https://github.com/igorski/MWEngine/wiki/TablePool)
  * [Utils]
  * [WaveWriter]
 
