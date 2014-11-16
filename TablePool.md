@@ -4,7 +4,7 @@ The TablePool provides a namespace containing static methods to retrieve cached 
 
     void TablePool::getTable( WaveTable* waveTable, int waveformType )
 
-Fills given _waveTable_ with a wave table representing given _waveformType_ (using the **WaveGenerator**). Note that _waveformType_ must be a valid value in the **WaveForms**-enumeration (see _global.h_).
+Fills given _waveTable_ with a wave table representing given _waveformType_. Note that _waveformType_ must be a valid value in the **WaveForms**-enumeration (see _global.h_).
 
 This invocation tells the pool to look for the presence of a table for the given _waveformType_, that was rendered at the _tableLength_ of the given _waveTable_. If it existed, the cached table's buffer is _cloned into the given waveTable_. If it didn't exist, the **WaveGenerator** will render the table after which the result is both applied to the given _waveTable_ as well as stored inside the TablePool. Subsequent requests for the same _waveformType_ for tables with the same _tableLength_ omit the generation of the table and simple clone the cached version into _waveTable_.
 
