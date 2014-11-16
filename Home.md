@@ -26,6 +26,20 @@ In this wiki, the API for the MWEngine and related objects is exposed and additi
  * [Instruments](https://github.com/igorski/MWEngine/wiki/Instruments)
  * [Sequencer](https://github.com/igorski/MWEngine/wiki/Sequencer) 
  * [ProcessingChain](https://github.com/igorski/MWEngine/wiki/ProcessingChain)
+ * [WaveTable](https://github.com/igorski/MWEngine/wiki/WaveTable)
+
+### Generators
+
+ * [WaveGenerator](https://github.com/igorski/MWEngine/wiki/WaveGenerator)
+
+### Utilities
+
+ * [BufferUtility]
+ * [DiskWriter]
+ * [SampleManager]
+ * [TablePool]
+ * [Utils]
+ * [WaveWriter]
 
 ### Monitoring changes of the engine
 
