@@ -1,4 +1,4 @@
-## Configuration
+### Engine configuration
 
 The main MWEngine configuration is described in _global.h_ first up there is the compile time defined constant _PRECISION_ which indicates the resolution of the samples (in global constant _SAMPLE_TYPE_). If _PRECISION_ is defined as 1, samples will be of a 32-bit floating point type _float_. When _PRECISION_ is defined as 2, samples will be of 64-bit double precision floating point type _double_. Generally speaking, most Android devices have a negligible difference in CPU consumption between the two, but note that while 64-bit floating point gives better audio quality, it also consumes twice the memory.
 
@@ -24,3 +24,43 @@ _CHANNEL_CACHING_ describes whether the output of an *AudioChannel* and its *Pro
 _EVENT_CACHING_ describes whether AudioEvents will cache their buffer contents. This is currently only implemented by *SynthEvent* (as a basic *SampleEvent* will contain a fully cached sample buffer by design). If a SynthEvent (one that gets played frequently) has a particularly expensive synthesis routine, it can cache its buffer after it has been synthesized fully. This has the benefit that it frees up CPU resources upon repeated plays, but like all caching routines comes at the expensive of using more memory. Note that when the properties of the event change (properties that affect the outcome of the synthesized buffer!) the cache should be invalidated so it can be rebuilt.
 
 _SAMPLE_RATE_ (in Hz) and _BUFFER_SIZE_ (in samples) must be defined prior to engine start (see _sequencer_api.h_'s "prepare"-method) and **cannot** be fixed inside the compiled application as optimal sample rates and buffer size differ per device (query the [Android AudioManager](http://developer.android.com/reference/android/media/AudioManager.html) from the Java SDK to fetch these).
+
+### Engine initialization (C++)
+
+The audio engine runs as a daemon, in that it is _continuously processing audio in- and output_, even when there is nothing to render (for instance : because the Sequencer is actually paused). As such, the engine should be started inside a thread. All other operations (creation of instruments, addition of events, application of effects) must occur outside this thread to prevent glitches in output.
+
+The engine is started using the **AudioEngine** namespace (_audioengine.h_) and has the following public methods:
+
+    void start();
+
+Should be invoked from inside a thread as it starts the render cycle. The cycle uses a ring buffer and callback mechanism, after the device has finished rendering the output of a single buffer, the callback is executed so the render loop can start its next iteration upon the newly enqueued buffer.
+
+    void stop();
+
+Stops the render thread. This will immediately halt all audio processing and output. Note that if you merely wish to _pause_ your **Sequencer**, use the **SequencerAPI**.
+
+    void reset();
+
+Resets the state of the engine (rewinds the sequencer and disables all recording states).
+
+For subsequent control of the Sequencer, you must create an instance of **SequencerAPI**.
+
+### Engine initialization (from Java)
+
+If you're intending to use the MWEngine for applications written in Java, the initialization is slightly different, as it is delegated to the _nl.igorski.lib.audio.renderer.**NativeAudioRenderer**_-class.
+
+Construct a new instance of this NativeAudioRenderer by referencing the app Context (e.g. main Activity) :
+
+    NativeAudioRenderer( Context aContext )
+
+This will also invoke the public _initJNI()_-method which prepares communication with the native layer code. If the bridge has been established, the static _ handleBridgeConnected()_-method of the NativeAudioRenderer class will be invoked.
+
+Proceed to prepare the engine's audio output (will override the associated values described in _global.h_):
+
+    void createOutput( int aSampleRate, int aBufferSize )
+
+where _aSampleRate_ is the desired sample rate in Hz and _aBufferSize_ the length (in samples) of a single buffer in the audio engine's ringbuffer queue. Remember : the smaller the buffer size, the lower the latency, but potentially the heavier it gets on the CPU.
+
+    void start()
+
+Creates a new thread, and starts the render cycle of the native layer **AudioEngine**. The application is now ready for outputting audio!
