@@ -31,15 +31,15 @@ The audio engine runs as a daemon, in that it is _continuously processing audio 
 
 The engine is started using the **AudioEngine** namespace (_audioengine.h_) and has the following public methods:
 
-    void start();
+    void AudioEngine::start();
 
 Should be invoked from inside a thread as it starts the render cycle. The cycle uses a ring buffer and callback mechanism, after the device has finished rendering the output of a single buffer, the callback is executed so the render loop can start its next iteration upon the newly enqueued buffer.
 
-    void stop();
+    void AudioEngine::stop();
 
 Stops the render thread. This will immediately halt all audio processing and output. Note that if you merely wish to _pause_ your **Sequencer**, use the **SequencerAPI**.
 
-    void reset();
+    void AudioEngine::reset();
 
 Resets the state of the engine (rewinds the sequencer and disables all recording states).
 
@@ -47,7 +47,7 @@ For subsequent control of the Sequencer, you must create an instance of **Sequen
 
 ### Engine initialization (from Java)
 
-If you're intending to use the MWEngine for applications written in Java, the initialization is slightly different, as it is delegated to the _nl.igorski.lib.audio.renderer.**NativeAudioRenderer**_-class.
+If you're intending to use the MWEngine for applications written in Java, the initialization is slightly different, as it is delegated to the _nl.igorski.lib.audio.renderer.**NativeAudioRenderer**_-class, which also maintains its own instance of **SequencerAPI**.
 
 Construct a new instance of this NativeAudioRenderer by referencing the app Context (e.g. main Activity) :
 
