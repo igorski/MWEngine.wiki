@@ -1,4 +1,4 @@
-The TablePool provides a namespace containing static methods to retrieve cached instances of **WaveTable**s. This has the benefit that a wave table only has to be pre-calculated _once_ for a unique waveform type and table length, after which its resource can be cloned when desired. For instance : you can have dozens of instruments each spawning dozens of **SynthEvents** sounding sinewaves, by taking a single pre-calculated WaveTable instance as the input, greatly reducing CPU resources.
+The TablePool provides a namespace containing static methods to retrieve cached instances of **WaveTable** s. This has the benefit that a wave table only has to be pre-calculated _once_ for a unique waveform type and table length, after which its resource can be cloned when desired. For instance : you can have dozens of instruments each spawning dozens of **SynthEvents** sounding sinewaves, by taking a single pre-calculated WaveTable instance as the input, greatly reducing CPU resources.
 
 ### public methods
 
