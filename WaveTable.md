@@ -8,7 +8,7 @@ See **WaveGenerator**-utility for the creation of wave tables and **TablePool** 
 
     WaveTable( int aTableLength, float aFrequency )
 
-Where _aTableLength_ describes the length of the wave table. This will describe the amount of samples exist in the buffer of _a single cycle_ of the wave tables waveform. Higher amounts give cleaner results, lower amount reduce memory footprint. A value of 128 is satisfactorily used in MikroWave, a value of around 4096 should be hi-fi enough!
+Where _aTableLength_ describes the length of the wave table. This will describe the amount of samples exist in the buffer of _a single cycle_ of the wave tables waveform. Higher amounts give cleaner results, lower amount reduce memory footprint. A value of 128 is satisfactorily used in MikroWave, a value of around a tenth of the engine's samplerate should be hi-fi enough!
 
 _aFrequency_ describes the frequency (in Hz) at which we would like to play/synthesize the waveform described inside the wavetable. Note that the wave table contains a single cycle of the waveform (rendered at 440 Hz), as such _aFrequency_ describes the _length of the waveforms period_ during rendering (see _peek()_), and consequently, the pitch.
 
