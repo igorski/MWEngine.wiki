@@ -69,4 +69,4 @@ The buffer that holds the wave table.
     SAMPLE_TYPE SR_OVER_LENGTH
     float _frequency
 
-Used to synthesize a waveform from the table _buffer using the requested _frequency and staying within the bounds of the sample rate divided by the _tableLength_.
+Used to synthesize a waveform from the table's buffer using the requested frequency and staying within the bounds of the sample rate divided by the _tableLength_.
