@@ -59,4 +59,18 @@ Can be used to precache all instances of **BaseCacheableAudioEvent** that are pr
 
 ## From Java using NativeAudioRenderer
 
-TODO: write up
+As mentioned in the [configuration of the engine](https://github.com/igorski/MWEngine/wiki/Configuration-and-initialization)-page, the _nl.igorski.lib.audio.renderer.**NativeAudioRenderer**_-class acts as a wrapper for both the **AudioEngine** and the **SequencerAPI**, as such when working solely from Java, you can operate the engines properties as well as the Sequencers environment from solely this class.
+
+### public methods
+
+    void createOutput( int aSampleRate, int aBufferSize )
+
+Should be invoked prior to calling _start()_ (which starts the render thread to output audio). Given _aSampleRate_ is the desired sample rate, where _aBufferSize_ is the desired output buffer size.
+
+    void setPlaying( boolean value )
+
+Starts (_value_ is true) or pauses (_value_ is false) the Sequencer.
+
+    void rewind()
+
+Rewinds the Sequencer to the start of the current range defined using _ setLoopPoint()_. 
