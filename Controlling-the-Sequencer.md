@@ -49,7 +49,13 @@ Sets the sequencers position to the start of the current range (as defined in _s
 
 Sets the master output volume to given _aVolume_ which should be a value between 0.0 to 1.0.
 
+    BulkCacher* getBulkCacher()
 
+Retrieves the BulkCacher instance which can be used in conjunction with _cacheAudioEventsForMeasure()_ to pre-cache the **BaseCacheableAudioEvents** that should be audible in a next measure.
+
+    void cacheAudioEventsForMeasure( int aMeasure )
+
+Can be used to precache all instances of **BaseCacheableAudioEvent** that are present in given _aMeasure_ (number of the measure). This can be used to pre-render AudioEvents that have an expensive render-routine, ensuring that their contents are _ready for playback_ when the Sequencers playback position enters the given measure. Most applications don't require this, especially when working solely with **SampleEvents** or **BaseSynthEvents** that use a **WaveTable**.
 
 ## From Java using NativeAudioRenderer
 
