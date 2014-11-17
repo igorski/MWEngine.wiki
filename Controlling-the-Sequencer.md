@@ -69,7 +69,7 @@ Should be invoked prior to calling _start()_ (which starts the render thread to 
 
     void updateMeasures( int aValue )
 
-Defines the amount of measures the sequence will occupy (minimum allowed value is 1 for a sequence lasting a single measure).
+Defines the amount of measures the sequence will occupy (minimum allowed value is 1 for a sequence lasting a single measure). This should be invoked prior to starting the render thread using _start()_.
 
     void setLoopPoint( int aStartPosition, int aEndPosition )
 
