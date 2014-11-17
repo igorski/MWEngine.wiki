@@ -29,11 +29,13 @@ _SAMPLE_RATE_ (in Hz) and _BUFFER_SIZE_ (in samples) must be defined prior to en
 
 The audio engine runs as a daemon, in that it is _continuously processing audio in- and output_, even when there is nothing to render (for instance : because the Sequencer is actually paused). As such, the engine should be started inside a thread. All other operations (creation of instruments, addition of events, application of effects) must occur outside this thread to prevent glitches in output.
 
+Note that when using a dynamic configuration for the buffer size and sample rate (thus overriding the values inside **AudioEngineProps** defined in _global.h_) you must first construct and [use the SequencerAPI to override these definitions at runtime](https://github.com/igorski/MWEngine/wiki/Controlling-the-Sequencer).
+
 The engine is started using the **AudioEngine** namespace (_audioengine.h_) and has the following public methods:
 
     void AudioEngine::start();
 
-Should be invoked from inside a thread as it starts the render cycle. The cycle uses a ring buffer and callback mechanism, after the device has finished rendering the output of a single buffer, the callback is executed so the render loop can start its next iteration upon the newly enqueued buffer.
+Which should be invoked from inside a thread as it starts the render cycle. The cycle uses a ring buffer and callback mechanism, after the device has finished rendering the output of a single buffer, the callback is executed so the render loop can start its next iteration upon the newly enqueued buffer.
 
     void AudioEngine::stop();
 
@@ -43,7 +45,7 @@ Stops the render thread. This will immediately halt all audio processing and out
 
 Resets the state of the engine (rewinds the sequencer and disables all recording states).
 
-For subsequent control of the Sequencer, you must create an instance of **SequencerAPI**. Note that when using a dynamic configuration for the buffer size and sample rate (**AudioEngineProps** in _global.h_) you must [use the SequencerAPI to override these definitions at runtime](https://github.com/igorski/MWEngine/wiki/Controlling-the-Sequencer).
+For subsequent control of the Sequencer, you must use an instance of **SequencerAPI**.
 
 ### Engine initialization (from Java)
 
