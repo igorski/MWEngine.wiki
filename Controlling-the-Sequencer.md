@@ -8,7 +8,9 @@ The **AudioEngine** and **Sequencer** provide static / global methods that are s
 
     SequencerAPI::SequencerAPI()
 
-After which you can [configure the engine](https://github.com/igorski/MWEngine/wiki/Configuration-and-initialization) :
+### public methods
+
+After construction you can [configure the engine](https://github.com/igorski/MWEngine/wiki/Configuration-and-initialization) :
 
     void prepare( int aBufferSize, int aSampleRate, float aQueuedTempo,
                   int aTimeSigBeatAmount, int aTimeSigBeatUnit )
@@ -16,6 +18,38 @@ After which you can [configure the engine](https://github.com/igorski/MWEngine/w
 Where _aBufferSize_ is the desired buffer size (will overwrite the _AudioEngineProps_ defined in _global.h_) and _aSampleRate_ is the desired sample rate (will overwrite the _AudioEngineProps_ defined in _global.h_). As optimal buffer sizes and sample rates differ per device, it is best to use this dynamic approach when initializing the engine (only invoke the _start()_-thread of the **AudioEngine** after this preparation routine).
 
 _aQueuedTempo_ describes the tempo (in BPM) at which the sequence runs (for instance 120.0). _aTimeSigBeatAmount_ and _aTimeSigBeatUnit_ describe the time signature at which the sequence runs (beat amount describes the upper numeral in a time signature, for instance the "3" in 3/4, where as beat unit describes the lower numeral, i.e.: the "4" in 3/4).
+
+    void SequencerAPI::updateMeasures( int aValue, int aStepsPerBar )
+
+Sets the amount of measures the current sequence should hold. _aValue_ is an integer value describing the amount of measures, while _aStepsPerBar_ describes the amount of subdivisions used for each individual measure (this is used for the period notification of the engines position (see **Observer**) and can be any integer value, though it is suggested to keep this _musical_ (e.g. "16" to work in a 16-step sequencer context, or "64" to support 64th notes, etc.)
+
+    void setLoopPoint( int aStartPosition, int aEndPosition, int aStepsPerBar )
+
+Defines the range of the sequence in _buffer samples_, as well as the subdivision of each unique measure, defined in _aStepsPerBar_.
+
+Let's assume we are working at 120 BPM in 4/4 using a sample rate of 44.1 kHz, a single measure lasts 88200 samples. For this example we are working with 8 measures. The entire sequence then works in a range of _aStartPosition_ 0 (the start) up to _aEndPosition_ 705600 (88200 * 8). If we wish to loop the _second measure_ the range would be _aStartPosition_ 88200 (start of the second measure) up to _aEndPosition_ 176400 (start of the second measure + a full measure length).
+
+    void setTempo( float aTempo, int aTimeSigBeatAmount, int aTimeSigBeatUnit )
+
+Updates the tempo to given _aTempo_ (in BPM) and the time signature to given _aTimeSigBeatAmount_ / _aTimeSigBeatUnit_. Note this isn't executed _immediately_ but at the end of the current render cycle of the **AudioEngine** (and as such is theoretically delayed by the maximum of a a full buffer size).
+
+    setTempoNow( float aTempo, int aTimeSigBeatAmount, int aTimeSigBeatUnit )
+
+The same as _setTempo()_ only applies the tempo update _immediately_. This should only be used when the engine isn't running or the **Sequencer** is paused to overcome reading from buffers that should be mutated to match the new sequence properties.
+
+    void setPlaying( bool value )
+
+Starts (_value_ true) or pauses (_value_ false) the **Sequencer**. When started, the queued **AudioEvent** s will be audible. when paused, the engine is _still running_ (which has the benefit that Processors can still operate, for instance: to keep repeating an echo buffer).
+
+    void rewind()
+
+Sets the sequencers position to the start of the current range (as defined in _setLoopPoint()_).
+
+    void setVolume( float aVolume )
+
+Sets the master output volume to given _aVolume_ which should be a value between 0.0 to 1.0.
+
+
 
 ## From Java using NativeAudioRenderer
 
