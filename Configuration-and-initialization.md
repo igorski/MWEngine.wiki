@@ -43,7 +43,7 @@ Stops the render thread. This will immediately halt all audio processing and out
 
 Resets the state of the engine (rewinds the sequencer and disables all recording states).
 
-For subsequent control of the Sequencer, you must create an instance of **SequencerAPI**.
+For subsequent control of the Sequencer, you must create an instance of **SequencerAPI**. Note that when using a dynamic configuration for the buffer size and sample rate (**AudioEngineProps** in _global.h_) you must [use the SequencerAPI to override these definitions at runtime](https://github.com/igorski/MWEngine/wiki/Controlling-the-Sequencer).
 
 ### Engine initialization (from Java)
 
