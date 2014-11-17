@@ -19,7 +19,7 @@ Where _aBufferSize_ is the desired buffer size (will overwrite the _AudioEngineP
 
 _aQueuedTempo_ describes the tempo (in BPM) at which the sequence runs (for instance 120.0). _aTimeSigBeatAmount_ and _aTimeSigBeatUnit_ describe the time signature at which the sequence runs (beat amount describes the upper numeral in a time signature, for instance the "3" in 3/4, where as beat unit describes the lower numeral, i.e.: the "4" in 3/4).
 
-    void SequencerAPI::updateMeasures( int aValue, int aStepsPerBar )
+    void updateMeasures( int aValue, int aStepsPerBar )
 
 Sets the amount of measures the current sequence should hold. _aValue_ is an integer value describing the amount of measures, while _aStepsPerBar_ describes the amount of subdivisions used for each individual measure (this is used for the period notification of the engines position (see **Observer**) and can be any integer value, though it is suggested to keep this _musical_ (e.g. "16" to work in a 16-step sequencer context, or "64" to support 64th notes, etc.)
 
@@ -67,10 +67,29 @@ As mentioned in the [configuration of the engine](https://github.com/igorski/MWE
 
 Should be invoked prior to calling _start()_ (which starts the render thread to output audio). Given _aSampleRate_ is the desired sample rate, where _aBufferSize_ is the desired output buffer size.
 
+    void updateMeasures( int aValue )
+
+Defines the amount of measures the sequence will occupy (minimum allowed value is 1 for a sequence lasting a single measure).
+
+    void setLoopPoint( int aStartPosition, int aEndPosition )
+
+Defines the range of the sequence in _buffer samples_.
+
+Let's assume we are working at 120 BPM in 4/4 using a sample rate of 44.1 kHz, a single measure lasts 88200 samples. For this example we are working with 8 measures. The entire sequence then works in a range of _aStartPosition_ 0 (the start) up to _aEndPosition_ 705600 (88200 * 8). If we wish to loop the _second measure_ the range would be _aStartPosition_ 88200 (start of the second measure) up to _aEndPosition_ 176400 (start of the second measure + a full measure length).
+
     void setPlaying( boolean value )
 
 Starts (_value_ is true) or pauses (_value_ is false) the Sequencer.
 
     void rewind()
 
-Rewinds the Sequencer to the start of the current range defined using _ setLoopPoint()_. 
+Rewinds the Sequencer to the start of the current range defined using _ setLoopPoint()_.
+
+    float getVolume()
+    void setVolume( float aVolume )
+
+Getters and setters for the master output volume, valid values are within the 0.0 to 1.0 range.
+
+    int getPosition()
+
+Returns the current _step position_ of the **Sequencer**. Note that this is _not_ a buffer sample index, but a subdivision index. E.g. if we're running in a 16 step sequencer context, this value is 0 - 15 to determine at which 16th need the sequencer is currently at.
