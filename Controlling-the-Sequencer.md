@@ -79,7 +79,17 @@ Let's assume we are working at 120 BPM in 4/4 using a sample rate of 44.1 kHz, a
 
     void setPlaying( boolean value )
 
-Starts (_value_ is true) or pauses (_value_ is false) the Sequencer.
+Starts (_value_ is true) or pauses (_value_ is false) the Sequencer. NOTE : the public methods _pause()_, _unpause()_ and _isPaused()_ relate to the _thread_ state (the render loop), NOT the Sequencer state.
+
+    void setTempo( float aTempo, int aTimeSigBeatAmount, int aTimeSigBeatUnit )
+
+Updates the tempo to given _aTempo_ (in BPM) and the time signature to given _aTimeSigBeatAmount_ / _aTimeSigBeatUnit_. Note this isn't executed _immediately_ but at the end of the current render cycle of the **AudioEngine** (and as such is theoretically delayed by the maximum of a a full buffer size). 
+
+_aTimeSigBeatAmount_ and _aTimeSigBeatUnit_ describe the time signature at which the sequence runs (beat amount describes the upper numeral in a time signature, for instance the "3" in 3/4, where as beat unit describes the lower numeral, i.e.: the "4" in 3/4).
+
+    void setTempoNow( float aTempo, int aTimeSigBeatAmount, int aTimeSigBeatUnit )
+
+The same as _setTempo()_ only applies the tempo update _immediately_. This should only be used when the engine isn't running or the **Sequencer** is paused to overcome reading from buffers that should be mutated to match the new sequence properties.
 
     void rewind()
 
@@ -93,3 +103,7 @@ Getters and setters for the master output volume, valid values are within the 0.
     int getPosition()
 
 Returns the current _step position_ of the **Sequencer**. Note that this is _not_ a buffer sample index, but a subdivision index. E.g. if we're running in a 16 step sequencer context, this value is 0 - 15 to determine at which 16th need the sequencer is currently at.
+
+    SequencerAPI getAPI()
+
+Returns the **SequencerAPI** instance wrapped inside the NativeAudioRenderer.
