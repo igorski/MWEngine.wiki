@@ -60,7 +60,7 @@ Whether this event instance can loop its contents.
 
     setLoopeable( bool value )
 
-Enable / disable looping for this event instance.
+Enable / disable looping for this event instance. When true, as soon as the sequencer has played the events buffer in its entirety, the sequencer will immediately play back the events contents from the beginning (in other words : _sampleStart_ is ignored by the sequencer, making the event audible throughout the sequence).
 
     bool deletable()
 
@@ -356,7 +356,7 @@ Whether the event is requesting an invocation of _updateProperties_ to adjust to
 
 A SampleEvent is a direct subclass of **BaseAudioEvent** and describes an AudioEvent whose source comes from an _external source_, i.e. a recording made from another source in the application, or the contents of an external file, etc. For instance : a SampleEvent can hold the contents of a recording of a snare drum, to be played back as part of a drum machine.
 
-Additionally, a SampleEvent can also have its own playback range _relative to its own buffered content_. This means that while the regular _sampleStart_, _sampleEnd_ and _sampleLength_-properties are used to describe the events duration and position to the Sequencer, the internal playback range will allow the event to playback snippets of its own contents relative to the **Sequencer** s request. For instance : you have a sample of a spoken sentence : "I love this engine" and you want to loop the word "love" for the duration of the event. You set the internal range start and end to the corresponding positions where the word "love" occurs in the buffer, and listen in awe how the SampleEvent will loop that range for the duration of the _sampleLength_. You can see it as an _internal sequencer_ on top of the engine's sequencer.
+Additionally, a SampleEvent can also have its own playback range _relative to its own buffered content_. This means that while the regular _sampleStart_, _sampleEnd_ and _sampleLength_-properties are used to describe the events duration and position to the Sequencer, the internal playback range will allow the event to playback snippets of its own contents relative to the **Sequencer** s request. For instance : you have a sample of a spoken sentence : "I love this engine" and you only want to play back the word "love". You set the internal range start and end to the corresponding positions where the word "love" occurs in the buffer, and listen in awe how only this smaller range of the buffer is played back by the Sequencer, omitting the remainder of the buffer. If you set the base method _setLoopeable()_ to true, this range is now repeated continuously. Note you can alter the values for the buffer range (as well as the loopeable state!) in realtime, creating great glitchy effects. You can see this inner range as an _internal sequencer_ on top of the engine's sequencer.
 
 ### constructors / destructor
 
