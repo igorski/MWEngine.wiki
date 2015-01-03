@@ -386,14 +386,6 @@ Gets the end offset of the SampleEvents custom playback range.
 
 Sets the end offset of the SampleEvents custom playback range to _value_.
 
-    int getBufferRangeLength()
-
-Gets the length of the SampleEvents custom playback range.
-
-    setBufferRangeLength( int value )
-
-Sets the length of the SampleEvents custom playback range to _value_.
-
     int getReadPointer()
 
 Retrieves the offset of the SampleEvents custom playback range "playback-head position".
@@ -438,7 +430,7 @@ Pre-initializes instance properties.
     int _bufferRangeEnd
     int _bufferRangeLength
 
-Hold the values of the public getters / setters described above.
+Hold the values of the public getters / setters described above. Note _bufferRangeLength is calculated internally by the bufferRangeStart / bufferRangeEnd-setters.
 
     BaseInstrument* _instrument
 
