@@ -1,1 +1,35 @@
-TODO : write up on this.
+A ProcessingChain can be interpreted as a list of effects processor, belonging to an **AudioChannel**. The effects are applied in series to the AudioChannels buffer, and will only affect the buffer of that AudioChannel (making it possible two have an AudioChannel that contains unprocessed audio, while another AudioChannel has).
+
+### constructor / destructor
+
+    ProcessingChain::ProcessingChain();
+
+Creates a new instance of a ProcessingChain.
+
+    ProcessingChain::~ProcessingChain();
+
+Clears the vector of **BaseProcessor**s.
+
+### public methods
+
+    void addProcessor( BaseProcessor* aProcessor );
+
+Adds given _aProcessor_ to the list of processors this chain should apply to the incoming channel buffer. The processor is appended _at the end_ of the list and will be apply its process last.
+
+    void removeProcessor( BaseProcessor* aProcessor );
+
+Removes given _aProcessor_ from the list of processors. It will not apply its process into the incoming channel buffer any longer.
+
+    void reset();
+
+Removes ALL processors from the list. The incoming channel buffer will be unaffected.
+
+    std::vector<BaseProcessor*> getActiveProcessors();
+
+Returns all registered processors of this chain. This is invoked by the **AudioEngine** when its processing the associated **AudioChannel**. If this vector contains items, the registered **BaseProcessor**s will apply their process onto the AudioChannels **AudioBuffer**.
+
+### private properties
+
+    std::vector<BaseProcessor*> _activeProcessors;
+
+The vector containing all processors that apply to this chain.
