@@ -14,7 +14,7 @@ Clears the vector of **BaseProcessor**s.
 
     void addProcessor( BaseProcessor* aProcessor );
 
-Adds given _aProcessor_ to the list of processors this chain should apply to the incoming channel buffer. The processor is appended _at the end_ of the list and will be apply its process last.
+Adds given _aProcessor_ to the list of processors this chain should apply to the incoming channel buffer. The processor is appended _at the end_ of the list and will be applied last.
 
     void removeProcessor( BaseProcessor* aProcessor );
 
@@ -26,7 +26,7 @@ Removes ALL processors from the list. The incoming channel buffer will be unaffe
 
     std::vector<BaseProcessor*> getActiveProcessors();
 
-Returns all registered processors of this chain. This is invoked by the **AudioEngine** when its processing the associated **AudioChannel**. If this vector contains items, the registered **BaseProcessor**s will apply their process onto the AudioChannels **AudioBuffer**.
+Returns all registered processors of this chain. This is invoked by the **AudioEngine** when its processing the associated **AudioChannel**. If this vector contains items, the registered **BaseProcessor**s will apply their process onto the AudioChannels **AudioBuffer** in the order they were added to the chain.
 
 ### private properties
 
