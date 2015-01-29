@@ -2,7 +2,7 @@ This page concerns the monitoring of state messages of the audio engine. Additio
 
 ### Default notifications / notifications.h
 
-Out of the box, the MWEngine broadcasts several default messages, their definition resides in _definitions/notifications.h_. The contents of the enum are :+1: 
+Out of the box, the MWEngine broadcasts several default messages, their definition resides in _definitions/notifications.h_. The contents of the enum are :
 
     enum ids {
         SEQUENCER_POSITION_UPDATED,
@@ -58,3 +58,41 @@ The same as above, but additionally sends a data value _aNotificationValue_ to t
  
 ## From Java using NativeAudioRenderer.IObserver
 
+If you wish to receive notifications in Java (for instance to update a visual state to match the Sequencer position), be sure to have the following line inside _global.h_ to ensure the Notifier is transferring messages to the Java layer: 
+
+    #define USE_JNI
+
+On the Java-side, the *NativeAudioRenderer*-class acts as the bridge to receive notifications. However, you must implement _your own Observer in Java_, instead of registering Observers inside the Notifier on the native layer. All native layer broadcasts via the Notifier however still function as before, but are transmitted to the NativeAudioRenderer bridge.
+
+Upon construction of the NativeAudioRenderer, you pass in a custom implementation of the _NativeAudioRenderer.IObserver_-interface.
+
+This interface provides the same public methods as _observer.h_ does : 
+
+    void handleNotification( int aNotificationId );
+
+and
+
+   void handleNotification( int aNotificationId, int aNotificationValue );
+
+However, there can be only _one instance_ of an IObserver-implementation. Meaning you _cannot_ register multiple Observers to listen to broadcasts of separate notification identifiers in the same as the C++ Observer can.
+
+Instead you should use the IObserver-implementation as a delegate that reads the notification identifier in a switch statement, to then trigger the respective actions accordingly, for instance : 
+
+    case ERROR:
+        someClassReference.someErrorHandlingAction();
+        break;
+
+    case POSITION_UPDATED:
+        someOtherClassReference.somePositionHandlingAction();
+
+etc.
+
+### translating notification identifiers to enumerations
+
+In Java, enumerations are not treated as integers the same way as they are in C. To create a switch statement to identify the notification, you will need to retrieve the enumerated value by its index from the enumeration class. As this requires the creation of an array, this is an expensive operation to repeat, as such it makes sense to cache this array inside your IObserver-implementation like so:
+
+    final Notifications.ids[] _notificationEnums = Notifications.ids.values();
+
+That way you can get the enumerated value for a notification like so:
+
+    _notificationEnums[ aNotificationId ]
