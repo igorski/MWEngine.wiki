@@ -51,9 +51,9 @@ For subsequent control of the Sequencer, you must use an instance of **Sequencer
 
 If you're intending to use the MWEngine for applications written in Java, the initialization is slightly different, as it is delegated to the _nl.igorski.lib.audio.renderer.**NativeAudioRenderer**_-class, which also maintains its own instance of **SequencerAPI**.
 
-Construct a new instance of this NativeAudioRenderer by referencing the app Context (e.g. main Activity) :
+Construct a new instance of this NativeAudioRenderer by referencing the app Context (e.g. main Activity) and an implementation of IObserver (see [Monitoring state changes of the engine](https://github.com/igorski/MWEngine/wiki/Monitoring-state-changes-of-the-engine)) :
 
-    NativeAudioRenderer( Context aContext )
+    NativeAudioRenderer( Context aContext, NativeAudioRenderer.IObserver aObserver )
 
 This will also invoke the public _initJNI()_-method which prepares communication with the native layer code. If the bridge has been established, the static _ handleBridgeConnected()_-method of the NativeAudioRenderer class will be invoked.
 
