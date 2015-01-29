@@ -70,9 +70,9 @@ This interface provides the same public methods as _observer.h_ does :
 
     void handleNotification( int aNotificationId );
 
-and
+and : 
 
-   void handleNotification( int aNotificationId, int aNotificationValue );
+    void handleNotification( int aNotificationId, int aNotificationValue );
 
 However, there can be only _one instance_ of an IObserver-implementation. Meaning you _cannot_ register multiple Observers to listen to broadcasts of separate notification identifiers in the same as the C++ Observer can.
 
