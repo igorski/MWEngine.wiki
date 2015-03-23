@@ -32,12 +32,12 @@ If we assume the sample data is stored inside this variable:
 
     double[][] sampleBuffers;
 
-...where the first dimension holds the channels (two for a stereo buffer) and the second dimension contains all the samples in a channel (note the amount of samples should be of equal length for all channels), we can then register a stereo sample under the name "foo" like this : 
+...where the first dimension holds the channels (two for a stereo buffer) and the second dimension contains all the samples for a channel (note the amount of samples should be equal for all channels), we can then register a stereo sample under the name "foo" like this : 
 
     JavaUtilities.createSampleFromBuffer( "foo", sampleBuffers[0].length, sampleBuffers.length,
                                           sampleBuffers[0], sampleBuffers[1] );
 
-and register a mono sample under the name "bar" like this:
+or register a mono sample under the name "bar" like this:
 
     JavaUtilities.createSampleFromBuffer( "bar", sampleBuffers[0].length, sampleBuffers.length,
                                           sampleBuffers[0], null );
