@@ -14,6 +14,8 @@ Where "uniqueID" is the unique identifier used to retrieve the sample from the S
 
     AudioBuffer* sampleBuffer = SampleManager::getSample( "uniqueID" );
 
+NOTE : If you're using the engine solely from Java without writing additional C++ code, you might want to look at the [JavaUtilities](https://github.com/igorski/MWEngine/wiki/Java-Utilities) to see how you can easily create AudioBuffers inside the SampleManager.
+
 #### Notes on working with audio files as samples
 
 In the not wholly unlikely event that you wish to use audio files as the source of sampled content, you can consider two approaches :
