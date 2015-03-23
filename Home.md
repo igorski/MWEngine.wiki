@@ -42,6 +42,10 @@ In this wiki, the API for the MWEngine and related objects is exposed and additi
  * [Utils]
  * [WaveWriter]
 
+### Java-only utilities
+
+ * [JavaUtilities](https://github.com/igorski/MWEngine/wiki/Java-Utilities)
+
 ### Monitoring changes of the engine
 
 How to follow state changes (i.e. updates of tempo, sequence position) either on the native side in C++ or via JNI in Java : 
