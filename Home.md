@@ -44,7 +44,7 @@ In this wiki, the API for the MWEngine and related objects is exposed and additi
 
 ### Java-only utilities
 
- * [JavaUtilities](https://github.com/igorski/MWEngine/wiki/Java-Utilities)
+ * [Java Utilities](https://github.com/igorski/MWEngine/wiki/Java-Utilities)
 
 ### Monitoring changes of the engine
 
