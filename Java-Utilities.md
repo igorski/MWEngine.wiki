@@ -21,7 +21,8 @@ The **AudioBuffer**-class is not exposed to Java as it is a core actor of the en
 
 ...which is kinda annoying if you want to use samples loaded directly from your Java application. To overcome this, you can use the following wrapper function:
 
-    JavaUtilities.createSampleFromBuffer( String sampleId, int bufferSize, int amountOfChannels, double[] leftBuffer, double[] optRightBuffer );
+    JavaUtilities.createSampleFromBuffer( String sampleId, int bufferSize, int amountOfChannels,
+                                          double[] leftBuffer, double[] optRightBuffer );
 
 which will create an AudioBuffer holding _amountOfChannels_ amount of channels each at _bufferSize_ in length and register it inside the SampleManager under the given key _sampleId_.
 
@@ -31,13 +32,15 @@ If we assume the sample data is stored inside this variable:
 
     double[][] sampleBuffers;
 
-we can register a stereo sample under the name "foo" like this : 
+...where the first dimension holds the channels (two for a stereo buffer) and the second dimension contains all the samples in a channel (note the amount of samples should be of equal length for all channels), we can then register a stereo sample under the name "foo" like this : 
 
-    JavaUtilities.createSampleFromBuffer( "foo", sampleBuffers[0].length, sampleBuffers.length, sampleBuffers[0], sampleBuffers[1] );
+    JavaUtilities.createSampleFromBuffer( "foo", sampleBuffers[0].length, sampleBuffers.length,
+                                          sampleBuffers[0], sampleBuffers[1] );
 
 and register a mono sample under the name "bar" like this:
 
-    JavaUtilities.createSampleFromBuffer( "bar", sampleBuffers[0].length, sampleBuffers.length, sampleBuffers[0], null );
+    JavaUtilities.createSampleFromBuffer( "bar", sampleBuffers[0].length, sampleBuffers.length,
+                                          sampleBuffers[0], null );
 
 (more channels are currently unsupported for this utility).
 
