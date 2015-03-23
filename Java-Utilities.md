@@ -17,7 +17,7 @@ to ensure that the static JavaUtilities-class is exposed to the Java-layer.
 
 ### Creating AudioBuffers from audio samples and storing them inside the SampleManager
 
-The **AudioBuffer**-class is not exposed to Java as it is a core actor of the engine and it is created/referenced by **AudioEvents**...
+The **AudioBuffer**-class is not exposed to Java as it is a core actor of the engine and is indirectly created/referenced by **AudioEvents** instead...
 
 ...which is kinda annoying if you want to use samples loaded directly from your Java application. To overcome this, you can use the following wrapper function:
 
