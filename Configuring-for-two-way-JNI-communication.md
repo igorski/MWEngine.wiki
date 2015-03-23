@@ -53,12 +53,17 @@ Whenever you construct a native object in Java, keep in mind that the garbage co
 
 Consider this example:
 
-    _synthesizer = new SynthInstrument();
-    _synthesizer.getProcessingChain().addProcessor( new Delay( 250f, 2000f, .35f, .5f, 1 ));
+    SynthInstrument _synthesizer;
 
-Here we have a reference to a member variable _synthesizer_ which we construct as a new instance of _SynthInstrument_. We then create a new _Delay_-module inline and add it to the synthesizers processing chain.
+    public void Foo()
+    {
+        _synthesizer = new SynthInstrument();
+        _synthesizer.getProcessingChain().addProcessor( new Delay( 250f, 2000f, .35f, .5f, 1 ));
+    }
 
-The Delay now exists in the native layer and as it is part of a processing chain, it is in use by the engine to render the output of the AudioChannel the SynthInstrument belongs to. However: if the body of the Java function that holds above declarations exits, the reference to Delay is lost and it will be picked up by the garbage collector whenever its next cycle is scheduled. When it is finalized by the garbage collector, the audio engine is unaware of this and it still has a reference to a *BaseProcessor* (the Delay) inside the AudioChannels ProcessingChain. When it tries to apply the processor to the channel it will cause a crash as the ProcessingChain now points to deleted memory. Whoops. :(
+Here we have a reference to a member variable _synthesizer_ which inside function "Foo" we construct as a new instance of _SynthInstrument_. We then create a new _Delay_-module inline and add it to the synthesizers processing chain.
+
+The Delay now exists within the native layer and as it is part of a processing chain, it is in use by the engine to render the output of the AudioChannel the SynthInstrument belongs to. However: if the body of the Java function "Foo" exits, the reference to Delay is lost and it will be picked up by the garbage collector whenever its next cycle is scheduled. When it is finalized by the garbage collector, the audio engine is unaware of this and it still has a pointer to a *BaseProcessor* (the Delay) inside the AudioChannels ProcessingChain. When it tries to apply the processor to the channel it will cause a crash as the ProcessingChain now points to deleted memory. Whoops. :(
 
 As such, hold a strong reference to these modules that are constructed on the Java side, and when disposing of them, also take the necessary steps to dispose of them in the audio engine. For the above example, simply create a member variable for the Delay and once you decide it is of no use anymore, invoke:
 
