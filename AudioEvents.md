@@ -390,9 +390,9 @@ Sets the end offset of the SampleEvents custom playback range to _value_.
 
 Retrieves the offset of the SampleEvents custom playback range "playback-head position".
 
-    void playNow()
+    void play()
 
-Instant audition of the SampleEvent by changing its _sampleStart_-position to the _current position of the Sequencer_ (in other words: now!)
+Instant playback of the SampleEvent by adding it as a live event of its instrument (which means: scheduled for immediate playback!). When the Events sample has been played in its entirety, it is automatically removed as a live event from the Sequencer. You can use this for live auditioning of the SampleEvents contents, or for creating Akai PMC style drum pad pummeling applications ;)
 
     void setSample( AudioBuffer* sampleBuffer )
 
