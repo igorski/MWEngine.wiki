@@ -68,7 +68,7 @@ Pointer to the **AudioChannel** that is used to output the instruments contents.
 
 ## SampledInstrument
 
-A SampledInstrument is the base Instrument class to use when all its AudioEvents are **SampleEvents** (i.e. their source holds a constant value, likely from an external file). A SampledInstrument has no live events (And will not override the BaseInstrument-declarations related to these event types).
+A SampledInstrument is the base Instrument class to use when all its AudioEvents are **SampleEvents** (i.e. their source holds a constant value, likely from an external file). A SampledInstrument has both sequenced and live events.
 
 ### constructor / destructor
 
@@ -87,8 +87,9 @@ Clears the instruments _audioEvents_-vector (NOTE : this will NOT delete the ind
 Is the index of the instruments-vector inside the Sequencer.
 
     std::vector<BaseAudioEvent*>* audioEvents
+    std::vector<BaseAudioEvent*>* liveAudioEvents
 
-The vector holding all the **AudioEvents** registered inside the instrument instance.
+The vectors that will hold all _sequenced_ and _live_ events for the SampledInstrument.
 
 ## SynthInstrument
 
@@ -145,4 +146,4 @@ The modules that are applied to the synthesized contents of the AudioEvents.
     std::vector<BaseAudioEvent*>* audioEvents
     std::vector<BaseAudioEvent*>* liveAudioEvents
 
-The vectors that will hold the _sequenced_ and _live_ events.
+The vectors that will hold the _sequenced_ and _live_ events for the SynthInstrument.
