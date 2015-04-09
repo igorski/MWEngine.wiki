@@ -40,6 +40,7 @@ In this wiki, the API for the MWEngine and related objects is exposed and additi
  * [SampleManager]
  * [TablePool](https://github.com/igorski/MWEngine/wiki/TablePool)
  * [Utils]
+ * [WaveReader]
  * [WaveWriter]
 
 ### Java-only utilities
