@@ -62,3 +62,7 @@ There is an example Activity inside the repository showcasing a basic synthesis 
 
 * [Example : Working with sample-based content](https://github.com/igorski/MWEngine/wiki/Example-:-working-with-sample-based-content)
 * [Example : Creating a simple drum machine](https://github.com/igorski/MWEngine/wiki/Example-:-Creating-a-simple-drum-machine)
+
+### Extending the engine / adding new components
+
+ * [Adding new components](https://github.com/igorski/MWEngine/wiki/Adding-new-components)
