@@ -4,7 +4,7 @@ In order to prevent exhausting all available memory the recording works in itera
 
 When this amount is exceeded, the recorded snippet will be written to disk as a .WAV file with a numerical file identifier. A message (_Notifications::RECORDING_STATE_UPDATED_) is broadcast to the Observers, with the numerical file identifier as its payload. Note the recording process will continue in the background until the recording state is disabled.
 
-The output folder will hold all snippets of the requested amount of buffers * AudioEngineProps::BUFFER_SIZE in length. As all snippets are created in chronological order you can easily merge them into a single .WAV file should you choose to (the recording will be seamless regardless of where one snippet should be separated from the other).
+The output folder will hold all snippets of the requested amount of buffers * _AudioEngineProps::BUFFER_SIZE_ in length. As all snippets are created in chronological order you can easily merge them into a single .WAV file should you choose to (the recording will be seamless regardless of where one snippet should be separated from the other).
 
 If you want to have the snippets to be a fraction of a minute in duration, you can calculate the the size of a snippet like so:
 
