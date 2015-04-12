@@ -1,1 +1,11 @@
-todo
+See _utilities/wavereader.h_
+
+WaveReader is a class that provides static methods allowing you to load a .WAV file from the filesystem and read its contents into an **AudioBuffer**, so it can be used for playback within the MWEngine (for instance as a **SampleEvent**).
+
+The accepted file types are PCM .WAV files using the RIFF bitstream format (in other words : standard Wave files ;) ). Multiple channel audio is supported and will return a multi channel AudioBuffer.
+
+## Public static methods
+
+   WaveReader::AudioBuffer* fileToBuffer( std::string inputFile );
+
+Where given _inputFile_ should be an absolute path to a .WAV file on the Android filesystem. If the file didn't exist or wasn't of a valid RIFF type, a null pointer is returned. If the file could successfully be opened and parsed into an AudioBuffer, a new AudioBuffer instance is returned.
