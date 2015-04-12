@@ -6,6 +6,6 @@ The accepted file types are PCM .WAV files using the RIFF bitstream format (in o
 
 ## Public static methods
 
-    WaveReader::AudioBuffer* fileToBuffer( std::string inputFile );
+    AudioBuffer* WaveReader::fileToBuffer( std::string inputFile );
 
 Where given _inputFile_ should be an absolute path to a .WAV file on the Android filesystem. If the file didn't exist or wasn't of a valid RIFF type, a null pointer is returned. If the file could successfully be opened and parsed into an AudioBuffer, a new AudioBuffer instance is returned.
