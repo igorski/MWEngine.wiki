@@ -36,14 +36,12 @@ but basically, to create a new SampleEvent to play back the sample "foo" from th
 
 ### Creating AudioBuffers from audio samples and storing them inside the SampleManager
 
-If you want to load audio content from non .WAV-files (e.g. AIFF, .MP3, .OGG, etc.) you will need a third party library to read the uncompressed audio samples from these files (the samples should be of double floating point precision in the range of -1.0 - +1.0). Once you have access to the raw samples you can convert them to AudioBuffes and store them inside the SampleManager using these wrapper functions:
+If you want to load audio content from non .WAV-files (e.g. AIFF, .MP3, .OGG, etc.) you will need a third party library to read the uncompressed audio samples from these files (the samples should be of double floating point precision in the range of -1.0 to +1.0). Once you have access to the raw samples you can convert them to AudioBuffers and store them inside the SampleManager using these wrapper functions:
 
     JavaUtilities.createSampleFromBuffer( String sampleId, int bufferSize, int amountOfChannels,
                                           double[] leftBuffer, double[] optRightBuffer );
 
-which will create an AudioBuffer holding _amountOfChannels_ amount of channels each at _bufferSize_ in length and register it inside the SampleManager under the given key _sampleId_.
-
-The _leftBuffer_ and _optRightBuffer_ values are arrays holding the sample data. There are plenty of Java libraries available that allow you to read sample data from .MP3-, .WAV-, .OGG-files, etc. which we will not document here. We'll assume that at this point you have access to the raw uncompressed sample data of a file, and that the samples are of a double precision floating point-type.
+which will create an AudioBuffer holding _amountOfChannels_ amount of channels each at _bufferSize_ in length and register it inside the SampleManager under the given key _sampleId_. The _leftBuffer_ and _optRightBuffer_ values are arrays holding the aforementioned uncompressed sample data.
 
 If we assume the sample data is stored inside this variable:
 
@@ -59,4 +57,6 @@ or register a mono sample under the name "bar" like this:
     JavaUtilities.createSampleFromBuffer( "bar", sampleBuffers[0].length, sampleBuffers.length,
                                           sampleBuffers[0], null );
 
-(more channels are currently unsupported for this utility).
+More channels are currently unsupported for the "createSampleFromBuffer"-methods.
+
+NOTE : once a sample has been registered inside the engines SampleManager, you can clear all references to the _sampleBuffers_ in Java, so they can be garbage collected (a copy of the data has been made to store them inside the SampleManager in the native layer).
