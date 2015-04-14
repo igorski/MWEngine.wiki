@@ -15,11 +15,28 @@ Inside the SWIG interface file _mwengine.i_ be sure to add:
 
 to ensure that the static JavaUtilities-class is exposed to the Java-layer.
 
-### Creating AudioBuffers from audio samples and storing them inside the SampleManager
+### Creating AudioBuffers directly from .WAV files and storing them inside the SampleManager
 
 The **AudioBuffer**-class is not exposed to Java as it is a core actor of the engine and is indirectly created/referenced by **AudioEvents** instead...
 
-...which is kinda annoying if you want to use samples loaded directly from your Java application. To overcome this, you can use the following wrapper function:
+...which is kinda annoying if you want to use samples loaded directly from your Java application. To overcome this, you can use the following wrapper function to directly load .WAV files : 
+
+    boolean JavaUtilities.createSampleFromFile( String aKey, String aWAVFilePath );
+
+where String _aKey_ is the unique identifier under which the sample will be stored inside the SampleManager and String _aWAVFilePath_ is an (absolute path) to a .WAV file on the Android filesystem. The method returns a boolean indicating whether the file has been loaded and stored successfully.
+
+To now use this AudioBuffer/sample inside your application you can follow the [example on working with sample based content](https://github.com/igorski/MWEngine/wiki/Example-:-working-with-sample-based-content).
+
+but basically, to create a new SampleEvent to play back the sample "foo" from the SampleManager :
+
+    if ( JavaUtilities.createSampleFromFile( "foo", "path/to/file.wav" )) {
+        SampleEvent fooEvent = new SampleEvent( sampledInstrumentReference );
+        fooEvent.setSample( SampleManager.getSample( "foo" ));
+    }
+
+### Creating AudioBuffers from audio samples and storing them inside the SampleManager
+
+If you want to load audio content from non .WAV-files (e.g. AIFF, .MP3, .OGG, etc.) you will need a third party library to read the uncompressed audio samples from these files (the samples should be of double floating point precision in the range of -1.0 - +1.0). Once you have access to the raw samples you can convert them to AudioBuffes and store them inside the SampleManager using these wrapper functions:
 
     JavaUtilities.createSampleFromBuffer( String sampleId, int bufferSize, int amountOfChannels,
                                           double[] leftBuffer, double[] optRightBuffer );
@@ -43,10 +60,3 @@ or register a mono sample under the name "bar" like this:
                                           sampleBuffers[0], null );
 
 (more channels are currently unsupported for this utility).
-
-To now use this AudioBuffer/sample inside your application you can follow the [example on working with sample based content](https://github.com/igorski/MWEngine/wiki/Example-:-working-with-sample-based-content).
-
-but basically, to create a new SampleEvent to play back the sample "foo" from the SampleManager :
-
-    SampleEvent fooEvent = new SampleEvent( sampledInstrumentReference );
-    fooEvent.setSample( SampleManager.getSample( "foo" ));
