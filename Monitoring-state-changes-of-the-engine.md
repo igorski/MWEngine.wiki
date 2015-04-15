@@ -18,7 +18,7 @@ Depending on the context in which you use the engine (solely from C++ or through
 
 As it is enumerated, it is *important* that your custom event-enums' index _starts where the Notifications enum stops_ to avoid sending conflicting messages !
 
-## From C++ using Notifier / Observer
+## In C++ using Notifier / Observer
 
 The engine uses a publish-subscribe pattern to transfer messages. A message consists basically of an integer value to act as its identifier (see enumeration _notifications.h_) and can optionally contain an integer value as the message data.
 
@@ -56,7 +56,7 @@ Broadcasts state message to all Observers that are registered to receive updates
 
 The same as above, but additionally sends a data value _aNotificationValue_ to the registered Observers. You can use this value to create another level of possible states for the message (for instance to have _aNotificationId_ describe an error and _aNotificationValue_ describe _what type_ of error has occurred, etc.)
  
-## From Java using NativeAudioRenderer.IObserver
+## In Java using NativeAudioRenderer.IObserver
 
 If you wish to receive notifications in Java (for instance to update a visual state to match the Sequencer position), be sure to have the following line inside _global.h_ to ensure the Notifier is transferring messages to the Java layer: 
 
