@@ -392,7 +392,11 @@ Retrieves the offset of the SampleEvents custom playback range "playback-head po
 
     void play()
 
-Instant playback of the SampleEvent by adding it as a live event of its instrument (which means: scheduled for immediate playback!). When the Events sample has been played in its entirety, it is automatically removed as a live event from the Sequencer. You can use this for live auditioning of the SampleEvents contents, or for creating Akai PMC style drum pad pummeling applications ;)
+Instant playback of the SampleEvent by adding it as a live event of its instrument (which means: scheduled for immediate playback!). When the Events sample has been played in its entirety (and hasn't been flagged as loopeable), it is automatically removed as a live event from the Sequencer. You can use this for live auditioning of the SampleEvents contents, or for creating Akai PMC style drum pad pummeling applications ;)
+
+    void stop()
+
+Immediately halts playback of a SampleEvent that has been triggered by using aforementioned _play()_-method.
 
     void setSample( AudioBuffer* sampleBuffer )
 
