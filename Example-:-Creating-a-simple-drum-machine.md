@@ -6,23 +6,14 @@ For all explanations on this page, we'll assume we're working with a sample rate
 
 If you desire more precision (such as for working with 64th notes, you can change this number accordingly).
 
-When working with the engine from Java using JNI, all calls to SequencerAPI can be made using the **NativeAudioRenderer**-class. When working directly from C++ you'll have to construct an instance of **SequencerAPI** (the reason for its omission in the Java approach is that the NativeAudioRenderer doubles as a sequencer wrapper). The other examples might show C++ code using pointer logic, but just replace all occurances of _->_ with a dot, and remove all instances of _*_ and you should have your instant translation right there ;)
-
 This example also assumes you're familiar with [loading audio content into the SampleManager](https://github.com/igorski/MWEngine/wiki/Example-:-working-with-sample-based-content) and [SampleEvents](https://github.com/igorski/MWEngine/wiki/AudioEvents).
 
-### Setting up the Sequencer
+### Setting up the Sequencer using SequencerController
 
 First up we instruct the sequencer that it should loop through 8 measures, run at a tempo of 100 BPM and we are using 4/4 time.
 
-Java code using **NativeAudioRenderer** :
-
-    _audioRendererInstance.setTempo( 100, 4, 4 );
-    _audioRendererInstance.updateMeasures( 8 );
-
-C++ code using **SequencerAPI** :
-
-    _sequencerAPIinstance->setTempo( 100, 4, 4 );
-    _sequencerAPIinstance->updateMeasures( 8, MEASURE_SUBDIVISIONS );
+    _sequencerControllerInstance->setTempo( 100, 4, 4 );
+    _sequencerControllerInstance->updateMeasures( 8, MEASURE_SUBDIVISIONS );
 
 What has happened now is that the engine's Sequencer will adjust its tempo to 100 BPM at the time signature of 4/4 upon the next iteration of the render loop (in case the engine hasn't been running yet, you can use its "setTempoNow"-method instead). The reason for this delayed approach is that it ensures it is possible to change tempo and time signature while running.
 
