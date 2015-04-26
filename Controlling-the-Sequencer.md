@@ -54,7 +54,7 @@ Sets the current position of the **Sequencer** to given integer value _aPosition
 
     void setNotificationMarker( int aPosition )
 
-When the **Sequencer** 's "playback head" reaches given _aPosition_ a notification is broadcast over the Observers. You can use this method to receive a callback whenever the Sequencer has reached a "point of interest".
+When the **Sequencer** 's "playback head" reaches given _aPosition_ a notification is broadcast over the Observers. You can use this method to receive a callback whenever the Sequencer has reached a "point of interest". You can set _aPosition_ to -1 to omit broadcasting notifications regarding marker positions.
 
     void rewind()
 
