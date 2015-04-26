@@ -1,12 +1,15 @@
 As soon as the **AudioEngine**::_start()_-method has been invoked, the engine is ready _and continuously looking_ to render audio output. However, in most applications you will not need to extend the AudioEngine nor **Sequencer** to get your musical mayhem going (as en-queing and de-queing of **AudioEvents** is delegated to their respective **Instruments**, which have their own chapter inside the Wiki).
 
-You will however need to exert control on what the Sequencer _should be doing_, which can be done using one of the following methods: 
+You will however need to exert control on what the Sequencer _should be doing_, which can be done using the **SequencerController**.
 
-## In C++ using SequencerController
+## **SequencerController**
+_sequencercontroller.h_
 
-The **AudioEngine** and **Sequencer** provide static / global methods that are shared among the actors of the MWEngine. To send directives regarding the sequence / loop state, you must construct a new instance of **SequencerController** : 
+When using the engine solely in C++, you can construct a new instance of SequencerController directly : 
 
     SequencerController::SequencerController()
+
+When using the engine through JNI in Java, you cannot construct a SequencerController directly as it is part of the initialization of the _nl.igorski.lib.audio._**MWEngine**-class (see below).
 
 ### public methods
 
@@ -69,11 +72,9 @@ Retrieves the BulkCacher instance which can be used in conjunction with _cacheAu
 
 Can be used to precache all instances of **BaseCacheableAudioEvent** that are present in given _aMeasure_ (number of the measure). This can be used to pre-render AudioEvents that have an expensive render-routine, ensuring that their contents are _ready for playback_ when the Sequencers playback position enters the given measure. Most applications don't require this, especially when working solely with **SampleEvents** or **BaseSynthEvents** that use a **WaveTable**.
 
-## In Java through nl.igorski.lib.audio.MWEngine
+## Using SequencerController in Java via nl.igorski.lib.audio.MWEngine
 
-This is _exactly the same_ as in the steps mentioned above, but **SequencerController** cannot be instantiated directly in Java :
-
-as mentioned in the [configuration of the engine](https://github.com/igorski/MWEngine/wiki/Configuration-and-initialization)-page, the _nl.igorski.lib.audio.**MWEngine**_-class acts as a wrapper for the **AudioEngine** and creates its own instance of **SequencerController**.
+This is _exactly the same_ as in the steps mentioned above, apart from the little fact mentioned in the [configuration of the engine](https://github.com/igorski/MWEngine/wiki/Configuration-and-initialization)-page, that the _nl.igorski.lib.audio.**MWEngine**_-class acts as a wrapper for the **AudioEngine** and creates its own instance of **SequencerController**.
 
 ### public methods
 
