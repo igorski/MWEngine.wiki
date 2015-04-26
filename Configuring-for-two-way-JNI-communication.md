@@ -6,9 +6,9 @@ Use of JNI gives the benefit that the audio engines modules can be invoked and m
 
 It's important to know that you can write a perfectly fine audio application without having to worry about receiving information from the native layer. For instance, you merely want to create modules and adjust their properties. Using SWIG all modules are available as either constructable objects or static classes. For instance you could start the engine like so:
 
-     NativeAudioRenderer engine = new NativeAudioRenderer( getApplicationContext() );
+     MWEngine engine = new MWEngine( getApplicationContext(), IObserverImplementation );
      engine.createOutput( 44100, 512 );
-     engine.updateMeasures( 1 ); // we'll loop just a single measure
+     engine.getSequencerController().updateMeasures( 1, 16 ); // we'll loop just a single measure
      engine.start();
 
 And quickly create an environment like so:
@@ -20,7 +20,7 @@ And quickly create an environment like so:
 
 ...continuing to add AudioEvents, start the sequencer, etc. etc.
 
-It is however desirable that you can also receive messages from the engine in the native layer (for instance: to follow changes in the sequencers playback position so you can change the state of a progress bar / create custom notifications, etc.). MWEngine can do this task using the *JavaBridge* (_javabridge.h_). The engine by default contains some messages that are broadcast on step position update, a change in recording status, to request an error callback on initialization failure, etc., to the static *Observer*-class (_observer.h_). If you choose to use JNI in your build, this class already has some default methods that broadcast messages via JNI onto the Java class that acts as the mediator between the Java layer and the native layer, by default the static _nl.igorski.lib.audio.NativeAudioRenderer_-class.
+It is however desirable that you can also receive messages from the engine in the native layer (for instance: to follow changes in the sequencers playback position so you can change the state of a progress bar / create custom notifications, etc.). MWEngine can do this task using the *JavaBridge* (_javabridge.h_). The engine by default contains some messages that are broadcast on step position update, a change in recording status, to request an error callback on initialization failure, etc., to the static *Observer*-class (_observer.h_). If you choose to use JNI in your build, this class already has some default methods that broadcast messages via JNI onto the _nl.igorski.lib.audio.MWEngine_-class' IObserver that acts as the mediator between the Java layer and the native layer.
 
 So onto:
 
@@ -32,20 +32,20 @@ Excellent. To ensure the *JavaBridge* is available, firstly make sure the follow
 
     #define USE_JNI
 
-...to add some JNI specific operations to the AudioEngine and the Observer so they automatically broadcast the default messages (to the *NativeAudioRenderer* Java class - which is a standard part of the MWEngine library and by default defined in _javabridge.h_ as the mediating class -).
+...to add some JNI specific operations to the AudioEngine and the Observer so they automatically broadcast the default messages (to the *MWEngine* Java class - which is a standard part of the MWEngine library and by default defined in _javabridge.h_ as the mediating class -).
 
 Secondly, you must make sure that _mwengine.i_ (the descriptor file that tells SWIG which native classes to make available to JNI) contains the following includes:
 
     #include "javabridge_api.h"
     %include "javabridge_api.h"
 
-which is a header file that contains methods to manipulate the AudioEngine's thread via proxy (the reason for this is that the proxied method allows us to grab a reference to the Java VM (and the calling Java object, which by default is the mediating class *NativeAudioRenderer*) prior to starting the method of the same name in the AudioEngine. This allows us to update the reference to the Java environment to overcome concurrency errors when the Java environment is threading.
+which is a header file that contains methods to manipulate the AudioEngine's thread via proxy (the reason for this is that the proxied method allows us to grab a reference to the Java VM (and the calling Java object, which by default is the mediating class *MWEngine*) prior to starting the method of the same name in the AudioEngine. This allows us to update the reference to the Java environment to overcome concurrency errors when the Java environment is threading.
 
 And finally add the following file into the makefile _Android.mk_ :
 
     javabridge.cpp \
 
-which ensures the **JavaBridge** is part of the compiled library. Note that by not adding the _javabridge.h_ file to the _mwengine.i_-file the JavaBridge is not accessible from Java (and it shouldn't!). The Java side merely needs to ensure that it has public (static) methods available for the native layer to call (and that these are mapped in _javabridge.h_).
+which ensures the **JavaBridge** is part of the compiled library. Note that by not adding the _javabridge.h_ file to the _mwengine.i_-file the JavaBridge is not accessible in Java (and it shouldn't!). The Java side merely needs to ensure that it has public (static) methods available for the native layer to call (and that these are mapped in _javabridge.h_).
 
 #### A note on garbage collection
 
