@@ -6,6 +6,7 @@ Out of the box, the MWEngine broadcasts several default messages, their definiti
 
     enum ids {
         SEQUENCER_POSITION_UPDATED,
+        MARKER_POSITION_REACHED,
         SEQUENCER_TEMPO_UPDATED,
         RECORDING_STATE_UPDATED,
         BOUNCE_COMPLETE,
@@ -56,15 +57,15 @@ Broadcasts state message to all Observers that are registered to receive updates
 
 The same as above, but additionally sends a data value _aNotificationValue_ to the registered Observers. You can use this value to create another level of possible states for the message (for instance to have _aNotificationId_ describe an error and _aNotificationValue_ describe _what type_ of error has occurred, etc.)
  
-## In Java using NativeAudioRenderer.IObserver
+## In Java using MWEngine.IObserver
 
 If you wish to receive notifications in Java (for instance to update a visual state to match the Sequencer position), be sure to have the following line inside _global.h_ to ensure the Notifier is transferring messages to the Java layer: 
 
     #define USE_JNI
 
-On the Java-side, the *NativeAudioRenderer*-class acts as the bridge to receive notifications. However, you must implement _your own Observer in Java_, instead of registering Observers inside the Notifier on the native layer. All native layer broadcasts via the Notifier however still function as before, but are transmitted to the NativeAudioRenderer bridge.
+On the Java-side, the nl.igorski.lib.audio.**MWEngine**-class acts as the bridge to receive notifications. However, you must implement _your own Observer in Java_, instead of registering Observers inside the Notifier on the native layer. All native layer broadcasts via the Notifier however still function as before, but are transmitted to the MWEngine-bridge.
 
-Upon construction of the NativeAudioRenderer, you pass in a custom implementation of the _NativeAudioRenderer.IObserver_-interface.
+Upon construction of the MWEngine, you pass in a custom implementation of the _MWEngine.IObserver_-interface.
 
 This interface provides the same public methods as _observer.h_ does : 
 
