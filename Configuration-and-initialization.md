@@ -23,13 +23,13 @@ _CHANNEL_CACHING_ describes whether the output of an *AudioChannel* and its *Pro
 
 _EVENT_CACHING_ describes whether AudioEvents will cache their buffer contents. This is currently only implemented by *SynthEvent* (as a basic *SampleEvent* will contain a fully cached sample buffer by design). If a SynthEvent (one that gets played frequently) has a particularly expensive synthesis routine, it can cache its buffer after it has been synthesized fully. This has the benefit that it frees up CPU resources upon repeated plays, but like all caching routines comes at the expensive of using more memory. Note that when the properties of the event change (properties that affect the outcome of the synthesized buffer!) the cache should be invalidated so it can be rebuilt.
 
-_SAMPLE_RATE_ (in Hz) and _BUFFER_SIZE_ (in samples) must be defined prior to engine start (see _sequencer_api.h_'s "prepare"-method) and **cannot** be fixed inside the compiled application as optimal sample rates and buffer size differ per device (query the [Android AudioManager](http://developer.android.com/reference/android/media/AudioManager.html) from the Java SDK to fetch these).
+_SAMPLE_RATE_ (in Hz) and _BUFFER_SIZE_ (in samples) must be defined prior to engine start (see _sequencercontroller.h_'s "prepare"-method) and **cannot** be fixed inside the compiled application as optimal sample rates and buffer size differ per device (query the [Android AudioManager](http://developer.android.com/reference/android/media/AudioManager.html) from the Java SDK to fetch these).
 
 ### Engine initialization (C++)
 
 The audio engine runs as a daemon, in that it is _continuously processing audio in- and output_, even when there is nothing to render (for instance : because the Sequencer is actually paused). As such, the engine should be started inside a thread. All other operations (creation of instruments, addition of events, application of effects) must occur outside this thread to prevent glitches in output.
 
-Note that when using a dynamic configuration for the buffer size and sample rate (thus overriding the values inside **AudioEngineProps** defined in _global.h_) you must first construct and [use the SequencerAPI to override these definitions at runtime](https://github.com/igorski/MWEngine/wiki/Controlling-the-Sequencer).
+Note that when using a dynamic configuration for the buffer size and sample rate (thus overriding the values inside **AudioEngineProps** defined in _global.h_) you must first construct and [use the SequencerController to override these definitions at runtime](https://github.com/igorski/MWEngine/wiki/Controlling-the-Sequencer).
 
 The engine is started using the **AudioEngine** namespace (_audioengine.h_) and has the following public methods:
 
@@ -39,23 +39,23 @@ Which should be invoked from inside a thread as it starts the render cycle. The 
 
     void AudioEngine::stop();
 
-Stops the render thread. This will immediately halt all audio processing and output. Note that if you merely wish to _pause_ your **Sequencer**, use the **SequencerAPI**.
+Stops the render thread. This will immediately halt all audio processing and output. Note that if you merely wish to _pause_ your **Sequencer**, use the **SequencerController**.
 
     void AudioEngine::reset();
 
 Resets the state of the engine (rewinds the sequencer and disables all recording states).
 
-For subsequent control of the Sequencer, you must use an instance of **SequencerAPI**.
+For subsequent control of the Sequencer, you must use an instance of **SequencerController**.
 
-### Engine initialization (from Java)
+### Engine initialization (in Java)
 
-If you're intending to use the MWEngine for applications written in Java, the initialization is slightly different, as it is delegated to the _nl.igorski.lib.audio.renderer.**NativeAudioRenderer**_-class, which also maintains its own instance of **SequencerAPI**.
+If you're intending to use the MWEngine for applications written in Java, the initialization is slightly different, as it is delegated to the _nl.igorski.lib.audio.**MWEngine**_-class, which also maintains its own instance of a **SequencerController**.
 
-Construct a new instance of this NativeAudioRenderer by referencing the app Context (e.g. main Activity) and an implementation of IObserver (see [Monitoring state changes of the engine](https://github.com/igorski/MWEngine/wiki/Monitoring-state-changes-of-the-engine)) :
+Construct a new instance of MWEngine by referencing the app Context (e.g. main Activity) and passing an implementation of IObserver (see [Monitoring state changes of the engine](https://github.com/igorski/MWEngine/wiki/Monitoring-state-changes-of-the-engine)) :
 
-    NativeAudioRenderer( Context aContext, NativeAudioRenderer.IObserver aObserver )
+    MWEngine( Context aContext, MWEngine.IObserver aObserver )
 
-This will also invoke the public _initJNI()_-method which prepares communication with the native layer code. If the bridge has been established, the static _ handleBridgeConnected()_-method of the NativeAudioRenderer class will be invoked.
+This will also invoke the public _initJNI()_-method which prepares communication with the native layer code. If the bridge has been established, the static _ handleBridgeConnected()_-method of the MWEngine-class will be invoked.
 
 Proceed to prepare the engine's audio output (will override the associated values described in _global.h_):
 
