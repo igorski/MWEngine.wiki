@@ -25,7 +25,7 @@ _EVENT_CACHING_ describes whether AudioEvents will cache their buffer contents. 
 
 _SAMPLE_RATE_ (in Hz) and _BUFFER_SIZE_ (in samples) must be defined prior to engine start (see _sequencercontroller.h_'s "prepare"-method) and **cannot** be fixed inside the compiled application as optimal sample rates and buffer size differ per device (query the [Android AudioManager](http://developer.android.com/reference/android/media/AudioManager.html) from the Java SDK to fetch these).
 
-### Engine initialization (C++)
+### Engine initialization (in C++)
 
 The audio engine runs as a daemon, in that it is _continuously processing audio in- and output_, even when there is nothing to render (for instance : because the Sequencer is actually paused). As such, the engine should be started inside a thread. All other operations (creation of instruments, addition of events, application of effects) must occur outside this thread to prevent glitches in output.
 
@@ -61,7 +61,7 @@ Proceed to prepare the engine's audio output (will override the associated value
 
     void createOutput( int aSampleRate, int aBufferSize )
 
-where _aSampleRate_ is the desired sample rate in Hz and _aBufferSize_ the length (in samples) of a single buffer in the audio engine's ringbuffer queue. Remember : the smaller the buffer size, the lower the latency, but potentially the heavier it gets on the CPU.
+where _aSampleRate_ is the desired sample rate in Hz and _aBufferSize_ the length (in samples) of a single buffer in the audio engine's ringbuffer queue. Remember : the smaller the buffer size, the lower the latency, but potentially the heavier it gets on the CPU. This method also creates a new instance of the **SequencerController** that can be retrieved via _getSequencerController()_.
 
     void start()
 
