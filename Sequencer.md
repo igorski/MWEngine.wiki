@@ -1,6 +1,8 @@
 For the use case of the Sequencer, please read "[Understanding MWEngine's core actors](https://github.com/igorski/MWEngine/wiki/MWEngine-%22core-actors%22)" first.
 
-NOTE : it is unlikely your application requires you to manually interact with the Sequencer, the base methods inside **BaseInstrument** should suffice to enqueue **AudioEvents** for playback by the **AudioEngine**. It is however, always good to understand its inner workings :)
+NOTE 1: if you are interested in controlling the playback position / tempo / loop range, etc. of a sequence, you're looking for the article on [Controlling the Sequencer](https://github.com/igorski/MWEngine/wiki/Controlling-the-Sequencer).
+
+NOTE 2 : it is unlikely your application requires you to manually interact with the Sequencer, the base methods inside **BaseInstrument** should suffice to enqueue **AudioEvents** for playback by the **AudioEngine**. It is however, always good to understand its inner workings :)
 
 ### constructor
 
