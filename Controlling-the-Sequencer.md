@@ -71,7 +71,9 @@ Can be used to precache all instances of **BaseCacheableAudioEvent** that are pr
 
 ## In Java through nl.igorski.lib.audio.MWEngine
 
-As mentioned in the [configuration of the engine](https://github.com/igorski/MWEngine/wiki/Configuration-and-initialization)-page, the _nl.igorski.lib.audio.**MWEngine**_-class acts as a wrapper for the **AudioEngine** and creates its own instance of **SequencerController**.
+This is _exactly the same_ as in the steps mentioned above, but **SequencerController** cannot be instantiated directly in Java :
+
+as mentioned in the [configuration of the engine](https://github.com/igorski/MWEngine/wiki/Configuration-and-initialization)-page, the _nl.igorski.lib.audio.**MWEngine**_-class acts as a wrapper for the **AudioEngine** and creates its own instance of **SequencerController**.
 
 ### public methods
 
