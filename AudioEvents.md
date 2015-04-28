@@ -388,7 +388,7 @@ Sets the end offset of the SampleEvents custom playback range to _value_.
 
     int getReadPointer()
 
-Retrieves the offset of the SampleEvents custom playback range "playback-head position".
+Retrieves the offset of the SampleEvents "playback-head position" when the SampleEvent is configured to use a custom playback range (rather than play for its full length from sampleStart to sampleEnd).
 
     void play()
 
@@ -397,6 +397,10 @@ Instant playback of the SampleEvent by adding it as a live event of its instrume
     void stop()
 
 Immediately halts playback of a SampleEvent that has been triggered by using aforementioned _play()_-method.
+
+    int getPlaybackPosition()
+
+Returns the offset of a SampleEvents current "playback-head position", when it is playing back as a live event (e.g. after having been triggered using _play()_).
 
     void setSample( AudioBuffer* sampleBuffer )
 
