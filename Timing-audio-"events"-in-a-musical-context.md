@@ -21,8 +21,6 @@ However, the above assumes you're thinking of musical events in milliseconds (ju
 
 Note the concept of _time signature_ (with timeSigBeatUnit being the "4" and timeSigBeatAmount being the "3" in a time signature of 3/4).
 
-For convenience, MWEngine comes with a [BufferUtility](https://github.com/igorski/MWEngine/wiki/BufferUtility) which provides methods for common usage.
-
 ### Putting the above into practice
 
 The way to write timed audio "events" into the output buffer is by keeping track of the "playback position' in your buffer callback, i.e. each time you write a buffer, you'll be incrementing the playback position with the length of the buffer. This is done by the *Sequencer*-class. So returning to a musical context: if you were to be "looping a single bar of 120 bpm in 4/4 time", when the playback position would exceed (( sampleRateInHertz * 60 ) / 120 (BPM) * 4 = 88200 samples, you reset it to 0 to "loop" from the beginning.
@@ -46,3 +44,7 @@ If for instance the buffer size is defined as 512 samples per buffer, the second
 A further (event length 11025 - 444) = 10581 samples will be written until the 108th iteration of the render loop (when the Sequencer will reach "playback position" 55296, 171 samples after the last sample of the event has been written into the output buffer).
 
 As you can see we're dealing with large numbers (and this is just for a single measure!) and endless iterations of the render loop. Luckily, the convenience math mentioned above and *BufferUtility*-class will ensure you don't need to _consciously_ think about these figures when using the basic MWEngine classes to create an application.
+
+### built-in helpers
+
+For convenience, MWEngine comes with a [BufferUtility](https://github.com/igorski/MWEngine/wiki/BufferUtility) which provides methods for common usage.
