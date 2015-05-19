@@ -19,7 +19,9 @@ However, the above assumes you're thinking of musical events in milliseconds (ju
     int samplesPerBar       = samplesPerBeat * timeSigBeatAmount;
     int samplesPerSixteenth = ( int ) ( samplesPerBeat / 4 );  // 1/4 of a beat being a 16th
 
-Note the concept of _time signature_ (with timeSigBeatUnit being the "4" and timeSigBeatAmount being the "3" in a time signature of 3/4). 
+Note the concept of _time signature_ (with timeSigBeatUnit being the "4" and timeSigBeatAmount being the "3" in a time signature of 3/4).
+
+For convenience, MWEngine comes with a [BufferUtility](https://github.com/igorski/MWEngine/wiki/BufferUtility) which provides methods for common usage.
 
 ### Putting the above into practice
 
