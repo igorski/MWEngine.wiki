@@ -42,6 +42,10 @@ Updates the tempo to given _aTempo_ (in BPM) and the time signature to given _aT
 
 The same as _setTempo()_ only applies the tempo update _immediately_. This should only be used when the engine isn't running or the **Sequencer** is paused to overcome reading from buffers that should be mutated to match the new sequence properties.
 
+    float getTempo()
+
+Returns the current tempo setting of the engine.
+
     void setPlaying( bool value )
 
 Starts (_value_ true) or pauses (_value_ false) the **Sequencer**. When started, the queued **AudioEvent** s will be audible. when paused, the engine is _still running_ (which has the benefit that Processors can still operate, for instance: to keep repeating an echo buffer).
