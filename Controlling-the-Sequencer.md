@@ -22,15 +22,19 @@ Where _aBufferSize_ is the desired buffer size (will overwrite the _AudioEngineP
 
 _aQueuedTempo_ describes the tempo (in BPM) at which the sequence runs (for instance 120.0). _aTimeSigBeatAmount_ and _aTimeSigBeatUnit_ describe the time signature at which the sequence runs (beat amount describes the upper numeral in a time signature, for instance the "3" in 3/4, where as beat unit describes the lower numeral, i.e.: the "4" in 3/4).
 
+    void updateStepsPerBar( int aStepsPerBar )
+
+_aStepsPerBar_ describes the amount of subdivisions used for each individual measure. The steps are matched against the current time signature as this is used for the periodic notification of the engines position (see **Observer**). _aStepsPerBar_ can be any positive integer value, though it is suggested to keep this _musical_ (e.g. "16" to work in a 16-step sequencer context, or "64" to support 64th notes, etc.).
+
     void updateMeasures( int aValue, int aStepsPerBar )
 
-Sets the amount of measures the current sequence should hold. _aValue_ is an integer value describing the amount of measures, while _aStepsPerBar_ describes the amount of subdivisions used for each individual measure (this is used for the period notification of the engines position (see **Observer**) and can be any integer value, though it is suggested to keep this _musical_ (e.g. "16" to work in a 16-step sequencer context, or "64" to support 64th notes, etc.)
+Sets the amount of measures the current sequence should hold. _aValue_ is an integer value describing the amount of measures, while _aStepsPerBar_ describes the amount of subdivisions used for each individual measure, if this value differs from the current steps per bar, _updateStepsPerBar()_ is invoked.
 
 Note this basically sets the total duration of the sequence, but leaves the currently looping range _unchanged_. In other words : if the Sequencer was looping a single measure, and _updateMeasures()_ has been invoked to reserve a total "song length" of four measures, the Sequencer will continue to loop the first measure.
 
     void setLoopRange( int aStartPosition, int aEndPosition, int aStepsPerBar )
 
-Defines the range of the sequence to playback. The sequencer will play everything between given _aStartPosition_ and given _aEndPosition_ and loop again from _aStartPosition_ indefinitely. _aStartPosition_ and _aEndPosition_ are specified as _buffer samples_ and _aStepsPerBar_ defines the subdivision of each measure. This method basically instructs the Sequencer which subset of the total "song" to play. The benefit of using _buffer samples_ instead of _measure numbers_ is that this enables you to loop between very specific subsets of a full measure (e.g. to loop between individual 16th notes, etc.).
+Defines the range of the sequence to playback. The sequencer will play everything between given _aStartPosition_ and given _aEndPosition_ and loop again from _aStartPosition_ indefinitely. _aStartPosition_ and _aEndPosition_ are specified as _buffer samples_ and _aStepsPerBar_ defines the subdivision of each measure (if this value differs from the current steps per bar, _updateStepsPerBar()_ is invoked). This method basically instructs the Sequencer which subset of the total "song" to play. The benefit of using _buffer samples_ instead of _measure numbers_ is that this enables you to loop between very specific subsets of a full measure (e.g. to loop between individual 16th notes, etc.).
 
 Let's assume we are working at 120 BPM in 4/4 using a sample rate of 44.1 kHz, a single measure lasts 88200 samples (consult [this page](https://github.com/igorski/MWEngine/wiki/Timing-audio-%22events%22-in-a-musical-context) for the math). For this example we are working with 8 measures. The entire sequence then works in a range of _aStartPosition_ 0 (the start) up to _aEndPosition_ 705600 (88200 * 8). If we wish to loop the _second measure_ the range would be _aStartPosition_ 88200 (start of the second measure) up to _aEndPosition_ 176400 (start of the second measure + a full measure length).
 
