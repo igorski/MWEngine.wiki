@@ -47,4 +47,6 @@ As you can see we're dealing with large numbers (and this is just for a single m
 
 ### built-in helpers
 
-For convenience, MWEngine comes with a [BufferUtility](https://github.com/igorski/MWEngine/wiki/BufferUtility) which provides methods for common usage.
+For convenience, MWEngine comes with a [BufferUtility](https://github.com/igorski/MWEngine/wiki/BufferUtility) which provides methods that transform time-based concepts into sample based values.
+
+Additionally, there is a *EventUtility* that provides convenience methods to translate musically based concepts into sample based values. 
