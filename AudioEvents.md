@@ -62,6 +62,14 @@ Whether this event instance can loop its contents.
 
 Enable / disable looping for this event instance. When true, as soon as the sequencer has played the events buffer in its entirety, the sequencer will immediately play back the events contents from the beginning (in other words : _sampleStart_ is ignored by the sequencer, making the event audible throughout the sequence).
 
+    float getVolume()
+
+Retrieves the output volume of the event. An AudioEvent can have its own volume relative to the AudioChannel it is rendered in. By default, MWEngine will mix AudioEvents into the output at their specified volume (see _mixBuffer()_), but you can extend this logic in your inheriting AudioEvent-classes to for instance : switch samples (to treat volume as "velocity" in SampleEvents) or to synthesize audio at alternate properties (for instance : adding a percussive "snap" to loud SynthEvents and omitting this for events at a lower volume), etc.
+
+    setVolume( float value )
+
+Sets the output volume of the event to _value_.
+
     bool deletable()
 
 Whether the AudioEvent instance can be deleted (also see _removeEvent_ in **BaseInstrument**).
@@ -127,8 +135,9 @@ Will delete the buffer contents when the AudioEvent has its _destroyableBuffer_-
     bool _loopeable
     bool _deleteMe
     bool _locked
+    float _volume
 
-Hold the values triggered by the public getters and setters, described above. By default an AudioEvent is _enabled_.
+Hold the values triggered by the public getters and setters, described above. By default an AudioEvent is _enabled_ and its output volume is +1.0 (MAX_PHASE).
 
     bool _updateAfterUnlock
 
@@ -230,14 +239,6 @@ Set the frequency (in Hz) of the note the SynthEvent instance should render to _
 
 Returns a pointer to the ADSR instance that will apply the envelopes onto the events contents.
 
-    float getVolume()
-
-Retrieves the output volume of the event.
-
-    setVolume( float value )
-
-Sets the output volume of the event to _value_.
-
     invalidateProperties( int aPosition, float aLength, SynthInstrument *aInstrument )
 
 Requests an update of the SynthEvent instances properties. _aPosition_ and _aLength_ will override the values given during construction, while _aInstrument_ describes the **SynthInstrument** the event belongs to. If _aInstrument_ is a different pointer than the one supplied during construction, the SynthEvent will remove itself from the previous instruments sequence, and attach itself to the new instruments sequence (this allows you to exchange sequenced patterns between different instruments).
@@ -336,7 +337,6 @@ The position and duration of the event (in BAR_SUBDIVISIONS)
 Pointer to the **SynthInstrument** this event corresponds to.
 
     float _frequency
-    float _volume
 
 Hold the values referenced by the public getters / setters defined above.
 
