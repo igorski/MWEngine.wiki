@@ -34,6 +34,14 @@ This will add an AudioEvent to this AudioChannel instances queue. Whenever the S
 
 Same as _addEvent_, only the given _aLiveEvent_ will be pushed into a different queue for easier separation.
 
+    void createOutputBuffer()
+
+An AudioChannel has its own output buffer which will contain all (temporary) contents that are rendered upon each iteration of the AudioEngine's render cycle. This method creates the buffer at the buffer size and channel amount corresponding to the current engine properties defined in AudioEngineProps. If the existing buffer matches these properties, no action is taken.
+
+    AudioBuffer* getOutputBuffer()
+
+Retrieves the temporary output buffer. This is invoked either by the AudioEngine during the render cycle to overwrite the existing buffer contents or by the LevelUtility to calculate the average level of the AudioChannels output.  
+
     readCachedBuffer( AudioBuffer* aOutputBuffer, int aReadOffset )
 
 If the AudioChannel instance has its owns cached buffer, this method can merge the buffer (from the given _aReadOffset_) into the given _aOutputBuffer_.
