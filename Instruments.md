@@ -24,31 +24,31 @@ The destructor will invoke _unregisterFromSequencer_(), clear the events vectors
 
     bool hasEvents()
 
-Should return whether this instrument instance holds any events that can be collected by the Sequencer. Returns false and must be implemented by inheriting classes when applicable.
+Whether this instrument instance holds any events that can be collected by the Sequencer.
 
     bool hasLiveEvents()
 
-Should return whether this instrument instance holds any live events that should be made audible instantly by the Sequencer. These events are separated from _sequenced events_ (see _hasEvents_()) for clearer separation. Returns false and must be implemented by inheriting classes when applicable.
+Whether this instrument instance holds any live events that should be made audible instantly by the Sequencer. These events are separated from _sequenced events_ (see _hasEvents_()) for clearer separation.
 
     std::vector<BaseAudioEvent*>* getEvents()
 
-Should return a vector holding all the **BaseAudioEvent** instances registered to this instrument. These are queried by the **Sequencer** which will in turn have the **AudioEngine** render the events that are in the current Sequencer position / playback range for output.
+Returns a vector holding all the **BaseAudioEvent** instances registered to this instrument. These are queried by the **Sequencer** which will in turn have the **AudioEngine** render the events that are in the current Sequencer position / playback range for output.
 
     std::vector<BaseAudioEvent*>* getLiveEvents()
 
-Should return a vector holding all the **BaseAudioEvent** instances registered to this instrument that should be rendered instantly / live. These are queried by the **Sequencer** which will in turn have the **AudioEngine** render the events that are in the current Sequencer position / playback range for output.
+Returns a vector holding all the **BaseAudioEvent** instances registered to this instrument that should be rendered instantly / live. These are queried by the **Sequencer** which will in turn have the **AudioEngine** render the events that are in the current Sequencer position / playback range for output.
 
     void updateEvents()
 
-Invoked by the Sequencer whenever a _time-related change_ (such as change in BPM or time signature) occurs. This method must be implemented by inheriting classes to update the instruments **AudioEvents** accordingly (for instance to update _sampleStart_, _sampleEnd_, _sampleLength_-properties to match the new tempo/time signature, etc.
+Invoked by the AudioEngine whenever a _time-related change_ (such as change in BPM or time signature) occurs. This method must be implemented by inheriting classes to update the instruments **AudioEvents** accordingly (for instance to update _sampleStart_, _sampleEnd_, _sampleLength_-properties to match the new tempo/time signature, etc.
 
     void clearEvents()
 
 Flushes all registered AudioEvents from the instrument (invokes _removeEvent()_ on each individual event present in the event lists).
 
-    bool removeEvent( BaseAudioEvent* aEvent )
+    bool removeEvent( BaseAudioEvent* aEvent, bool isLiveEvent )
 
-Convenience method to remove a single given _aEvent_ from the instrument event list. Returns boolean value indicating whether the event has actually been removed. If you want to remove an event while the sequencer is playing, it is recommended to NOT invoke this method directly, but rather use _setDeletable( true )_ on the AudioEvent (meaning it will no longer be used by the instrument and can be disposed). As it is possible that the AudioEngine might be reading from the events buffers at this moment, the deletion is actually postponed (by marking it as deletable) until the Sequencer is querying whether the event is eligible for playback. Only when it finds the event is marked as deleted, it will invoke this method. It is up to the instrument to determine what should happen (for instance invoke an actual destructor now it is safe to dispose the event, or keep the event in a pool if it is likely to be re-used at a later stage). 
+Convenience method to remove a single given _aEvent_ from the instrument event list. Returns boolean value indicating whether the event has actually been removed. If you want to remove an event while the sequencer is playing, it is recommended to NOT invoke this method directly, but rather use _setDeletable( true )_ on the AudioEvent (meaning it will no longer be used by the instrument and can be disposed). The reasoning being that it is possible that the AudioEngine might be reading from the events buffers at the moment we request its removal. As such the deletion is actually postponed (by marking it as deletable) until the Sequencer is querying whether the event is eligible for playback. Only when it finds the event is marked as deleted, it will invoke this method. It is up to the instrument to determine what should happen (for instance invoke an actual destructor now it is safe to dispose the event, or keep the event in a pool if it is likely to be re-used at a later stage). 
 
     void registerInSequencer()
 
