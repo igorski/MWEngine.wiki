@@ -34,11 +34,11 @@ Sets the length of the AudioEvents audible duration to given _value_.
 
     int getSampleStart()
 
-Retrieves the offset at which the AudioEvent starts playing / becomes audible. This is _relative to the Sequencer_.
+Retrieves the offset at which the AudioEvent starts playing / becomes audible. This is _relative to the Sequencer_s range. This value describes the position in _samples_.
 
     setSampleStart( int value )
 
-Sets the offset at which the AudioEvent starts playing / becomes audible to given _value_.
+Sets the offset at which the AudioEvent starts playing / becomes audible to given _value_. This offset is in _samples_, for positioning the event using musical concepts, see _positionEvent()_.
 
     int getSampleEnd()
 
@@ -54,7 +54,11 @@ We'd like the event to become audible on the third beat of the measure. It's _sa
 
 We don't like the events audio to be cut off before having played for the total _sampleLength_, as such its _sampleEnd_ should be at ( sampleStart 66150 + sampleLength 22050 == ) 88200 samples.
 
-    bool getLoopeable()
+    void positionEvent( int startMeasure, int subdivisions, int offset )
+
+Positions the AudioEvent within the Sequencer using musical timing concepts. This results in strict "on the grid" timing, if you wish to user higher precision to create early / late drifting notes / swing, see _setSampleStart()_ and _setSampleEnd()_. _startMeasure_ describes in which measure the event starts playing (the 1st measure starts at 0), _subdivisions_ describes the amount of "steps" we distinguish in each measure (e.g. _16_ for 16 steps within a single measure), _offset_ describes the offset at which to position the event as a subset of the amount of subdivisions. For example : _positionEvent( 0, 16, 4 )_ positions the AudioEvent one quaver into the first measure whereas _positionEvent( 1, 32, 4 )_ positions the AudioEvent at one eight note into the second measure.
+
+    bool isLoopeable()
 
 Whether this event instance can loop its contents.
 
@@ -70,7 +74,7 @@ Retrieves the output volume of the event. An AudioEvent can have its own volume 
 
 Sets the output volume of the event to _value_.
 
-    bool deletable()
+    bool isDeletable()
 
 Whether the AudioEvent instance can be deleted (also see _removeEvent_ in **BaseInstrument**).
 
