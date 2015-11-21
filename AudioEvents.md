@@ -34,7 +34,7 @@ Sets the length of the AudioEvents audible duration to given _value_.  Invoking 
 
     int getSampleStart()
 
-Retrieves the offset at which the AudioEvent starts playing / becomes audible. This is _relative to the Sequencer_s range. This value describes the position in _samples_.
+Retrieves the offset at which the AudioEvent starts playing / becomes audible. This is _relative to the Sequencers range_. This value describes the position in _samples_.
 
     setSampleStart( int value )
 
