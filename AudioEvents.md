@@ -30,7 +30,7 @@ Retrieves the length of the AudioEvent. More specifically, this is the length in
 
     setSampleLength( int value )
 
-Sets the length of the AudioEvents audible duration to given _value_.
+Sets the length of the AudioEvents audible duration to given _value_.  Invoking this method will also set the _sampleEnd_ relative to the existing _sampleStart_ value.
 
     int getSampleStart()
 
@@ -46,13 +46,13 @@ Retrieves the offset at which the AudioEvent stops playing / becomes inaudible. 
 
     setSampleEnd( int value )
 
-Sets the offset at which the AudioEvent stops playing / becomes inaudible to given _value_.
+Sets the offset of the last audible sample for the AudioEvent, beyond this value the event stops playing / becomes inaudible. If an event should play in its entirety (e.g. playing all the samples in its buffer), invoking this method is unnecessary ( _setSampleStart()_ and _setSampleLength()_ will suffice ). If however only a subset of the full buffer contents should be played, you can set sample end to be lower than the full value ( sampleStart + sampleLength ). Also, for loopeable events, sample end can exceed beyond the value of ( sampleStart + sampleLength ).
 
-Example : let's assume the Sequencer tempo is 120 BPM in 4/4 time. The output sample rate is 44.1 kHz, meaning a single measure holds 88200 samples. We have an AudioEvent whose audible duration should last for a quarter measure. It's _sampleLength_ as such should be ( 88200 / 4 == ) 22050 samples.
+Example : let's assume the Sequencer tempo is 120 BPM in 4/4 time. The output sample rate is 44.1 kHz, meaning a single measure holds 88200 samples. We have an AudioEvent whose audible duration should last for a quarter measure. It's _sampleLength_ as such should be ( 88200 / 4 == ) 22050 samples. The maximum sample index for the full range is (( 88200 - 1 ) == ) 88199 (we subtract 1 because samples start playing at offset 0).
 
-We'd like the event to become audible on the third beat of the measure. It's _sampleStart_ should then be at (88200 / 4 * 3 == ) 66150 samples.
+We'd like the event to become audible on the third beat of the measure. Its _sampleStart_ should then be at _round( 88199 / 4 * 3 )_ == ) 66149 samples.
 
-We don't like the events audio to be cut off before having played for the total _sampleLength_, as such its _sampleEnd_ should be at ( sampleStart 66150 + sampleLength 22050 == ) 88200 samples.
+We don't like the events audio to be cut off before having played for the total _sampleLength_, as such its _sampleEnd_ should be at ( sampleStart 66149 + sampleLength 22050 == ) 88199 samples.
 
     void positionEvent( int startMeasure, int subdivisions, int offset )
 
