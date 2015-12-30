@@ -10,14 +10,32 @@ Out of the box, the MWEngine broadcasts several default messages, their definiti
         SEQUENCER_TEMPO_UPDATED,
         RECORDING_STATE_UPDATED,
         BOUNCE_COMPLETE,
-        ERROR_HARDWARE_UNAVAILABLE
+
+        STATUS_BRIDGE_CONNECTED,
+
+        ERROR_HARDWARE_UNAVAILABLE,
+        ERROR_THREAD_START
     };
 
-In other words: by default the engine will broadcast messages stating the tempo or position of the sequencer have changed, changes in recording / bounce states, and an error when the OpenSL layer failed to connect to the Android audio hardware.
+The meaning of these : 
 
-Depending on the context in which you use the engine (solely from C++ or through JNI in Java), receiving these messages occurs in a different context, see the sections below.
+    ERROR_HARDWARE_UNAVAILABLE fired when MWEngine cannot connect to audio hardware (fatal)
+    ERROR_THREAD_START         fired when MWEngine cannot start the rendering thread (fatal)
+    STATUS_BRIDGE_CONNECTED    fired when MWEngine connects to the native layer code through JNI
+    MARKER_POSITION_REACHED    fired when request Sequencer marker position has been reached
+
+The following notifications also contain a payload value (see below) : 
+
+    SEQUENCER_POSITION_UPDATED fired when Sequencer has advanced a step, payload describes
+                               the precise buffer offset of the Sequencer when the notification fired
+                               (as a value in the range of 0 - BUFFER_SIZE)
+    RECORDING_STATE_UPDATED    fired when a recording snippet of request size has been written
+                               to the output folder, payload contains snippet number
+    BOUNCE_COMPLETE            fired when the offline bouncing of the Sequencer range has completed
 
 As it is enumerated, it is *important* that your custom event-enums' index _starts where the Notifications enum stops_ to avoid sending conflicting messages !
+
+Depending on the context in which you use the engine (solely from C++ or through JNI in Java), receiving these messages occurs differently, though the interface remains the same, see below.
 
 ## In C++ using Notifier / Observer
 
