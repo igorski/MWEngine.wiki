@@ -6,9 +6,17 @@ NOTE 2 : it is unlikely your application requires you to manually interact with 
 
 ### constructor
 
-Not existant. Sequencer is a namespace that provides static methods and properties.
+Non existant. Sequencer is a namespace that provides static methods and properties.
 
 ### public methods
+
+    int Sequencer::registerInstrument( BaseInstrument* instrument )
+
+Registers an instrument inside the Sequencer. This implies that the instruments events are eligible for playback. This method is invoked automatically by instruments during their construction. Method returns an integer value stating the instruments index inside the Sequencers instrument vector.
+
+    bool Sequencer::unregisterInstrument( BaseInstrument* instrument )
+
+Unregisters an instrument from the Sequencer. This implies that the instruments events are not eligible for playback. This method is invoked automatically by instruments during their destruction. Method returns a boolean value stating whether the instrument has been removed (when false, instrument wasn't registered inside the Sequencer).
 
     std::vector<AudioChannel*> Sequencer::getAudioEvents( std::vector<AudioChannel*> channels,
                                                           int bufferPosition, int bufferEnd,
