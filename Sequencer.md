@@ -18,11 +18,13 @@ Registers an instrument inside the Sequencer. This implies that the instruments 
 
 Unregisters an instrument from the Sequencer. This implies that the instruments events are not eligible for playback. This method is invoked automatically by instruments during their destruction. Method returns a boolean value stating whether the instrument has been removed (when false, instrument wasn't registered inside the Sequencer).
 
-    std::vector<AudioChannel*> Sequencer::getAudioEvents( std::vector<AudioChannel*> channels,
-                                                          int bufferPosition, int bufferEnd,
-                                                          bool addLiveInstruments )
+    bool Sequencer::getAudioEvents( std::vector<AudioChannel*>* channels,
+                                    int bufferPosition, int bufferSize,
+                                    bool addLiveInstruments, bool flushChannels )
 
-Queried by the **AudioEngine** during playback. _channels_ is a vector of AudioChannels provided by the AudioEngine, this vector will be cleared at the invocation of this method, and will only return AudioChannels with audible content (i.e. _unmuted_ channels as even channels that have no events to play back should be returned so the engine can apply their **ProcessingChain** (for instance because a **Delay**-Processor has been applied and should continue working). _bufferPosition_ is the position of the "playback head" (relative to the beginning of the sequence range), while _bufferEnd_ describes the maximum position of the current range we'd like to retrieve. _addLiveInstruments_ indicates whether live events should also be collected (for instant playback).
+Queried by the **AudioEngine** during playback. _channels_ is a vector of AudioChannels provided by the AudioEngine, this vector will be cleared at the invocation of this method, and will only return AudioChannels with audible content (i.e. only _unmuted_ channels as even channels that have no events to play back should be returned so the engine can apply their **ProcessingChain** (for instance because a **Delay**-Processor has been applied and should continue working). _bufferPosition_ is the position of the "playback head" (relative to the beginning of the sequence range), while _bufferSize_ describes the amount of samples we'd like to retrieve for from the requested _bufferPosition_ onwards. _addLiveInstruments_ indicates whether live events should also be collected (for instant playback) and _flushChannels_ ensures the returned AudioChannels have flushed the contents that have been retrieved in a previous query.
+
+This method returns a boolean indicating whether the requested range implies the loop should be started. This occurs when the requested end position of the range (being ( _bufferPosition_ + _bufferSize_ - 1 )) exceeds the _max_buffer_position_ of the AudioEngine (as defined by *SequencerController*s methods). The AudioEngine will then make another request from the beginning of the loop range (_min_buffer_position) for the remaining samples left in _bufferSize_. The engine will ensure _flushChannels_ is false so the events can be merged into the existing channels event contents.
 
 A practical usage example as used by **AudioEngine** : 
 
