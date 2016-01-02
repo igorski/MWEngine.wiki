@@ -28,7 +28,7 @@ This method returns a boolean indicating whether the requested range implies the
 
 A practical usage example as used by **AudioEngine** : 
 
-AudioEngine provides a pointer to a temporary **AudioChannel**-vector, it invokes _getAudioEvents_() on the Sequencer to get all the **AudioEvents** that are audible between _bufferPosition_ and _bufferEnd_. The engine can then render the audio contents of each of these events. _bufferPosition_ is the current offset in the loop range of the sequencer. The engine invokes this method upon each iteration of its render cycle, as such the bufferPosition is incremented by the **BUFFER_SIZE** (see _global.h_) and wrapped back to the start of the sequence range once it exceeds the maximum buffer position. The value of _bufferEnd_ is in this case always the value of _bufferPosition + BUFFER_SIZE.
+AudioEngine provides a pointer to a temporary **AudioChannel**-vector, it invokes _getAudioEvents_() on the Sequencer to get all the **AudioEvents** that are audible from given _bufferPosition_ up to (_bufferPosition_ + _bufferSize_ - 1). The engine can then render the audio contents of each of these events. _bufferPosition_ is the current offset in the loop range of the sequencer. The engine invokes this method upon each iteration of its render cycle, as such the bufferPosition is incremented by the **BUFFER_SIZE** (see _global.h_) on each iteration and wrapped back to the start of the sequence range once it exceeds the maximum buffer position.
 
     void Sequencer::updateEvents()
 
