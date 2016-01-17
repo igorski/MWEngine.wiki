@@ -147,6 +147,7 @@ Will delete the buffer contents when the AudioEvent has its _destroyableBuffer_-
     int  _sampleStart
     int  _sampleEnd
     int  _sampleLength
+    int  _readPointer
     bool _enabled
     bool _loopeable
     bool _deleteMe
