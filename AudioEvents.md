@@ -64,7 +64,11 @@ Whether this event instance can loop its contents.
 
     setLoopeable( bool value )
 
-Enable / disable looping for this event instance. When true, as soon as the sequencer has played the events buffer in its entirety, the sequencer will immediately play back the events contents from the beginning (in other words : _sampleStart_ is ignored by the sequencer, making the event audible throughout the sequence).
+Enable / disable looping for this event instance. When true, as soon as the sequencer has played this AudioEvents buffer in its entirety, the sequencer will immediately play back the events contents from the beginning (in other words making the events buffer contents audible throughout for the duration of _sampleLength_ rather than the the (shorter) duration of its AudioBuffer).
+
+    int getReadPointer()
+
+Retrieves the offset of the AudioEvents internal "playback-head position" when the AudioEvent is loopeable. For instance: if the events lasts for 500 samples, but the buffer is only 300 samples long, this pointer will read from the beginning of the buffer for another 200 samples.
 
     float getVolume()
 
@@ -119,6 +123,14 @@ Returns an **AudioBuffer** whose contents are rendered by this invocation. This 
     AudioBuffer* getBuffer()
 
 Returns a pointer to the AudioEvent instances buffer.
+
+    void setBuffer( AudioBuffer* buffer, bool destroyable )
+
+Sets the buffer content of the BaseAudioEvent to given _buffer_. _destroyable_ indicates whether the AudioEvent can destroy the buffer contents when the event itself is destroyed (not recommended when sharing the same buffer pointer over multiple events).
+
+    bool hasBuffer()
+
+Whether the AudioEvent contains an AudioBuffer. A BaseAudioEvent contains no buffer after construction until manually setting the buffer.
 
 ### protected methods
 
@@ -389,10 +401,6 @@ Gets the end offset of the SampleEvents custom playback range.
     setBufferRangeEnd( int value )
 
 Sets the end offset of the SampleEvents custom playback range to _value_.
-
-    int getReadPointer()
-
-Retrieves the offset of the SampleEvents "playback-head position" when the SampleEvent is configured to use a custom playback range (rather than play for its full length from sampleStart to sampleEnd).
 
     void play()
 
