@@ -14,13 +14,23 @@ If you want to have the snippets to be a fraction of a minute in duration, you c
 
 We differentiate between _recording_ audio (occurs "live" while the engine is running) and _bouncing_ audio (an "offline" process that can be executed without the engine running). This page will document on how to achieve this either from C++ (using _sequencercontroller.h_) or from Java (using _nl.igorski.audio.lib.MWEngine_).
 
-## Configuring the engine for recording audio
+## Configuring the engine to write audio to the device storage:
+
+## Configuring the engine for recording audio from the devices input:
 
 Make sure that inside _global.h_ the following definition is uncommented : 
 
-    #define ALLOW_RECORDING
+    #define RECORD_TO_DISK
 
-As this ensures that MWEngine will compile with all necessary functions to actually record audio and write it to disk.
+As this ensures that MWEngine will compile with all necessary functions to write audio to the devices storage. Also see [Configuration and initialization](https://github.com/igorski/MWEngine/wiki/Configuration-and-initialization)
+
+## Configuring the engine for recording audio from the devices input:
+
+Make sure that inside _global.h_ the following definition is uncommented : 
+
+    #define RECORD_DEVICE_INPUT
+
+As this ensures that MWEngine will compile with all necessary functions to actually record audio from the device input. Also see [Configuration and initialization](https://github.com/igorski/MWEngine/wiki/Configuration-and-initialization)
 
 ## Recording audio on-the-fly
 
