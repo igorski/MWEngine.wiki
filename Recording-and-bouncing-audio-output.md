@@ -14,6 +14,14 @@ If you want to have the snippets to be a fraction of a minute in duration, you c
 
 We differentiate between _recording_ audio (occurs "live" while the engine is running) and _bouncing_ audio (an "offline" process that can be executed without the engine running). This page will document on how to achieve this either from C++ (using _sequencercontroller.h_) or from Java (using _nl.igorski.audio.lib.MWEngine_).
 
+## Configuring the engine for recording audio
+
+Make sure that inside _global.h_ the following definition is uncommented : 
+
+    #define ALLOW_RECORDING
+
+As this ensures that MWEngine will compile with all necessary functions to actually record audio and write it to disk.
+
 ## Recording audio on-the-fly
 
 Allows you to record the output of the engine or to record the incoming audio from the Android device, while the engine is running. When specifying to only record incoming audio from the Android device, only the unprocessed input will be recorded (allowing you to record an "overdub" with all other audio channels of the engine synthesizing and processing audio running for reference, without recording these). When specifying to record the output of the engine, ALL audio will be recorded (including incoming audio, channel processing, etc. what you hear is what you get).
