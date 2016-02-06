@@ -417,7 +417,7 @@ Returns the offset of a SampleEvents current "playback-head position", when it i
 
     void setSample( AudioBuffer* sampleBuffer )
 
-Sets the contents of given _sampleBuffer_ as the _buffer for the SampleEvent instance. By default this will set the internal buffer range playback equal to the _sampleStart_, _sampleEnd_ and _sampleLength_ values for 1:1 playback of the source buffer content.
+Sets the contents of given _sampleBuffer_ as the _buffer for the SampleEvent instance. By default this will set the internal buffer range playback equal to the _sampleStart_, _sampleEnd_ and _sampleLength_ values for 1:1 playback of the source buffer content. When replacing an existing sample, the buffer ranges will also be set to the full sample range.
 
 If inherited protected property _destroyableBuffer is set to true, the incoming _sampleBuffer_ is _cloned_ and unique to the SampleEvent (it will be destroyed by the base destructor upon deletion of the SampleEvent). If it set to false, the SampleEvents _buffer will be a pointer to the _sampleBuffer_. This can be used to conserve memory when sharing samples between events (for instance : re-using the same drum snare-sample between SampleEvents).
 
