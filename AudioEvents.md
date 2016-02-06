@@ -401,7 +401,11 @@ Gets the end offset of the SampleEvents custom playback range.
 
     setBufferRangeEnd( int value )
 
-Sets the end offset of the SampleEvents custom playback range to _value_.
+Sets the end offset of the SampleEvents custom playback range to _value_. This value cannot exceed the full length of the events _buffer (note: the length of an events AudioBuffer does not have to equal the _sampleLength_-property!).
+
+    int getBufferRangeLength()
+
+Gets the total length of the buffer range, this can only be set by using _setBufferRangeEnd()_.
 
     void play()
 
