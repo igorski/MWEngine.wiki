@@ -16,8 +16,6 @@ We differentiate between _recording_ audio (occurs "live" while the engine is ru
 
 ## Configuring the engine to write audio to the device storage:
 
-## Configuring the engine for recording audio from the devices input:
-
 Make sure that inside _global.h_ the following definition is uncommented : 
 
     #define RECORD_TO_DISK
