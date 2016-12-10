@@ -19,7 +19,7 @@ The **AudioBuffer**-class is not exposed to Java as it is a core actor of the en
 
 ...which is kinda annoying if you want to use samples loaded directly from your Java application. To overcome this, you can use the following wrapper function to directly load .WAV files : 
 
-### Creating AudioBuffers directly from packaged .WAV assets...
+### 1. Creating AudioBuffers directly from packaged .WAV assets...
 
 ...meaning .WAV files that are packaged with your application and reside in the _/assets_ folder of your project. The benefit here is that these files are compressed and do not require any swapping to the Android file system.
 
@@ -27,13 +27,15 @@ The **AudioBuffer**-class is not exposed to Java as it is a core actor of the en
 
 where String _aKey_ is the unique identifier under which the sample will be stored inside the SampleManager. _AssetManager_ assetManager is a reference to the Android AssetManager (can be retrieved from the ApplicationContext via _getAssets()_) and String _assetName_ is the filename of the asset. The method returns a boolean indicating whether the file has been loaded and stored successfully.
 
-### Creating AudioBuffers directly from .WAV files and storing them inside the SampleManager...
+### 2. Creating AudioBuffers directly from .WAV files and storing them inside the SampleManager...
 
 ...meaning .WAV files that are stored on the device's filesystem.
 
     boolean JavaUtilities.createSampleFromFile( String aKey, String aWAVFilePath );
 
 where String _aKey_ is the unique identifier under which the sample will be stored inside the SampleManager and String _aWAVFilePath_ is an (absolute path) to a .WAV file on the Android filesystem. The method returns a boolean indicating whether the file has been loaded and stored successfully.
+
+#### Using a sample from the SampleManager
 
 To now use this AudioBuffer/sample inside your application you can follow the [example on working with sample based content](https://github.com/igorski/MWEngine/wiki/Example-:-working-with-sample-based-content).
 
