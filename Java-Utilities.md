@@ -15,11 +15,21 @@ Inside the SWIG interface file _mwengine.i_ be sure to add:
 
 to ensure that the static JavaUtilities-class is exposed to the Java-layer.
 
-### Creating AudioBuffers directly from .WAV files and storing them inside the SampleManager
-
 The **AudioBuffer**-class is not exposed to Java as it is a core actor of the engine and is indirectly created/referenced by **AudioEvents** instead...
 
 ...which is kinda annoying if you want to use samples loaded directly from your Java application. To overcome this, you can use the following wrapper function to directly load .WAV files : 
+
+### Creating AudioBuffers directly from packaged .WAV assets...
+
+...meaning .WAV files that are packaged with your application and reside in the _/assets_ folder of your project. The benefit here is that these files are compressed and do not require any swapping to the Android file system.
+
+    boolean JavaUtilities.createSampleFromAsset( String aKey, AssetManager assetManager, String assetName );
+
+where String _aKey_ is the unique identifier under which the sample will be stored inside the SampleManager. _AssetManager_ assetManager is a reference to the Android AssetManager (can be retrieved from the ApplicationContext via _getAssets()_) and String _assetName_ is the filename of the asset. The method returns a boolean indicating whether the file has been loaded and stored successfully.
+
+### Creating AudioBuffers directly from .WAV files and storing them inside the SampleManager...
+
+...meaning .WAV files that are stored on the device's filesystem.
 
     boolean JavaUtilities.createSampleFromFile( String aKey, String aWAVFilePath );
 
