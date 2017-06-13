@@ -1,6 +1,6 @@
 When writing audio for use in a musical context, you're likely to think using paradigms such as bars/measures, 16th notes, quavers, etc. All of these paradigms are linked to the concepts of meter, time signature and tempo.
 
-However, translating a musical piece consisting of two bars in 4/4 time at 120 BPM into the digital domain is a job better left outside of timers, and should be counted in _buffer samples_.
+However, translating a musical piece consisting of two bars in 4/4 time at 120 BPM into the digital domain is a job that requires accurate positioning. This can be done either in _buffer samples_ or in _seconds_, depending on preference. Under the hood MWEngine will always define a range in samples (as the *Sequencer* can query such ranges more easily).
 
 ### Convenience math
 
@@ -8,12 +8,13 @@ The project contains a *BufferUtility* that has convenience methods for translat
 
 Calculate the amount of samples necessary for storing the given length of time in milliseconds at the given sample rate (in Hz.).
 
-    millisecondsToSamples( int milliSeconds, int sampleRateInHertz )
-    {
-        return ( int ) ( milliSeconds * ( sampleRateInHertz / 1000 ));
-    }
+    millisecondsToBuffer( int milliSeconds, int sampleRateInHertz )
 
-However, the above assumes you're thinking of musical events in milliseconds (just as a reference, a sixteenth note at 120 BPM lasts for 125 ms, _who the hell thinks like that?!_), which is at the very least, impractical. It might make more sense to calculate the amount of samples to represent a given time measure, like so:
+or
+
+    secondsToBuffer( float seconds, int sampleRateInHertz ) 
+
+The above implies you're translating musical events in (milli)seconds (for instance: a sixteenth note at 120 BPM lasts for 125 ms). Under the hood, the engine will translate this to a sample accurate range by use of the following math:
 
     int samplesPerBeat      = ( int ) (( sampleRateInHertz * 60 ) / tempoInBPM );
     int samplesPerBar       = samplesPerBeat * timeSigBeatAmount;
@@ -47,6 +48,6 @@ As you can see we're dealing with large numbers (and this is just for a single m
 
 ### built-in helpers
 
-For convenience, MWEngine comes with a [BufferUtility](https://github.com/igorski/MWEngine/wiki/BufferUtility) which provides methods that transform time-based concepts into sample based values.
+For convenience, MWEngine comes with a [BufferUtility](https://github.com/igorski/MWEngine/wiki/BufferUtility) which provides methods that transform time-based concepts into sample based values and vice versa. This utility can be used whenever you are introducing new custom code to the library.
 
-Additionally, there is a *EventUtility* that provides convenience methods to translate musically based concepts into sample based values. 
+In practice, it will likely suffice to use the basic methods provided within the [AudioEvent class](https://github.com/igorski/MWEngine/wiki/AudioEvents) which allows you to directly define the playback range in either samples or seconds.
