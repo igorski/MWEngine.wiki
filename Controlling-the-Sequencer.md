@@ -24,7 +24,7 @@ _aQueuedTempo_ describes the tempo (in BPM) at which the sequence runs (for inst
 
     void setTempo( float aTempo, int aTimeSigBeatAmount, int aTimeSigBeatUnit )
 
-Updates the tempo to given _aTempo_ (in BPM) and the time signature to given _aTimeSigBeatAmount_ / _aTimeSigBeatUnit_. Note this isn't executed _immediately_ but at the end of the current render cycle of the **AudioEngine** (and as such is theoretically delayed by the maximum of a a full buffer size).
+Updates the tempo to given _aTempo_ (in BPM) and the time signature to given _aTimeSigBeatAmount_ / _aTimeSigBeatUnit_. Note this isn't executed _immediately_ but at the end of the current render cycle of the **AudioEngine** (and as such is theoretically delayed by the maximum of a a full buffer size). When adjusting the tempo in the Sequencer, the existing playback range values of all instantiated *AudioEvent*s are updated by the same ratio.
 
     setTempoNow( float aTempo, int aTimeSigBeatAmount, int aTimeSigBeatUnit )
 
