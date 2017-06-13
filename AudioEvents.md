@@ -26,7 +26,7 @@ Will invoke protected property _destroy_() (see below).
 
     int getSampleLength()
 
-Retrieves the length of the AudioEvent. More specifically, this is the length in samples the event is audible.
+Retrieves the length of the AudioEvent. More specifically, this is the length in _samples_ the event is audible.
 
     setSampleLength( int value )
 
@@ -57,6 +57,18 @@ We don't like the events audio to be cut off before having played for the total 
     void positionEvent( int startMeasure, int subdivisions, int offset )
 
 Positions the AudioEvent within the Sequencer using musical timing concepts. This results in strict "on the grid" timing, if you wish to user higher precision to create early / late drifting notes / swing, see _setSampleStart()_ and _setSampleEnd()_. _startMeasure_ describes in which measure the event starts playing (the 1st measure starts at 0), _subdivisions_ describes the amount of "steps" we distinguish in each measure (e.g. _16_ for 16 steps within a single measure), _offset_ describes the offset at which to position the event as a subset of the amount of subdivisions. For example : _positionEvent( 0, 16, 4 )_ positions the AudioEvent one quaver into the first measure whereas _positionEvent( 1, 32, 4 )_ positions the AudioEvent at one eight note into the second measure.
+
+    void setStartPosition( float value )
+    void setEndPosition( float value )
+    void setDuration( float value )
+
+Are the equivalent of _setSampleStart()_, _setSampleEnd()_ and _setSampleLength()_. Instead of defining a position in samples, you can use seconds here.
+
+    float getStartPosition()
+    float getEndPosition()
+    float getDuration()
+
+Are the equivalent of _getSampleStart()_, _getSampleEnd()_ and _getSampleLength()_. Instead of returning a value in samples, a value in seconds is returned. NOTE: when adjusting the tempo in the Sequencer, all existing playback range values are updated by the same ratio.
 
     bool isLoopeable()
 
