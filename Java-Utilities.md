@@ -23,9 +23,9 @@ The **AudioBuffer**-class is not exposed to Java as it is a core actor of the en
 
 ...meaning .WAV files that are packaged with your application and reside in the _/assets_ folder of your project. The benefit here is that these files are compressed and do not require any swapping to the Android file system.
 
-    boolean JavaUtilities.createSampleFromAsset( String aKey, AssetManager assetManager, String assetName );
+    boolean JavaUtilities.createSampleFromAsset( String aKey, AssetManager assetManager, String cacheDir, String assetName );
 
-where String _aKey_ is the unique identifier under which the sample will be stored inside the SampleManager. _AssetManager_ assetManager is a reference to the Android AssetManager (can be retrieved from the ApplicationContext via _getAssets()_) and String _assetName_ is the filename of the asset. The method returns a boolean indicating whether the file has been loaded and stored successfully.
+where String _aKey_ is the unique identifier under which the sample will be stored inside the SampleManager. _AssetManager_ assetManager is a reference to the Android AssetManager (can be retrieved from the ApplicationContext via _getAssets()_) and String _assetName_ is the filename of the asset. This method requires a writable folder (_cacheDir_, which can be retrieved from (_applicationContext.getCacheDir().getAbsolutePath()_)) to create a temporary file during parsing of the WAV data. The method returns a boolean indicating whether the file has been loaded and stored successfully.
 
 ### 2. Creating AudioBuffers directly from .WAV files and storing them inside the SampleManager...
 
