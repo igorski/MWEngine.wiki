@@ -6,7 +6,7 @@ Note: The repository contents should always trigger a stable build. It is likely
 
 These files are under .gitignore, you must build these manually. See the _README.md_ file on how to build the native layer code. Once the native library has been built successfully, the libraries are available in both the _/libs_-folder and the _src/nl/igorski/lib/audio/mwengine_-folder.
 
-### Crashes on app start
+### Crashes on app start / at runtime
 
 If the application crashes when starting and there are no log messages coming from _AndroidRuntime_, it's a native crash. You can find the cause of the issue by using the following command:
 
