@@ -74,4 +74,4 @@ where _aSampleRate_ is the desired sample rate in Hz, _aBufferSize_ the length (
 
     void start()
 
-Creates a new thread, and starts the render cycle of the native layer **AudioEngine**. The application is now ready for outputting audio!
+Creates a new thread, and starts the render cycle of the native layer **AudioEngine**. The application is now ready to output audio!
