@@ -15,11 +15,11 @@ The other configuration values you can edit at runtime, but note that the render
     namespace AudioEngineProps
     {
         const int INPUT_CHANNELS   = 1;
-        const int OUTPUT_CHANNELS  = 2;
         const bool CHANNEL_CACHING = false;
 
         extern int SAMPLE_RATE;
         extern int BUFFER_SIZE;
+        extern int OUTPUT_CHANNELS;
     }
 
 **INPUT_CHANNELS** describe how many input we can use for recording audio, this is likely to be 0 (if you don't require audio recording) or 1 (to use the internal microphone of the Android device) in most applications. This property is unused if _RECORD_DEVICE_INPUT_ is undefined to minimize overhead.
@@ -34,7 +34,11 @@ The other configuration values you can edit at runtime, but note that the render
 
 The audio engine runs as a daemon, in that it is _continuously processing audio in- and output_, even when there is nothing to render (for instance : because the Sequencer is actually paused). As such, the engine should be started inside a thread. All other operations (creation of instruments, addition of events, application of effects) must occur outside this thread to prevent glitches in output.
 
-Note that when using a dynamic configuration for the buffer size and sample rate (thus overriding the values inside **AudioEngineProps** defined in _global.h_) you must first construct and [use the SequencerController to override these definitions at runtime](https://github.com/igorski/MWEngine/wiki/Controlling-the-Sequencer).
+Note that when using a dynamic configuration for the buffer size and sample rate (thus overriding the values inside **AudioEngineProps** defined in _global.h_) you must first setup the engine like so:
+
+    void AudioEngine::setup( int bufferSize, int sampleRate, int amountOfChannels );
+
+Where all arguments will override the corresponding values inside _global.h_, you can reference these values from _AudioEngineProps_ throughout your application, they will have been updated.
 
 The engine is started using the **AudioEngine** namespace (_audioengine.h_) and has the following public methods:
 
@@ -64,9 +68,9 @@ This will also invoke the public _initJNI()_-method which prepares communication
 
 Proceed to prepare the engine's audio output (will override the associated values described in _global.h_):
 
-    void createOutput( int aSampleRate, int aBufferSize )
+    void createOutput( int aSampleRate, int aBufferSize, int aAmountOfChannels )
 
-where _aSampleRate_ is the desired sample rate in Hz and _aBufferSize_ the length (in samples) of a single buffer in the audio engine's ringbuffer queue. Remember : the smaller the buffer size, the lower the latency, but potentially the heavier it gets on the CPU. This method also creates a new instance of the **SequencerController** that can be retrieved via _getSequencerController()_.
+where _aSampleRate_ is the desired sample rate in Hz, _aBufferSize_ the length (in samples) of a single buffer in the audio engine's ringbuffer queue and _aAmountOfChannels_ specifies the amount of output channels to use (1 = mono, 2 = stereo). Remember : the smaller the buffer size, the lower the latency, but potentially the heavier it gets on the CPU. This method also creates a new instance of the **SequencerController** that can be retrieved via _getSequencerController()_.
 
     void start()
 
