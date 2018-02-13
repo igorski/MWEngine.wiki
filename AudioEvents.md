@@ -24,6 +24,14 @@ Will invoke protected property _destroy_() (see below).
 
 ### public methods
 
+    void play()
+
+Instant playback of the Event by adding it as a live event of its instrument (which means: scheduled for immediate playback!). For SampleEvents: when the Events sample has been played in its entirety (and hasn't been flagged as loopeable), it is automatically removed as a live event from the Sequencer. You can use this for live auditioning of the SampleEvents contents, or for creating Akai PMC style drum pad pummeling applications ;) For (Base)SynthEvents: the Event will keep playing until _stop()_ has been explicitly called.
+
+    void stop()
+
+Immediately halts playback of an Event that has been triggered by using aforementioned _play()_-method.
+
     int getSampleLength()
 
 Retrieves the length of the AudioEvent. More specifically, this is the length in _samples_ the event is audible.
@@ -237,18 +245,18 @@ A "write pointer" that tracks the caching progress. You can for instance cache w
 
 A BaseSynthEvent describes an AudioEvent that synthesizes its contents, i.e. it doesn't reference a buffer containing audio sampled from a recording, but it is self contained in providing its _buffer with audio. As such, your subclass of BaseSynthEvent (see the provided **SynthEvent** in the repository as an example) should provide your own custom methods of synthesizing content.
 
-A BaseSynthEvent is a subclass of **BaseCacheableAudioEvent**, meaning it is provided with the interface methods for caching its content. In order to use caching with a BaseSynthEvent, ensure **EVENT_CACHING** (see _global.h_) is set to true. If caching is enabled, the events _buffer-channels will be of _sampleLength_ in size. However, if caching is disabled, the _buffer-channels size will be equal to the **BUFFER_SIZE** of the engine to omit unnecessary memory allocation.
+A BaseSynthEvent is a subclass of **BaseCacheableAudioEvent**, meaning it is provided with the interface methods for caching its content. In order to use caching with a BaseSynthEvent, ensure **EVENT_CACHING** (see _global.h_) is set to true. If caching is enabled, the events _buffer-channels will be of _sampleLength_ in size. However, if caching is disabled, the _buffer-channels size will be equal to the **BUFFER_SIZE** of the engine to omit unnecessary memory allocation.  Note that caching is disabled for _"live SynthEvents"_ as the user can adjust the instrument properties while holding during the events lifetime (e.g. the duration the "key" is held down on the "keyboard");
 
 ### constructors / destructor
+
+    BaseSynthEvent( float aFrequency, SynthInstrument *aInstrument )
+
+Initializes a SynthEvent to render at given _aFrequency_ (in Hertz) on given _aInstrument_. By invoking _play()/stop()_ note on/off is triggered to make the Event audible. By setting its playback range and invoking _addToSequencer()_ the Event will have sequenced playback.
 
     BaseSynthEvent( float aFrequency, int aPosition, float aLength,
                     SynthInstrument *aInstrument, bool aAutoCache )
 
-Used to initialize a SynthEvent for use in a _sequenced context_. _aFrequency_ describes the pitch (in Hz) of the note that the event will synthesize. _aPosition_ is the position (in BAR_SUBDIVISIONS) of the event _relative to the Sequencer_ (for instance a value between 0 - 15 per measure when BAR_SUBDIVISIONS is set to 16 to operate in a 16-step sequenced context). _aLength_ is the _duration of the event_ (in BAR_SUBDIVISIONS, note it is floating point). _aInstrument_ is the **SynthInstrument** the SynthEvent instance should correspond to. _aAutoCache_ describes whether the event should automatically cache its contents (see **BaseCacheableAudioEvent**)
-
-    BaseSynthEvent( float aFrequency, SynthInstrument *aInstrument )
-
-Initializes a SynthEvent to be used in a _live context_, for instance to become audible immediately when the user presses a key on a keyboard corresponding to the given _aInstrument_. Note that caching is disabled for "live SynthEvents" as the user can adjust the instrument properties while holding during the events lifetime (e.g. the duration the "key" is held down on the "keyboard");
+Used to initialize a SynthEvent for use in a _sequenced context_ (via this constructor it is immediately added to the Sequencer for timed playback). _aFrequency_ describes the pitch (in Hertz) of the note that the event will synthesize. _aPosition_ is the position (in BAR_SUBDIVISIONS) of the event _relative to the Sequencer_ (for instance a value between 0 - 15 per measure when BAR_SUBDIVISIONS is set to 16 to operate in a 16-step sequenced context). _aLength_ is the _duration of the event_ (in BAR_SUBDIVISIONS, note it is floating point). _aInstrument_ is the **SynthInstrument** the SynthEvent instance should correspond to. _aAutoCache_ describes whether the event should automatically cache its contents (see **BaseCacheableAudioEvent**)
 
     ~BaseSynthEvent()
 
@@ -418,14 +426,6 @@ Sets the end offset of the SampleEvents custom playback range to _value_. This v
     int getBufferRangeLength()
 
 Gets the total length of the buffer range, this can only be set by using _setBufferRangeEnd()_.
-
-    void play()
-
-Instant playback of the SampleEvent by adding it as a live event of its instrument (which means: scheduled for immediate playback!). When the Events sample has been played in its entirety (and hasn't been flagged as loopeable), it is automatically removed as a live event from the Sequencer. You can use this for live auditioning of the SampleEvents contents, or for creating Akai PMC style drum pad pummeling applications ;)
-
-    void stop()
-
-Immediately halts playback of a SampleEvent that has been triggered by using aforementioned _play()_-method.
 
     int getPlaybackPosition()
 
