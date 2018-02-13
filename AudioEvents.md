@@ -1,10 +1,8 @@
 For the use case of an AudioEvent, please read "[Understanding MWEngine's core actors](https://github.com/igorski/MWEngine/wiki/MWEngine-%22core-actors%22)" first.
 
-AudioEvents should be seen as value objects, describing the state of an _instrument_. For instance : the AudioEvents of a _SynthInstrument_ are notes that should be synthesized individually.
+AudioEvents should be seen as value objects, describing an action of an _instrument_. For instance : the AudioEvents of a _SynthInstrument_ are notes that should be synthesized individually. AudioEvents can start playing at any given moment (using _start()/stop()_) or can be sequenced to play back at a specific time.
 
-More specifically : an AudioEvent defines a space in time when the instrument should _do something_ for a _given length_ of time. It is used in conjunction with the Sequencer, which will request events within a specific range ("time slot") from the instrument the event belongs to. If the events lifetime is in the given range, the instrument will return the event so the Sequencer can make it audible in the audio engine.
-
-AudioEvents are eligible for audio output as long as they are present in the Sequencer via their associated instrument (see specific inheriting classes **SampleEvent** and **SynthEvent** for lifetime-usage examples).
+When sequenced: an AudioEvent defines a moment in time when the instrument should _do something_ for a _given length_ of time. During playback, the **Sequencer** will request events within a specific range ("time slot") from the instrument the event belongs to. If the events lifetime is within the given range, the instrument will return the event so the Sequencer can make it audible in the audio engine.
 
 Note that of the following classes, all those prefixed with "_Base_" should be extended prior to use, they describe and implement universal methods that should be shared between events of their type, but when used in an application you'll notice they remain frighteningly quiet!
 
@@ -108,11 +106,11 @@ Whether the AudioEvent instance is deletable. If boolean _value_ is true, the ne
 
     bool isEnabled()
 
-Whether the AudioEvent instance is enabled. When false, the event will not be queried to see whether it is eligible for playback.
+Whether the AudioEvent instance is enabled. When false, the event will not be queried (by the Sequencer) to see whether it is eligible for playback.
 
     setEnabled( bool value )
 
-Enable / disable the AudioEvent instance.
+Enable / disable the AudioEvent instance for sequenced playback.
 
     lock()
 
