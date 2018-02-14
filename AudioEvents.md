@@ -30,51 +30,51 @@ Instant playback of the Event by adding it as a live event of its instrument (wh
 
 Immediately halts playback of an Event that has been triggered by using aforementioned _play()_-method.
 
-    int getSampleLength()
+    int getEventLength()
 
 Retrieves the length of the AudioEvent. More specifically, this is the length in _samples_ the event is audible.
 
-    setSampleLength( int value )
+    setEventLength( int value )
 
-Sets the length of the AudioEvents audible duration to given _value_.  Invoking this method will also set the _sampleEnd_ relative to the existing _sampleStart_ value.
+Sets the length of the AudioEvents audible duration to given _value_.  Invoking this method will also set the _eventEnd_ relative to the existing _eventStart_ value.
 
-    int getSampleStart()
+    int getEventStart()
 
 Retrieves the offset at which the AudioEvent starts playing / becomes audible. This is _relative to the Sequencers range_. This value describes the position in _samples_.
 
-    setSampleStart( int value )
+    setEventStart( int value )
 
 Sets the offset at which the AudioEvent starts playing / becomes audible to given _value_. This offset is in _samples_, for positioning the event using musical concepts, see _positionEvent()_.
 
-    int getSampleEnd()
+    int getEventEnd()
 
 Retrieves the offset at which the AudioEvent stops playing / becomes inaudible. This is _relative to the Sequencer_.
 
-    setSampleEnd( int value )
+    setEventEnd( int value )
 
-Sets the offset of the last audible sample for the AudioEvent, beyond this value the event stops playing / becomes inaudible. If an event should play in its entirety (e.g. playing all the samples in its buffer), invoking this method is unnecessary ( _setSampleStart()_ and _setSampleLength()_ will suffice ). If however only a subset of the full buffer contents should be played, you can set sample end to be lower than the full value ( sampleStart + sampleLength ). Also, for loopeable events, sample end can exceed beyond the value of ( sampleStart + sampleLength ).
+Sets the offset of the last audible sample for the AudioEvent, beyond this value the event stops playing / becomes inaudible. If an event should play in its entirety (f.i. playing all the samples in its buffer when dealing with a _SampleEvent_), invoking this method is unnecessary ( _setEventStart()_ and _setEventLength()_ will suffice ). If however only a subset of the full buffer contents should be played, you can set the events end to be lower than the full value ( eventStart + eventLength ). Also, for loopeable events, event end can exceed beyond the value of ( eventStart + eventLength ).
 
-Example : let's assume the Sequencer tempo is 120 BPM in 4/4 time. The output sample rate is 44.1 kHz, meaning a single measure holds 88200 samples. We have an AudioEvent whose audible duration should last for a quarter measure. It's _sampleLength_ as such should be ( 88200 / 4 == ) 22050 samples. The maximum sample index for the full range is (( 88200 - 1 ) == ) 88199 (we subtract 1 because samples start playing at offset 0).
+Example : let's assume the Sequencer tempo is 120 BPM in 4/4 time. The output sample rate is 44.1 kHz, meaning a single measure holds 88200 samples. We have an AudioEvent whose audible duration should last for a quarter measure. It's _eventLength_ as such should be ( 88200 / 4 == ) 22050 samples. The maximum read pointer index for this range is (( 88200 - 1 ) == ) 88199 (we subtract 1 because samples start playing at offset 0).
 
-We'd like the event to become audible on the third beat of the measure. Its _sampleStart_ should then be at _round( 88199 / 4 * 3 )_ == ) 66149 samples.
+We'd like the event to become audible on the third beat of the measure. Its _eventStart_ should then be at _round( 88199 / 4 * 3 )_ == ) 66149 samples.
 
-We don't like the events audio to be cut off before having played for the total _sampleLength_, as such its _sampleEnd_ should be at ( sampleStart 66149 + sampleLength 22050 == ) 88199 samples.
+We don't like the events audio to be cut off before having played for the total _eventLength_, as such its _eventEnd_ should be at ( eventStart 66149 + eventLength 22050 == ) 88199 samples.
 
     void positionEvent( int startMeasure, int subdivisions, int offset )
 
-Positions the AudioEvent within the Sequencer using musical timing concepts. This results in strict "on the grid" timing, if you wish to user higher precision to create early / late drifting notes / swing, see _setSampleStart()_ and _setSampleEnd()_. _startMeasure_ describes in which measure the event starts playing (the 1st measure starts at 0), _subdivisions_ describes the amount of "steps" we distinguish in each measure (e.g. _16_ for 16 steps within a single measure), _offset_ describes the offset at which to position the event as a subset of the amount of subdivisions. For example : _positionEvent( 0, 16, 4 )_ positions the AudioEvent one quaver into the first measure whereas _positionEvent( 1, 32, 4 )_ positions the AudioEvent at one eight note into the second measure.
+Positions the AudioEvent within the Sequencer using musical timing concepts. This results in strict "on the grid" timing, if you wish to user higher precision to create early / late drifting notes / swing, see _setEventStart()_ and _setEventEnd()_. _startMeasure_ describes in which measure the event starts playing (the 1st measure starts at 0), _subdivisions_ describes the amount of "steps" we distinguish in each measure (e.g. _16_ for 16 steps within a single measure), _offset_ describes the offset at which to position the event as a subset of the amount of subdivisions. For example : _positionEvent( 0, 16, 4 )_ positions the AudioEvent one quaver into the first measure whereas _positionEvent( 1, 32, 4 )_ positions the AudioEvent at one eight note into the second measure.
 
     void setStartPosition( float value )
     void setEndPosition( float value )
     void setDuration( float value )
 
-Are the equivalent of _setSampleStart()_, _setSampleEnd()_ and _setSampleLength()_. Instead of defining a position in samples, you can use seconds here.
+Are the equivalent of _setEventStart()_, _setEventEnd()_ and _setEventLength()_. Instead of defining a position in samples, you can use seconds here.
 
     float getStartPosition()
     float getEndPosition()
     float getDuration()
 
-Are the equivalent of _getSampleStart()_, _getSampleEnd()_ and _getSampleLength()_. Instead of returning a value in samples, a value in seconds is returned. NOTE: when adjusting the tempo in the Sequencer, all existing playback range values are updated by the same ratio.
+Are the equivalent of _getEventStart()_, _getEventEnd()_ and _getEventLength()_. Instead of returning a value in samples, a value in seconds is returned. NOTE: when adjusting the tempo in the Sequencer, all existing playback range values are updated by the same ratio.
 
     bool isLoopeable()
 
@@ -82,11 +82,11 @@ Whether this event instance can loop its contents.
 
     setLoopeable( bool value )
 
-Enable / disable looping for this event instance. When true, as soon as the sequencer has played this AudioEvents buffer in its entirety, the sequencer will immediately play back the events contents from the beginning (in other words making the events buffer contents audible throughout for the duration of _sampleLength_ rather than the the (shorter) duration of its AudioBuffer).
+Enable / disable looping for this event instance. When true, as soon as the sequencer has played this AudioEvents buffer in its entirety, the sequencer will immediately play back the events contents from the beginning (in other words making the events buffer contents audible throughout for the duration of _eventLength_ rather than the the (potentially shorter) duration of its AudioBuffer). See _SampleEvent_.
 
     int getReadPointer()
 
-Retrieves the offset of the AudioEvents internal "playback-head position" when the AudioEvent is loopeable. For instance: if the events lasts for 500 samples, but the buffer is only 300 samples long, this pointer will read from the beginning of the buffer for another 200 samples.
+Retrieves the offset of the AudioEvents internal "playback-head position" when the AudioEvent is loopeable. For instance: if the events duration lasts for 500 samples, but the buffer is only 300 samples long, this pointer will read from the beginning of the buffer for another 200 samples.
 
     float getVolume()
 
@@ -128,9 +128,9 @@ Whether the AudioEvent is locked. Queried by the engine prior to mixing in the e
                int minBufferPosition, int maxBufferPosition,
                bool loopStarted, int loopOffset, bool useChannelRange )
 
-Queried by the **Sequencer** when the AudioEvent is audible (i.e. _sampleStart_ and _sampleEnd_ are within range of the current sequencer position) and its contents should be mixed into its associated **AudioChannel** buffer by the **AudioEngine**. As such, you shouldn't call this method manually.
+Queried by the **Sequencer** when the AudioEvent is audible (i.e. _eventStart_ and _eventEnd_ are within range of the current sequencer position) and its contents should be mixed into its associated **AudioChannel** buffer by the **AudioEngine**. As such, you shouldn't call this method manually.
 
-Given _outputBuffer_ is the **AudioBuffer** the events contents should be mixed into. _bufferPos_ describes the _sequencers playback position_, and is queried against the AudioEvents _sampleStart_ to verify at which offset the buffer mix operation should occur. _minBufferPosition_ and _maxBufferPosition_ describe the Sequencers playback range, which are queried to determine whether the AudioEvent is audible because the Sequencer has started its loop and the event is at the opposite end of the loop range (see arguments _loopStarted_ and _loopOffset_ which describe this situation and the amount of samples that should be rendered from the range's start after the loop commences). Additionally, _useChannelRange_ describes whether the event is part of an **AudioChannel** that has its own loop range, separated from the Sequencers range.
+Given _outputBuffer_ is the **AudioBuffer** the events contents should be mixed into. _bufferPos_ describes the _sequencers playback position_, and is queried against the AudioEvents _eventStart_ to verify at which offset the buffer mix operation should occur. _minBufferPosition_ and _maxBufferPosition_ describe the Sequencers playback range, which are queried to determine whether the AudioEvent is audible because the Sequencer has started its loop and the event is at the opposite end of the loop range (see arguments _loopStarted_ and _loopOffset_ which describe this situation and the amount of samples that should be rendered from the range's start after the loop commences). Additionally, _useChannelRange_ describes whether the event is part of an **AudioChannel** that has its own loop range, separated from the Sequencers range.
 
 This function is what makes an event "play" when it is a sequenced event. Note that during execution the AudioEvent is _locked_.
 
@@ -162,9 +162,9 @@ Will delete the buffer contents when the AudioEvent has its _destroyableBuffer_-
 
 ### protected properties
 
-    int  _sampleStart
-    int  _sampleEnd
-    int  _sampleLength
+    int  _eventStart
+    int  _eventEnd
+    int  _eventLength
     int  _readPointer
     bool _enabled
     bool _loopeable
@@ -237,13 +237,13 @@ Properties used by the public getters described above.
 
     int _cacheWriteIndex
 
-A "write pointer" that tracks the caching progress. You can for instance cache when contents are requested (i.e. don't cache everything at once, but cache small snippets for each subsequent render invocation) and increment this index. When the index is equal to the cached buffer length (_sampleLength) the caching sequence has completed.
+A "write pointer" that tracks the caching progress. You can for instance cache when contents are requested (i.e. don't cache everything at once, but cache small snippets for each subsequent render invocation) and increment this index. When the index is equal to the buffers length (in turn equal to __eventLength_) the caching sequence has completed.
 
 ## BaseSynthEvent
 
 A BaseSynthEvent describes an AudioEvent that synthesizes its contents, i.e. it doesn't reference a buffer containing audio sampled from a recording, but it is self contained in providing its _buffer with audio. As such, your subclass of BaseSynthEvent (see the provided **SynthEvent** in the repository as an example) should provide your own custom methods of synthesizing content.
 
-A BaseSynthEvent is a subclass of **BaseCacheableAudioEvent**, meaning it is provided with the interface methods for caching its content. In order to use caching with a BaseSynthEvent, ensure **EVENT_CACHING** (see _global.h_) is set to true. If caching is enabled, the events _buffer-channels will be of _sampleLength_ in size. However, if caching is disabled, the _buffer-channels size will be equal to the **BUFFER_SIZE** of the engine to omit unnecessary memory allocation.  Note that caching is disabled for _"live SynthEvents"_ as the user can adjust the instrument properties while holding during the events lifetime (e.g. the duration the "key" is held down on the "keyboard");
+A BaseSynthEvent is a subclass of **BaseCacheableAudioEvent**, meaning it is provided with the interface methods for caching its content. In order to use caching with a BaseSynthEvent, ensure **EVENT_CACHING** (see _global.h_) is set to true. If caching is enabled, the events _buffer-channels will be of _eventLength_ in size. However, if caching is disabled, the _buffer-channels size will be equal to the **BUFFER_SIZE** of the engine to omit unnecessary memory allocation.  Note that caching is disabled for _"live SynthEvents"_ as the user can adjust the instrument properties while holding during the events lifetime (e.g. the duration the "key" is held down on the "keyboard");
 
 ### constructors / destructor
 
@@ -316,7 +316,7 @@ Override from **BaseAudioEvent**. Will invoke _calculateBuffers_() if an _update
 
     cache( bool doCallback )
 
-Override from **BaseCacheableAudioEvent**. This will invoke a _render_-request on the event instances _buffer for the full _sampleLength_ of the event.
+Override from **BaseCacheableAudioEvent**. This will invoke a _render_-request on the event instances _buffer for the full _eventLength_ of the event.
 
 ### protected methods
 
@@ -330,7 +330,7 @@ This will render the SynthEvents contents into given _aOutputBuffer_. Depending 
 
 The body of this method should be extended by your inheriting class as a BaseSynthEvent has no logic to render audio! Keep the base class wrapping code intact to facilitate :
 
-* calculate the renders read / write offsets (as this method should be able to render _snippets_ of the full event, instead of only being able to render the audio in one go from _sampleStart_ to _sampleEnd_, it should be able to render at any offset within that range for any fraction of _sampleLength_ !!).
+* calculate the renders read / write offsets (as this method should be able to render _snippets_ of the full event, instead of only being able to render the audio in one go from _eventStart_ to _eventEnd_, it should be able to render at any offset within that range for any fraction of the total _eventLength_ !!).
 * be able to invoke _updateProperties_() if the events properties have been invalidated during a render
 * apply the ADSR envelopes onto the rendered output
 
@@ -391,7 +391,7 @@ Whether the event is requesting an invocation of _updateProperties_ to adjust to
 
 A SampleEvent is a direct subclass of **BaseAudioEvent** and describes an AudioEvent whose source comes from an _external source_, i.e. a recording made from another source in the application, or the contents of an external file, etc. For instance : a SampleEvent can hold the contents of a recording of a snare drum, to be played back as part of a drum machine.
 
-Additionally, a SampleEvent can also have its own playback range _relative to its own buffered content_. This means that while the regular _sampleStart_, _sampleEnd_ and _sampleLength_-properties are used to describe the events duration and position to the Sequencer, the internal playback range will allow the event to playback snippets of its own contents relative to the **Sequencer** s request. For instance : you have a sample of a spoken sentence : "I love this engine" and you only want to play back the word "love". You set the internal range start and end to the corresponding positions where the word "love" occurs in the buffer, and listen in awe how only this smaller range of the buffer is played back by the Sequencer, omitting the remainder of the buffer. If you set the base method _setLoopeable()_ to true, this range is now repeated continuously. Note you can alter the values for the buffer range (as well as the loopeable state!) in realtime, creating great glitchy effects. You can see this inner range as an _internal sequencer_ on top of the engine's sequencer.
+Additionally, a SampleEvent can also have its own playback range _relative to its own buffered content_. This means that while the regular _eventStart_, _eventEnd_ and _eventLength_-properties are used to describe the events duration and position to the Sequencer, the internal playback range will allow the event to playback snippets of its own sample buffer contents relative to the **Sequencer** s request. For instance : you have a sample of a spoken sentence : "I love this engine" and you only want to play back the word "love". You set the internal range start and end to the corresponding positions where the word "love" occurs in the buffer, and listen in awe how only this smaller range of the buffer is played back by the Sequencer, omitting the remainder of the buffer. If you set the base method _setLoopeable()_ to true, this range is now repeated continuously. Note you can alter the values for the buffer range (as well as the loopeable state!) in realtime, creating great glitchy effects. You can see this inner range as an _internal sequencer_ on top of the engine's sequencer.
 
 ### constructors / destructor
 
@@ -419,7 +419,7 @@ Gets the end offset of the SampleEvents custom playback range.
 
     setBufferRangeEnd( int value )
 
-Sets the end offset of the SampleEvents custom playback range to _value_. This value cannot exceed the full length of the events _buffer (note: the length of an events AudioBuffer does not have to equal the _sampleLength_-property!).
+Sets the end offset of the SampleEvents custom playback range to _value_. This value cannot exceed the full length of the events _buffer (note: the length of an events AudioBuffer does not have to equal the _eventLength_-property!).
 
     int getBufferRangeLength()
 
@@ -431,7 +431,7 @@ Returns the offset of a SampleEvents current "playback-head position", when it i
 
     void setSample( AudioBuffer* sampleBuffer )
 
-Sets the contents of given _sampleBuffer_ as the _buffer for the SampleEvent instance. By default this will set the internal buffer range playback equal to the _sampleStart_, _sampleEnd_ and _sampleLength_ values for 1:1 playback of the source buffer content. When replacing an existing sample, the buffer ranges will also be set to the full sample range.
+Sets the contents of given _sampleBuffer_ as the _buffer for the SampleEvent instance. By default this will set the internal buffer range playback equal to the _eventStart_, _eventEnd_ and _eventLength_ values for 1:1 playback of the source buffer content. When replacing an existing sample, the buffer ranges will also be set to the full sample range.
 
 If inherited protected property _destroyableBuffer is set to true, the incoming _sampleBuffer_ is _cloned_ and unique to the SampleEvent (it will be destroyed by the base destructor upon deletion of the SampleEvent). If it set to false, the SampleEvents _buffer will be a pointer to the _sampleBuffer_. This can be used to conserve memory when sharing samples between events (for instance : re-using the same drum snare-sample between SampleEvents).
 
