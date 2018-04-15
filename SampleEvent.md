@@ -28,11 +28,11 @@ Sets the start offset of the SampleEvents custom playback range to _value_.
 
     int getBufferRangeEnd()
 
-Gets the end offset of the SampleEvents custom playback range.
+Gets the end offset of the SampleEvents custom playback range. In case the __playbackRate_ of the event is unequal to _1.f_ this will automatically return the appropriate value to make up for the altered duration.
 
     setBufferRangeEnd( int value )
 
-Sets the end offset of the SampleEvents custom playback range to _value_. This value cannot exceed the full length of the events _buffer (note: the length of an events AudioBuffer does not have to equal the _eventLength_-property!).
+Sets the end offset of the SampleEvents custom playback range to _value_. This value cannot exceed the full length of the events _buffer (note: the length of an events AudioBuffer does not have to equal the _eventLength_-property!). The value passed here is relative to the _original sample regardless of current __playbackRate_.
 
     int getBufferRangeLength()
 
@@ -56,9 +56,9 @@ Sets the contents of given _sampleBuffer_ as the _buffer for the SampleEvent ins
 
 When given _sampleRate_ is different to the engine's [configured sample rate](https://github.com/igorski/MWEngine/wiki/Configuration-and-initialization), the playback rate of the event adjusted accordingly to ensure that the sample will play back at its original pitch and length.
 
-If inherited protected property _destroyableBuffer is set to true, the incoming _sampleBuffer_ is _cloned_ and unique to the SampleEvent (it will be destroyed by the base destructor upon deletion of the SampleEvent). If it set to false, the SampleEvents _buffer will be a pointer to the _sampleBuffer_. This can be used to conserve memory when sharing samples between events (for instance : re-using the same drum snare-sample between SampleEvents).
+If inherited protected property __destroyableBuffer_ is set to true, the incoming _sampleBuffer_ is _cloned_ and unique to the SampleEvent (it will be destroyed by the base destructor upon deletion of the SampleEvent). If it set to false, the SampleEvents __buffer_ will be a pointer to the _sampleBuffer_. This can be used to conserve memory when sharing samples between events (for instance : re-using the same drum snare-sample between SampleEvents).
 
-You can repeatedly call this method to update the contents of the SampleEvent instance. Previous buffers will be deleted (or not) relating to the value of _destroyableBuffer. It is recommended to let the *SampleManager* handle the allocation and deallocation of samples (especially as a single sample can be reused across multiple events).
+You can repeatedly call this method to update the contents of the SampleEvent instance. Previous buffers will be deleted (or not) relating to the value of __destroyableBuffer_. It is recommended to let the **SampleManager** handle the allocation and deallocation of samples (especially as a single sample can be reused across multiple events).
 
     float getPlaybackRate()
 
@@ -66,7 +66,7 @@ Returns the playback speed at which this _SampleEvents_ contents will be rendere
 
     void setPlaybackRate( float value )
 
-A default playback rate of _1.f_ will be assigned upon construction. By increasing this value above 1, the playback rate will increase, this will lead to the pitch of the sample shifting up as well as its duration to decrease accordingly. Setting a playback rate below 1, will lower the pitch of the sample as well as decrease its duration. Also see [Pitch shifting and resampling samples](https://github.com/igorski/MWEngine/wiki/Pitch-shifting-and-resampling-samples). This method is automatically invoked when setting a sample with a sample rate different to the engine (see _setSample()_).
+A default playback rate of _1.f_ will be assigned upon construction. By increasing this value above 1, the playback rate will increase, this will lead to the pitch of the sample shifting up as well as its duration to decrease accordingly. Setting a playback rate below 1, will lower the pitch of the sample as well as decrease its duration. Also see [Pitch shifting and resampling samples](https://github.com/igorski/MWEngine/wiki/Pitch-shifting-and-resampling-samples). This method is automatically invoked when setting a sample with a sample rate different to the engine (see _setSample()_). NOTE: Adjusting playback rate will accordingly update the values of base methods _getEventLength()_ and _getEventEnd()_ to reflect the changes in altered duration.
 
     bool getBufferForRange( AudioBuffer* buffer, int readPos )
 
