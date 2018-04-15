@@ -1,4 +1,6 @@
-If you wish to use MWEngine from Java, you can benefit from the static JavaUtilities class that is provided inside the _jni/jni_-folder.
+If you wish to use MWEngine from Java, you can benefit from the static JavaUtilities class that is provided inside the _/jni_-folder.
+
+The methods exposed in this class act as convenient wrappers for several native functions provided by MWEngine, but provide an API that is more in line with those of the Android SDK.
 
 ### Using JavaUtilities inside your project
 
