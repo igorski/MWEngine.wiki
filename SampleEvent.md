@@ -60,7 +60,7 @@ When given _sampleRate_ is different to the engine's [configured sample rate](ht
 
 If inherited protected property __destroyableBuffer_ is set to true, the incoming _sampleBuffer_ is _cloned_ and unique to the SampleEvent (it will be destroyed by the base destructor upon deletion of the SampleEvent). If it set to false, the SampleEvents __buffer_ will be a pointer to the _sampleBuffer_. This can be used to conserve memory when sharing samples between events (for instance : re-using the same drum snare-sample between SampleEvents).
 
-You can repeatedly call this method to update the contents of the SampleEvent instance. Previous buffers will be deleted (or not) relating to the value of __destroyableBuffer_. It is recommended to let the **SampleManager** handle the allocation and deallocation of samples (especially as a single sample can be reused across multiple events).
+You can repeatedly call this method to update the contents of the SampleEvent instance. Previous buffers will be deleted (or not) relating to the value of __destroyableBuffer_. It is recommended to let the [SampleManager](https://github.com/igorski/MWEngine/wiki/SampleManager) handle the allocation and deallocation of samples (especially as a single sample can be reused across multiple events).
 
     float getPlaybackRate()
 
