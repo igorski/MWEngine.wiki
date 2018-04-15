@@ -4,13 +4,13 @@ Recommended reading concerning MWEngine classes : [SampleEvent](https://github.c
 
 ### SampleManager
 
-All samples are to be loaded into the **SampleManager** and given a unique key. For instance : if you're to create a drum machine with alternate kick and snare patterns, you simply have one sample of each available inside the SampleManager. The AudioEvents that reference these samples simply point to the respective AudioBuffers inside the Samplemanager and thus consume no extra memory for each individual "drum hit".
+All samples are to be loaded into the [SampleManager](https://github.com/igorski/MWEngine/wiki/SampleManager) and given a unique key. For instance : if you're to create a drum machine with alternate kick and snare patterns, you simply have one sample of each available inside the SampleManager. The AudioEvents that reference these samples simply point to the respective AudioBuffers inside the Samplemanager and thus consume no extra memory for each individual "drum hit".
 
 You simply register a sample like so:
 
-    SampleManager::setSample( "uniqueID", audioBuffer );
+    SampleManager::setSample( std::string uniqueID, AudioBuffer* audioBuffer, unsigned int sampleRateOfSample );
 
-Where "uniqueID" is the unique identifier used to retrieve the sample from the SampleManager. audioBuffer is the AudioBuffer containing the sample data. The SampleManager will now map the given AudioBuffer to the string identifier, which you can now retrieve by simply invoking : 
+Where _uniqueID_ is the unique identifier used to retrieve the sample from the SampleManager, _audioBuffer_ is the AudioBuffer containing the sample data and _sampleRateOfSample_ describes the original sample rate of the sample in Hz. The SampleManager will now map the given AudioBuffer to the string identifier, which you can now retrieve by simply invoking : 
 
     AudioBuffer* sampleBuffer = SampleManager::getSample( "uniqueID" );
 
@@ -44,7 +44,7 @@ Now that we have an instrument (which has automatically registered itself into t
 
 Now we retrieve the snare sample from the SampleManager by referencing its unique identifier and set it as the source for the SampleEvent, like so:
 
-    snareEvent->setSample( SampleManager::getSample( "snare" ));
+    snareEvent->setSample( SampleManager::getSample( "snare" ), SampleManager::getSampleRateForSample( "snare" ));
 
 Finally, we make it eligible for playback by adding this new event into the sequencer.
 
@@ -53,7 +53,7 @@ Finally, we make it eligible for playback by adding this new event into the sequ
 As we can play back multiple samples in the same instrument (and thus share its _AudioChannel_ and _ProcessingChain_) we'll add another SampleEvent to play a kick sound:
 
     SampleEvent* kickEvent = new SampleEvent( instrument );
-    kickEvent->setSample( SampleManager::getSample( "kick" ));
+    kickEvent->setSample( SampleManager::getSample( "kick" ), SampleManager::getSampleRateForSample( "kick" ));
     kickEvent->addToSequencer();
 
 If you would now start the sequencer (see example Activity in the Github repository), you should hear both the kick and snare on the first beat of the bar (note by setting "_setLoopable_" of a SampleEvent to true, it would keep repeating once it has finished playing a single buffer, essentially creating a "loop" that repeats regardless of sequencer position, ideal for drones, etc.).
