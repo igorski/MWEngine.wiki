@@ -1,6 +1,6 @@
-For the use case of an AudioEvent, please read "[Understanding MWEngine's core actors](https://github.com/igorski/MWEngine/wiki/MWEngine-%22core-actors%22)" first.
+Please read "[Understanding MWEngine's core actors](https://github.com/igorski/MWEngine/wiki/MWEngine-%22core-actors%22)" first to understand how AudioEvents relate to the engine.
 
-AudioEvents should be seen as value objects, describing an action of an _instrument_. For instance : the AudioEvents of a _SynthInstrument_ are notes that should be synthesized individually. AudioEvents can start playing at any given moment (using _start()/stop()_) or can be sequenced to play back at a specific time.
+AudioEvents should be seen as value objects, describing an action of an _instrument_. For instance : the AudioEvents of a _SynthInstrument_ are notes that should be synthesized individually, the AudioEvents of a _SampledInstrument_ are pre recorded samples, etc. Events can start playing at any given moment (using _start()/stop()_) or can be sequenced to play back at a specific time.
 
 When sequenced: an AudioEvent defines a moment in time when the instrument should _do something_ for a _given length_ of time. During playback, the **Sequencer** will request events within a specific range ("time slot") from the instrument the event belongs to. If the events lifetime is within the given range, the instrument will return the event so the Sequencer can make it audible in the audio engine.
 
@@ -16,6 +16,10 @@ The core class that describes the methods and interface for an AudioEvent (when 
 
 Creates a new instance of BaseAudioEvent. No buffer is available after construction (BaseAudioEvent is a _core class_ and should be extended to be of any use within the MWEngine).
 
+    BaseAudioEvent( BaseInstrument* instrument );
+
+Creates a new instance of BaseAudioEvent and instantly associates given _instrument_ as the Instrument that will play back the audio event (after addition to the sequencer or when triggering live playback using _play()_ and _stop()_).
+
     ~BaseAudioEvent()
 
 Will invoke protected property _destroy_() (see below).
@@ -29,6 +33,14 @@ Instant playback of the Event by adding it as a live event of its instrument (wh
     void stop()
 
 Immediately halts playback of an Event that has been triggered by using aforementioned _play()_-method.
+
+    addToSequencer()
+
+Adds the AudioEvent to its associated instruments event queue, so the **Sequencer** can make the event eligible for playback.
+
+    removeFromSequencer()
+
+Removes the AudioEvent from the **Sequencer**.
 
     int getEventLength()
 
@@ -160,6 +172,12 @@ Invoked by the destructor. Can be overridden to provide custom cleanup behaviour
 
 Will delete the buffer contents when the AudioEvent has its _destroyableBuffer_-property set to true (see protected properties).
 
+### public properties
+
+    bool isSequenced
+
+Whether the event is sequenced, or is a "live" event that is made audible instantly.
+
 ### protected properties
 
     int  _eventStart
@@ -239,234 +257,9 @@ Properties used by the public getters described above.
 
 A "write pointer" that tracks the caching progress. You can for instance cache when contents are requested (i.e. don't cache everything at once, but cache small snippets for each subsequent render invocation) and increment this index. When the index is equal to the buffers length (in turn equal to __eventLength_) the caching sequence has completed.
 
-## BaseSynthEvent
+## Subclasses
 
-A BaseSynthEvent describes an AudioEvent that synthesizes its contents, i.e. it doesn't reference a buffer containing audio sampled from a recording, but it is self contained in providing its _buffer with audio. As such, your subclass of BaseSynthEvent (see the provided **SynthEvent** in the repository as an example) should provide your own custom methods of synthesizing content.
+Out of the box MWEngine provides a few sub classes to AudioEvents for different contexts, these are:
 
-A BaseSynthEvent is a subclass of **BaseCacheableAudioEvent**, meaning it is provided with the interface methods for caching its content. In order to use caching with a BaseSynthEvent, ensure **EVENT_CACHING** (see _global.h_) is set to true. If caching is enabled, the events _buffer-channels will be of _eventLength_ in size. However, if caching is disabled, the _buffer-channels size will be equal to the **BUFFER_SIZE** of the engine to omit unnecessary memory allocation.  Note that caching is disabled for _"live SynthEvents"_ as the user can adjust the instrument properties while holding during the events lifetime (e.g. the duration the "key" is held down on the "keyboard");
-
-### constructors / destructor
-
-    BaseSynthEvent( float aFrequency, SynthInstrument *aInstrument )
-
-Initializes a SynthEvent to render at given _aFrequency_ (in Hertz) on given _aInstrument_. By invoking _play()/stop()_ note on/off is triggered to make the Event audible. By setting its playback range and invoking _addToSequencer()_ the Event will have sequenced playback.
-
-    BaseSynthEvent( float aFrequency, int aPosition, float aLength,
-                    SynthInstrument *aInstrument, bool aAutoCache )
-
-Used to initialize a SynthEvent for use in a _sequenced context_ (via this constructor it is immediately added to the Sequencer for timed playback). _aFrequency_ describes the pitch (in Hertz) of the note that the event will synthesize. _aPosition_ is the position (in BAR_SUBDIVISIONS) of the event _relative to the Sequencer_ (for instance a value between 0 - 15 per measure when BAR_SUBDIVISIONS is set to 16 to operate in a 16-step sequenced context). _aLength_ is the _duration of the event_ (in BAR_SUBDIVISIONS, note it is floating point). _aInstrument_ is the **SynthInstrument** the SynthEvent instance should correspond to. _aAutoCache_ describes whether the event should automatically cache its contents (see **BaseCacheableAudioEvent**)
-
-    ~BaseSynthEvent()
-
-Removes the event from the **Sequencer** and deletes the **ADSR** envelopes. The base destructors are also invoked recursively.
-
-### public methods
-
-    float getFrequency()
-
-Returns the frequency (in Hz) of the note the SynthEvent instance should render.
-
-    setFrequency( float value )
-
-Set the frequency (in Hz) of the note the SynthEvent instance should render to _value_.
-
-    ADSR* getADSR()
-
-Returns a pointer to the ADSR instance that will apply the envelopes onto the events contents.
-
-    invalidateProperties( int aPosition, float aLength, SynthInstrument *aInstrument )
-
-Requests an update of the SynthEvent instances properties. _aPosition_ and _aLength_ will override the values given during construction, while _aInstrument_ describes the **SynthInstrument** the event belongs to. If _aInstrument_ is a different pointer than the one supplied during construction, the SynthEvent will remove itself from the previous instruments sequence, and attach itself to the new instruments sequence (this allows you to exchange sequenced patterns between different instruments).
-
-If the SynthEvent was busy rendering its contents, _update will be set to true to request a delayed invocation of protected method _updateProperties_() when it is safe to do so (e.g. when no operations requiring the events _buffer are running). If the SynthEvent was idle _updateProperties_() is invoked immediately.
-
-Note that if caching was enabled and the event is caching, a _cancel will be requested to abort the current rendering operation requested by the cache.
-
-    calculateBuffers()
-
-This method calculates the (new) position and duration of the SynthEvent instance from its length and position, as well as allocate the events _buffer at the size necessary to render the events contents.
-
-If caching was enabled and auto cache is true, this method will automatically invoke _cache_() (in turn invoking a _render_()-request).
-
-    AudioBuffer* synthesize( int aBufferLength )
-
-Invoked by the **Sequencer** for _"live" SynthEvents_. This will invoke a _render_request for the length of given _aBufferLength_.
-
-**override**
-
-    mixBuffer( AudioBuffer* outputBuffer, int bufferPos,
-               int minBufferPosition, int maxBufferPosition,
-               bool loopStarted, int loopOffset, bool useChannelRange )
-
-Override from **BaseAudioEvent**. Invoked by the **Sequencer** for _sequenced SynthEvents_. If caching is enabled, the base method is invoked. If caching was disabled, this method will invoke a _render_-request for the length of given _outputBuffer_s bufferSize.
-
-**override**
-
-    AudioBuffer* getBuffer()
-
-Override from **BaseAudioEvent**. If caching is enabled, this will invoke a _cache_-request (subsequently invoking a _render_) if the events cache hadn't been built yet, prior to returning the buffer pointer.
-
-**override**
-
-    unlock()
-
-Override from **BaseAudioEvent**. Will invoke _calculateBuffers_() if an _updateAfterUnlock-request was pending.
-
-**override**
-
-    cache( bool doCallback )
-
-Override from **BaseCacheableAudioEvent**. This will invoke a _render_-request on the event instances _buffer for the full _eventLength_ of the event.
-
-### protected methods
-
-    updateProperties()
-
-Will perform all operations necessary to update the properties after a previous _invalidateProperties_()-request. This will adjust the properties of the **ADSR**-instance of the SynthEvent to match the associated **SynthInstrument** envelopes and invoke _calculateBuffers_() as it is now safe to mutate the SynthEvents _buffer. After this invocation both _update and _cancel are set to false so rendering can continue / cache can be re-built.
-
-    render( AudioBuffer* aOutputBuffer )
-
-This will render the SynthEvents contents into given _aOutputBuffer_. Depending on the invocation, _aOutputBuffer_ is either the event instances _buffer (when caching), or a temporary buffer (for output) provided by the associated **AudioChannel**.
-
-The body of this method should be extended by your inheriting class as a BaseSynthEvent has no logic to render audio! Keep the base class wrapping code intact to facilitate :
-
-* calculate the renders read / write offsets (as this method should be able to render _snippets_ of the full event, instead of only being able to render the audio in one go from _eventStart_ to _eventEnd_, it should be able to render at any offset within that range for any fraction of the total _eventLength_ !!).
-* be able to invoke _updateProperties_() if the events properties have been invalidated during a render
-* apply the ADSR envelopes onto the rendered output
-
-and in case caching is enabled:
-
-* be able to cancel rendering if the event was caching
-* be able to set caching as completed when the cached buffer has been filled completely
-
-note this function is in essence what your custom SynthEvent is _all about_ : here the characteristic of the event (i.e. its unique audio content) is generated. In other words : another place to write your awesome mathematics skills!
-
-    addToSequencer()
-
-Adds the SynthEvent to the **SynthInstrument** s event queue by registering it inside the **Sequencer**.
-
-    removeFromSequencer()
-
-Removes the SynthEvent from the **Sequencer**.
-
-    init( SynthInstrument *aInstrument, float aFrequency, int aPosition,
-          int aLength, bool aIsSequenced )
-
-Invoked by the constructors to set initial properties.
-
-### public properties
-
-    bool isSequenced
-
-Whether the event is sequenced, or is a "live" event that is made audible instantly.
-
-    int position
-    float length
-
-The position and duration of the event (in BAR_SUBDIVISIONS)
-
-### protected properties
-
-    SynthInstrument* _instrument
-
-Pointer to the **SynthInstrument** this event corresponds to.
-
-    float _frequency
-
-Hold the values referenced by the public getters / setters defined above.
-
-    ADSR* _adsr
-
-An **ADSR** instance that is used to apply the instruments envelope properties onto the rendered content.
-
-    bool _rendering
-
-Whether the event is executing a rendering operation.
-
-    bool _update
-
-Whether the event is requesting an invocation of _updateProperties_ to adjust to changes.
-
-## SampleEvent
-
-A SampleEvent is a direct subclass of **BaseAudioEvent** and describes an AudioEvent whose source comes from an _external source_, i.e. a recording made from another source in the application, or the contents of an external file, etc. For instance : a SampleEvent can hold the contents of a recording of a snare drum, to be played back as part of a drum machine.
-
-Additionally, a SampleEvent can also have its own playback range _relative to its own buffered content_. This means that while the regular _eventStart_, _eventEnd_ and _eventLength_-properties are used to describe the events duration and position to the Sequencer, the internal playback range will allow the event to playback snippets of its own sample buffer contents relative to the **Sequencer** s request. For instance : you have a sample of a spoken sentence : "I love this engine" and you only want to play back the word "love". You set the internal range start and end to the corresponding positions where the word "love" occurs in the buffer, and listen in awe how only this smaller range of the buffer is played back by the Sequencer, omitting the remainder of the buffer. If you set the base method _setLoopeable()_ to true, this range is now repeated continuously. Note you can alter the values for the buffer range (as well as the loopeable state!) in realtime, creating great glitchy effects. You can see this inner range as an _internal sequencer_ on top of the engine's sequencer.
-
-### constructors / destructor
-
-    SampleEvent( BaseInstrument* aInstrument );
-
-Constructs a new SampleEvent and invokes its protected _init_-method. _aInstrument_ is the **SamplerInstrument** the event instance belongs to.
-
-    ~SampleEvent();
-
-Invokes _removeFromSequencer_-method. Note that base **BaseAudioEvent** destructor is also invoked.
-
-### public methods
-
-    int getBufferRangeStart()
-
-Gets the start offset of the SampleEvents custom playback range.
-
-    setBufferRangeStart( int value )
-
-Sets the start offset of the SampleEvents custom playback range to _value_.
-
-    int getBufferRangeEnd()
-
-Gets the end offset of the SampleEvents custom playback range.
-
-    setBufferRangeEnd( int value )
-
-Sets the end offset of the SampleEvents custom playback range to _value_. This value cannot exceed the full length of the events _buffer (note: the length of an events AudioBuffer does not have to equal the _eventLength_-property!).
-
-    int getBufferRangeLength()
-
-Gets the total length of the buffer range, this can only be set by using _setBufferRangeEnd()_.
-
-    int getPlaybackPosition()
-
-Returns the offset of a SampleEvents current "playback-head position", when it is playing back as a live event (e.g. after having been triggered using _play()_).
-
-    void setSample( AudioBuffer* sampleBuffer )
-
-Sets the contents of given _sampleBuffer_ as the _buffer for the SampleEvent instance. By default this will set the internal buffer range playback equal to the _eventStart_, _eventEnd_ and _eventLength_ values for 1:1 playback of the source buffer content. When replacing an existing sample, the buffer ranges will also be set to the full sample range.
-
-If inherited protected property _destroyableBuffer is set to true, the incoming _sampleBuffer_ is _cloned_ and unique to the SampleEvent (it will be destroyed by the base destructor upon deletion of the SampleEvent). If it set to false, the SampleEvents _buffer will be a pointer to the _sampleBuffer_. This can be used to conserve memory when sharing samples between events (for instance : re-using the same drum snare-sample between SampleEvents).
-
-You can repeatedly call this method to update the contents of the SampleEvent instance. Previous buffers will be deleted (or not) relating to the value of _destroyableBuffer.
-
-    void addToSequencer()
-
-Adds the SampleEvent to its associated instruments event queue, so the **Sequencer** can make the event eligible for playback.
-
-    void removeFromSequencer()
-
-Removes the SampleEvent from the **Sequencer**.
-
-    void swapInstrument( BaseInstrument* aInstrument )
-
-Switch the instrument the event belongs to. You can invoke this method to use the same event over different processing chains (for instance because you want a certain accent / effect to occur at a dynamic interval, e.g. : playing a snare sound over a chain with a delay effect on each 2nd loop, etc.). If the event instance was added to the **Sequencer** (and thus eligible for playback) it will automatically be added for the new _aInstrument_ (after being unregistered from the current instrument).
-
-    bool getBufferForRange( AudioBuffer* buffer, int readPos )
-
-Mix in the contents of the SampleEvents buffer starting at given _readPos_, returns boolean value whether or not something was written to given _buffer_.
-
-### protected methods
-
-    init( BaseInstrument* instrument )
-
-Pre-initializes instance properties.
-
-### protected properties
-
-    int _bufferRangeStart
-    int _bufferRangeEnd
-    int _bufferRangeLength
-
-Hold the values of the public getters / setters described above. Note _bufferRangeLength is calculated internally by the bufferRangeStart / bufferRangeEnd-setters.
-
-    BaseInstrument* _instrument
-
-The **SampledInstrument** the event belongs to.
+ * [SampleEvent](https://github.com/igorski/MWEngine/wiki/SampleEvent)
+ * [SynthEvent](https://github.com/igorski/MWEngine/wiki/SynthEvent)
