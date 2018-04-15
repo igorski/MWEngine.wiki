@@ -18,7 +18,7 @@ Creates a new instance of BaseAudioEvent. No buffer is available after construct
 
     BaseAudioEvent( BaseInstrument* instrument );
 
-Creates a new instance of BaseAudioEvent and instantly associates given _instrument_ as the Instrument that will play back the audio event (after addition to the sequencer or when triggering live playback using _play()_ and _stop()_).
+Creates a new instance of BaseAudioEvent and instantly associates given _instrument_ as the Instrument that will play back the audio event (after addition to the sequencer or when triggering live playback using _play()_ and _stop()_). Also see _setInstrument()_
 
     ~BaseAudioEvent()
 
@@ -145,6 +145,14 @@ Queried by the **Sequencer** when the AudioEvent is audible (i.e. _eventStart_ a
 Given _outputBuffer_ is the **AudioBuffer** the events contents should be mixed into. _bufferPos_ describes the _sequencers playback position_, and is queried against the AudioEvents _eventStart_ to verify at which offset the buffer mix operation should occur. _minBufferPosition_ and _maxBufferPosition_ describe the Sequencers playback range, which are queried to determine whether the AudioEvent is audible because the Sequencer has started its loop and the event is at the opposite end of the loop range (see arguments _loopStarted_ and _loopOffset_ which describe this situation and the amount of samples that should be rendered from the range's start after the loop commences). Additionally, _useChannelRange_ describes whether the event is part of an **AudioChannel** that has its own loop range, separated from the Sequencers range.
 
 This function is what makes an event "play" when it is a sequenced event. Note that during execution the AudioEvent is _locked_.
+
+    BaseInstrument* getInstrument()
+
+Returns the instrument that is responsible for playing back the event.
+
+    void setInstrument( BaseInstrument* instrument )
+
+Sets the instrument that is responsible for playing back the event. The instrument has the responsibility of playing back the event using either the sequencer or instantaneously as a live event. You are free to assign an existing audioEvent to a different instrument at any time. Note: certain subclasses of AudioEvents require that appropriate Instrument subclass (e.g. _SynthInstrument_ for a _(Base)SynthEvent_, _SampledInstrument_ for a _SampleEvent_, etc).
 
     AudioBuffer* synthesize( int aBufferLength )
 
