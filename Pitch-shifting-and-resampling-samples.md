@@ -1,6 +1,6 @@
 When using MWEngine to work with sample based contents it helps to be aware of the topics listed below.
 
-Also see [SampleEvents](https://github.com/igorski/MWEngine/wiki/SampleEvent) and _SampledInstrument_.
+Also see [SampleEvents](https://github.com/igorski/MWEngine/wiki/SampleEvent), [SampleManager](https://github.com/igorski/MWEngine/wiki/SampleManager) and _SampledInstrument_.
 
 ## resampling
 
@@ -36,7 +36,7 @@ This is the same as the "resampling" method mentioned above, except that we are 
 
 By increasing the playback rate above _1.f_, you're shifting the pitch up (and shortening the total sample duration), vice versa by decreasing the playback rate below _1.f_ you're shifting the pitch down (and increasing the total sample duration).
 
-The use case here is for those that are limited in the amount of samples they can both pack in the applications resource folder, as well as store in RAM in the **SampleManager**. Instead of having 12 samples for a full octave's worth, you could consider having only _one sample_ and pitch shifting the note up or down to span a full octave.
+The use case here is for those that are limited in the amount of samples they can both pack in the applications resource folder, as well as store in RAM in the [SampleManager](https://github.com/igorski/MWEngine/wiki/SampleManager). Instead of having 12 samples for a full octave's worth, you could consider having only _one sample_ and pitch shifting the note up or down to span a full octave.
 
 Depending on the source content, the resulting fidelity can be quite adequate (Akai MPC's actually did the same without anyone batting an eyelid). Additionally, you can experiment with different options, for instance:
 
@@ -49,7 +49,7 @@ In order to determine that appropriate playback rate to achieving a musical pitc
 
 Where given _sampleEvent_'s playback rate will be adjusted accordingly to meet the shift specified in given _semitones_ (can be both positive and negative). Note: in case given _sampleEvents_ playback rate is adjusted to accommodate for a difference in its original sample rate and the engine's sample rate (see "resampling"), this required rate shift will be kept and applied accordingly with the desired pitch shift.
 
-Using the above, you are able to reuse the same single sample (stored in the **SampleManager**) across different _SampleEvents_. Each individual SampleEvent can be tuned to your needs (e.g. if you have on screen piano keyboard layout, you can translate the key presses to the creation/enqueuing of existing SampleEvents, and applying their pitch shift relative to the pressed key's offset to the base key (belonging to the samples natural pitch). 
+Using the above, you are able to reuse the same single sample (stored in the [SampleManager](https://github.com/igorski/MWEngine/wiki/SampleManager)) across different _SampleEvents_. Each individual SampleEvent can be tuned to your needs (e.g. if you have on screen piano keyboard layout, you can translate the key presses to the creation/enqueuing of existing SampleEvents, and applying their pitch shift relative to the pressed key's offset to the base key (belonging to the samples natural pitch). 
 
 ## pitch shifter processor
 
