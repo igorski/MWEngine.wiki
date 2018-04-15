@@ -43,7 +43,7 @@ In this wiki, the API for the MWEngine and related objects is exposed and additi
  * [BufferUtility](https://github.com/igorski/MWEngine/wiki/BufferUtility)
  * [LevelUtility]
  * [DiskWriter]
- * [SampleManager]
+ * [SampleManager](https://github.com/igorski/MWEngine/wiki/SampleManager)
  * [TablePool](https://github.com/igorski/MWEngine/wiki/TablePool)
  * [Utils]
  * [WaveReader](https://github.com/igorski/MWEngine/wiki/WaveReader)
