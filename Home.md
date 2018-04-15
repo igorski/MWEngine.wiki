@@ -68,6 +68,7 @@ How to follow state changes (i.e. updates of tempo, sequence position) either on
 There is an example Activity inside the repository showcasing a basic synthesis example using MikroWave's synthesis classes. Further examples are listed below:
 
 * [Example : Working with sample-based content](https://github.com/igorski/MWEngine/wiki/Example-:-working-with-sample-based-content)
+* [Pitch shifting and resampling samples](https://github.com/igorski/MWEngine/wiki/Pitch-shifting-and-resampling-samples)
 * [Example : Creating a simple drum machine](https://github.com/igorski/MWEngine/wiki/Example-:-Creating-a-simple-drum-machine)
 
 ### Extending the engine / adding new components
