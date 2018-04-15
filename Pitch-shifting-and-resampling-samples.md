@@ -47,9 +47,9 @@ In order to determine that appropriate playback rate to achieving a musical pitc
 
     pitchShift( SampleEvent* sampleEvent, float semitones )
 
-Where given _sampleEvent_'s playback rate will be adjusted accordingly to meet the shift specified in given _semitones_ (can be both positive and negative). Note: in case given _sampleEvents_ playback rate is adjusted to accommodate for a difference in its original sample rate and the engine's sample rate (see "resampling"), this required rate shift will be kept and applied accordingly with the desired pitch shift.
+Where given _sampleEvent_'s playback rate will be adjusted accordingly to meet the shift specified in given _semitones_ (can be both positive and negative). Note: in case given _sampleEvents_ playback rate is adjusted to accommodate for a difference with the engine's sample rate (see "resampling"), this corrective playback rate shift will be kept and applied accordingly when pitch shifting.
 
-Using the above, you are able to reuse the same single sample (stored in the [SampleManager](https://github.com/igorski/MWEngine/wiki/SampleManager)) across different _SampleEvents_. Each individual SampleEvent can be tuned to your needs (e.g. if you have on screen piano keyboard layout, you can translate the key presses to the creation/enqueuing of existing SampleEvents, and applying their pitch shift relative to the pressed key's offset to the base key (belonging to the samples natural pitch). 
+Using the above, you are able to reuse the same single sample (stored in the [SampleManager](https://github.com/igorski/MWEngine/wiki/SampleManager)) across different _SampleEvents_. Each individual SampleEvent can be tuned to your needs (e.g. if you have an on screen piano keyboard layout, you can translate the key presses to the creation/enqueuing of existing SampleEvents, and applying their pitch shift relative to the pressed key's offset to the base key (belonging to the samples natural pitch). 
 
 ## pitch shifter processor
 
