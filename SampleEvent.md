@@ -86,6 +86,10 @@ Pre-initializes instance properties.
 
 Hold the values of the public getters / setters described above. Note _bufferRangeLength is calculated internally by the bufferRangeStart / bufferRangeEnd-setters.
 
+    float _playbackRate;
+
+The speed at which the events sample should be read, defaults to _1.f_. See _setPlaybackRate()_.
+
     BaseInstrument* _instrument
 
 The **SampledInstrument** the event belongs to.
