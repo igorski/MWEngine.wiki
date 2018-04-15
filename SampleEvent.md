@@ -4,6 +4,8 @@ A SampleEvent is a direct subclass of [BaseAudioEvent](https://github.com/igorsk
 
 Additionally, a SampleEvent can also have its own playback range _relative to its own buffered content_. This means that while the regular _eventStart_, _eventEnd_ and _eventLength_-properties are used to describe the events duration and position to the Sequencer, the internal playback range will allow the event to playback snippets of its own sample buffer contents relative to the **Sequencer** s request. For instance : you have a sample of a spoken sentence : "I love this engine" and you only want to play back the word "love". You set the internal range start and end to the corresponding positions where the word "love" occurs in the buffer, and listen in awe how only this smaller range of the buffer is played back by the Sequencer, omitting the remainder of the buffer. If you set the base method _setLoopeable()_ to true, this range is now repeated continuously. Note you can alter the values for the buffer range (as well as the loopeable state!) in realtime, creating great glitchy effects. You can see this inner range as an _internal sequencer_ on top of the engine's sequencer.
 
+The **Instrument** associated with a _SampleEvent_ is the _SampledInstrument_.
+
 ### constructors / destructor
 
     SampleEvent( BaseInstrument* aInstrument );
@@ -40,13 +42,31 @@ Gets the total length of the buffer range, this can only be set by using _setBuf
 
 Returns the offset of a SampleEvents current "playback-head position", when it is playing back as a live event (e.g. after having been triggered using _play()_).
 
+    unsigned int getSampleRate()
+
+Returns the sample rate associated with the sample assigned to this event (see _setSample()_).
+
     void setSample( AudioBuffer* sampleBuffer )
+
+Overloaded function that will automatically pass the sample rate of the engine to its overloaded twin. This will imply that no resampling will occur when playing back the sample, see [Pitch shifting and resampling samples](https://github.com/igorski/MWEngine/wiki/Pitch-shifting-and-resampling-samples).
+
+    void setSample( AudioBuffer* sampleBuffer, unsigned int sampleRate )
 
 Sets the contents of given _sampleBuffer_ as the _buffer for the SampleEvent instance. By default this will set the internal buffer range playback equal to the _eventStart_, _eventEnd_ and _eventLength_ values for 1:1 playback of the source buffer content. When replacing an existing sample, the buffer ranges will also be set to the full sample range.
 
+When given _sampleRate_ is different to the engine's [configured sample rate](https://github.com/igorski/MWEngine/wiki/Configuration-and-initialization), the playback rate of the event adjusted accordingly to ensure that the sample will play back at its original pitch and length.
+
 If inherited protected property _destroyableBuffer is set to true, the incoming _sampleBuffer_ is _cloned_ and unique to the SampleEvent (it will be destroyed by the base destructor upon deletion of the SampleEvent). If it set to false, the SampleEvents _buffer will be a pointer to the _sampleBuffer_. This can be used to conserve memory when sharing samples between events (for instance : re-using the same drum snare-sample between SampleEvents).
 
-You can repeatedly call this method to update the contents of the SampleEvent instance. Previous buffers will be deleted (or not) relating to the value of _destroyableBuffer.
+You can repeatedly call this method to update the contents of the SampleEvent instance. Previous buffers will be deleted (or not) relating to the value of _destroyableBuffer. It is recommended to let the *SampleManager* handle the allocation and deallocation of samples (especially as a single sample can be reused across multiple events).
+
+    float getPlaybackRate()
+
+Returns the playback speed at which this _SampleEvents_ contents will be rendered by the audio engine.
+
+    void setPlaybackRate( float value )
+
+A default playback rate of _1.f_ will be assigned upon construction. By increasing this value above 1, the playback rate will increase, this will lead to the pitch of the sample shifting up as well as its duration to decrease accordingly. Setting a playback rate below 1, will lower the pitch of the sample as well as decrease its duration. Also see [Pitch shifting and resampling samples](https://github.com/igorski/MWEngine/wiki/Pitch-shifting-and-resampling-samples). This method is automatically invoked when setting a sample with a sample rate different to the engine (see _setSample()_).
 
     bool getBufferForRange( AudioBuffer* buffer, int readPos )
 
