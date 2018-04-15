@@ -6,7 +6,7 @@ For all explanations on this page, we'll assume we're working with a sample rate
 
 If you desire more precision (such as for working with 64th notes, you can change this number accordingly).
 
-This example also assumes you're familiar with [loading audio content into the SampleManager](https://github.com/igorski/MWEngine/wiki/Example-:-working-with-sample-based-content) and [SampleEvents](https://github.com/igorski/MWEngine/wiki/AudioEvents).
+This example also assumes you're familiar with [loading audio content into the SampleManager](https://github.com/igorski/MWEngine/wiki/Example-:-working-with-sample-based-content) and [SampleEvents](https://github.com/igorski/MWEngine/wiki/SampleEvent).
 
 ### Setting up the Sequencer using SequencerController
 
