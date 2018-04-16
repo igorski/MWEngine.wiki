@@ -46,7 +46,7 @@ Returns the offset of a SampleEvents current "playback-head position", when it i
 
     unsigned int getSampleRate()
 
-Returns the sample rate associated with the sample assigned to this event (see _setSample()_).
+Returns the sample rate (in Hz) associated with the sample assigned to this event (see _setSample()_).
 
     void setSample( AudioBuffer* sampleBuffer )
 
@@ -56,7 +56,7 @@ Overloaded function that will automatically pass the sample rate of the engine t
 
 Sets the contents of given _sampleBuffer_ as the _buffer for the SampleEvent instance. By default this will set the internal buffer range playback equal to the _eventStart_, _eventEnd_ and _eventLength_ values for 1:1 playback of the source buffer content. When replacing an existing sample, the buffer ranges will also be set to the full sample range.
 
-When given _sampleRate_ is different to the engine's [configured sample rate](https://github.com/igorski/MWEngine/wiki/Configuration-and-initialization), the playback rate of the event adjusted accordingly to ensure that the sample will play back at its original pitch and length.
+When given _sampleRate_ (in Hz) is different to the engine's [configured sample rate](https://github.com/igorski/MWEngine/wiki/Configuration-and-initialization), the playback rate of the event adjusted accordingly to ensure that the sample will play back at its original pitch and length.
 
 If inherited protected property __destroyableBuffer_ is set to true, the incoming _sampleBuffer_ is _cloned_ and unique to the SampleEvent (it will be destroyed by the base destructor upon deletion of the SampleEvent). If it set to false, the SampleEvents __buffer_ will be a pointer to the _sampleBuffer_. This can be used to conserve memory when sharing samples between events (for instance : re-using the same drum snare-sample between SampleEvents).
 
