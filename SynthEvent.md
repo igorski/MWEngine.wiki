@@ -4,7 +4,7 @@ A BaseSynthEvent describes an [AudioEvent](https://github.com/igorski/MWEngine/w
 
 A BaseSynthEvent is a subclass of [BaseCacheableAudioEvent](https://github.com/igorski/MWEngine/wiki/AudioEvent#basecacheableaudioevent), meaning it is provided with the interface methods for caching its content. In order to use caching with a BaseSynthEvent, ensure **EVENT_CACHING** (see _global.h_) is set to true. If caching is enabled, the events _buffer-channels will be of _eventLength_ in size. However, if caching is disabled, the _buffer-channels size will be equal to the **BUFFER_SIZE** of the engine to omit unnecessary memory allocation.  Note that caching is disabled for _"live SynthEvents"_ as the user can adjust the instrument properties while holding during the events lifetime (e.g. the duration the "key" is held down on the "keyboard");
 
-The **Instrument** associated with a _(Base)SynthEvent_ is the _SynthInstrument_.
+The **Instrument** associated with a _(Base)SynthEvent_ is the _SynthInstrument_. The actual sound generation is handled by an instance of **Synthesizer** which is held by the _SynthInstrument_.
 
 ### constructors / destructor
 
