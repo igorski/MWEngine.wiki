@@ -17,6 +17,7 @@ In this wiki, the API for the MWEngine and related objects is exposed and additi
 ### API overview:
 
 * [Understanding MWEngine's "Core actors"](https://github.com/igorski/MWEngine/wiki/MWEngine-%22core-actors%22)
+* [Controlling volume / preventing output signal clipping](https://github.com/igorski/MWEngine/wiki/Controlling-volume)
 * [Controlling the Sequencer](https://github.com/igorski/MWEngine/wiki/Controlling-the-Sequencer)
 * [Processors / applying effects / DSP](https://github.com/igorski/MWEngine/wiki/Processors)
 
