@@ -22,7 +22,7 @@ The benefit of having an AudioChannel for the input is that this allows you to u
 
 Also be aware of the benefit of muting the input channel by setting its volume to 0. When the audio is recorded from the device's microphone and no headphones are plugged in, this is an open invitation for getting a feedback loop. By setting a positive value for the input channels volume, you allow live monitoring of the input as it is being recorded.
 
-## Recording incoming audio on-the-fly
+## Recording incoming audio onto device storage
 
 MWEngine allows you to record the incoming audio from the Android device, while the engine is running. When recording incoming audio from the Android device, the pre mix of the input AudioChannel is written to disk, which means audio is written _with the ProcessingChains effects applied, but without the volume_ (the reason being that it might be more convenient to record audio without live monitoring to prevent feedback from occurring). This means that you can record while other instruments are playing, without recording the output of those instruments. 
 
