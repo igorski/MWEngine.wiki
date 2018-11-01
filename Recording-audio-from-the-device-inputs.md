@@ -1,6 +1,6 @@
-## Configuring the engine for recording audio from the devices input:
+## Configuring the engine for recording audio from the devices input(s):
 
-In order to record audio from the device input, you first need to compile the engine to be able to record audio by making sure the following definition inside _global.h_ is uncommented:
+In order to record audio from the device input (either attached sound module or the internal microphone), you first need to compile the engine to be able to record audio by making sure the following definition inside _global.h_ is uncommented:
 
     #define RECORD_DEVICE_INPUT
 
