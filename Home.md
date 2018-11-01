@@ -30,7 +30,7 @@ How to follow state changes (i.e. updates of tempo, sequence position) either on
 ### Recording / bouncing audio
 
  * [Recording audio from the device input](https://github.com/igorski/MWEngine/wiki/Recording-audio-from-the-device-inputs)
- * [Recording and bouncing audio output](https://github.com/igorski/MWEngine/wiki/Recording-and-bouncing-audio-output)
+ * [Recording and bouncing engine output](https://github.com/igorski/MWEngine/wiki/Recording-and-bouncing-engine-output)
 
 ### Core classes
 
