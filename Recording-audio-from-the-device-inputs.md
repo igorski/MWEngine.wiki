@@ -1,14 +1,30 @@
 ## Configuring the engine for recording audio from the devices input:
 
-Make sure that inside _global.h_ the following definition is uncommented : 
+In order to record audio from the device input, you first need to compile the engine to be able to record audio by making sure the following definition inside _global.h_ is uncommented:
 
     #define RECORD_DEVICE_INPUT
 
-As this ensures that MWEngine will compile with all necessary functions to actually record audio from the device input. Also see [Configuration and initialization](https://github.com/igorski/MWEngine/wiki/Configuration-and-initialization)
+Also be aware of the [required permissions](https://github.com/igorski/MWEngine/wiki/Configuration-and-initialization) that need to be defined within the applications manifest.
 
-## Recording audio on-the-fly
+## Configuring the engine to write audio to the device storage:
 
-Allows you to record the output of the engine or to record the incoming audio from the Android device, while the engine is running. When specifying to only record incoming audio from the Android device, only the unprocessed input will be recorded (allowing you to record an "overdub" with all other audio channels of the engine synthesizing and processing audio running for reference, without recording these). When specifying to record the output of the engine, ALL audio will be recorded (including incoming audio, channel processing, etc. what you hear is what you get).
+In case you also wish to write the incoming audio onto the device storage, make sure to uncomment the following line as well:
+
+    #define RECORD_TO_DISK
+
+Once more taking heed of the required permission necessary to access the file system.
+
+## An AudioChannel for audio input
+
+A dedicated **AudioChannel** is available to process the incoming audio. It is available in C++ as property _AudioEngine::inputChannel_ or through Java via _MWEngineInstance.getInputChannel()_.
+
+The benefit of having an AudioChannel for the input is that this allows you to use all the properties associated with an AudioChannel, such as volume, pan and its **ProcessingChain** on your incoming audio stream. This means you can apply effects in real time while recording.
+
+Also be aware of the benefit of muting the input channel by setting its volume to 0. When the audio is recorded from the device's microphone and no headphones are plugged in, this is an open invitation for getting a feedback loop. By setting a positive value for the input channels volume, you allow live monitoring of the input as it is being recorded.
+
+## Recording incoming audio on-the-fly
+
+MWEngine allows you to record the incoming audio from the Android device, while the engine is running. When recording incoming audio from the Android device, the pre mix of the input AudioChannel is written to disk, which means audio is written _with the ProcessingChains effects applied, but without the volume_ (the reason being that it might be more convenient to record audio without live monitoring to prevent feedback from occurring). This means that you can record while other instruments are playing, without recording the output of those instruments. 
 
 ### Recording incoming audio in C++ using SequencerController
 
