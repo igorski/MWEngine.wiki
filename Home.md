@@ -21,6 +21,17 @@ In this wiki, the API for the MWEngine and related objects is exposed and additi
 * [Controlling the Sequencer](https://github.com/igorski/MWEngine/wiki/Controlling-the-Sequencer)
 * [Processors / applying effects / DSP](https://github.com/igorski/MWEngine/wiki/Processors)
 
+### Monitoring changes of the engine
+
+How to follow state changes (i.e. updates of tempo, sequence position) either on the native side in C++ or via JNI in Java : 
+
+ * [Monitoring state changes of the engine](https://github.com/igorski/MWEngine/wiki/Monitoring-state-changes-of-the-engine)
+
+### Recording / bouncing audio
+
+ * [Recording audio from the device input](https://github.com/igorski/MWEngine/wiki/Recording-audio-from-the-device-inputs)
+ * [Recording and bouncing audio output](https://github.com/igorski/MWEngine/wiki/Recording-and-bouncing-audio-output)
+
 ### Core classes
 
  * [AudioBuffer](https://github.com/igorski/MWEngine/wiki/AudioBuffer)
@@ -53,17 +64,6 @@ In this wiki, the API for the MWEngine and related objects is exposed and additi
 ### Java-only utilities
 
  * [Java Utilities](https://github.com/igorski/MWEngine/wiki/Java-Utilities)
-
-### Monitoring changes of the engine
-
-How to follow state changes (i.e. updates of tempo, sequence position) either on the native side in C++ or via JNI in Java : 
-
- * [Monitoring state changes of the engine](https://github.com/igorski/MWEngine/wiki/Monitoring-state-changes-of-the-engine)
-
-### Recording / bouncing audio
-
- * [Recording audio from the device input](https://github.com/igorski/MWEngine/wiki/Recording-audio-from-the-device-inputs)
- * [Recording and bouncing audio output](https://github.com/igorski/MWEngine/wiki/Recording-and-bouncing-audio-output)
 
 ### Usage examples:
 
