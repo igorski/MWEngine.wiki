@@ -28,7 +28,7 @@ As this ensures that MWEngine will compile with all necessary functions to write
 
 ## Recording audio on-the-fly
 
-MWEngine allows you to record the output of the engine while it is running. What will be recorded is essence the "master bus", in other words: all summed audio channels with effects applied, what you hear is what you get.
+MWEngine allows you to record the output of the engine while the Sequencer is running. What will be recorded is essence the "master bus", in other words: all summed audio channels with effects applied, what you hear is what you get.
 
 ### Recording audio output in C++ using SequencerController
 
@@ -36,7 +36,7 @@ MWEngine allows you to record the output of the engine while it is running. What
 
 Given boolean _aRecording_ toggles the recording state while integer _aMaxBuffers_ describes the maximum amount of buffers that each recorded snippet should hold. char* _aOutputDirectory_ describes the absolute path to the output folder to write in (NOTE : this directory must be created prior to invoking this method).
 
-### Recording audio output in Java using MWEngine
+### Recording audio output in Java using the MWEngine class
 
     void setRecordingState( boolean value, String outputDirectory )
 
@@ -52,7 +52,7 @@ As the engine isn't playing back in this mode, bouncing audio will be as fast as
 
 Given boolean _ aIsBouncing_ toggles the recording state while integer _aMaxBuffers_ describes the maximum amount of buffers that each recorded snippet should hold. char* _aOutputDirectory_ describes the absolute path to the output folder to write in (NOTE : this directory must be created prior to invoking this method).
 
-### In Java using MWEngine
+### In Java using the MWEngine class
 
     void setBouncing( boolean value, String outputDirectory )
 
