@@ -24,7 +24,7 @@ Also be aware of the benefit of muting the input channel by setting its volume t
 
 ## Recording incoming audio
 
-To record the incoming audio simply toggle the boolean value to monitor the input channels input (keep in mind the volume setting of the inputs AudioChannel as described above.
+To record the incoming audio simply toggle the boolean value to monitor the input channels input (keep in mind the volume setting of the inputs AudioChannel, as described above).
 
 ### In C++
 
