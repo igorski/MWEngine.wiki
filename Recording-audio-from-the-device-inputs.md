@@ -22,6 +22,18 @@ The benefit of having an AudioChannel for the input is that this allows you to u
 
 Also be aware of the benefit of muting the input channel by setting its volume to 0. When the audio is recorded from the device's microphone and no headphones are plugged in, this is an open invitation for getting a feedback loop. By setting a positive value for the input channels volume, you allow live monitoring of the input as it is being recorded.
 
+## Recording incoming audio
+
+To record the incoming audio simply toggle the boolean value to monitor the input channels input (keep in mind the volume setting of the inputs AudioChannel as described above.
+
+### In C++
+
+    AudioEngine::recordDeviceInput = true/false
+
+### In Java using the MWEngine class
+
+    recordInput( boolean );
+
 ## Recording incoming audio onto device storage
 
 MWEngine allows you to record the incoming audio from the Android device, while the engine is running. When recording incoming audio from the Android device, the pre mix of the input AudioChannel is written to disk, which means audio is written _with the ProcessingChains effects applied, but without the volume_ (the reason being that it might be more convenient to record audio without live monitoring to prevent feedback from occurring). This means that you can record while other instruments are playing, without recording the output of those instruments. 
@@ -34,7 +46,7 @@ Also consult the page on [Recording and bouncing engine output](https://github.c
 
 Given boolean _aRecording_ toggles the recording state, integer _aMaxBuffers_ describes the maximum amount of buffers that each recorded snippet should hold. String _aOutputDirectory_ describes the absolute path to the output folder to write in (NOTE : this directory must be created prior to invoking this method).
 
-### Recording incoming audio in Java using MWEngine
+### Recording incoming audio in Java using the MWEngine class
 
     setRecordFromDeviceInputState( boolean value, String outputDirectory, int maxDurationInMilliSeconds )
 
