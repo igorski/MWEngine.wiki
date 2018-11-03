@@ -28,7 +28,7 @@ To record the incoming audio simply toggle the boolean value to monitor the inpu
 
 ### In C++
 
-    AudioEngine::recordDeviceInput = true/false
+    AudioEngine::recordDeviceInput = boolean
 
 ### In Java using the MWEngine class
 
@@ -49,5 +49,6 @@ Given boolean _aRecording_ toggles the recording state, integer _aMaxBuffers_ de
 ### Recording incoming audio in Java using the MWEngine class
 
     setRecordFromDeviceInputState( boolean value, String outputDirectory, int maxDurationInMilliSeconds )
+
 
 Same as above.
