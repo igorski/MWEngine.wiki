@@ -24,7 +24,7 @@ Also be aware of the benefit of muting the input channel by setting its volume t
 
 ## Recording incoming audio
 
-To record the incoming audio simply toggle the boolean value to monitor the input channels input (keep in mind the volume setting of the inputs AudioChannel, as described above).
+To record the incoming audio simply toggle the boolean value to monitor the input channels input (keep in mind the volume setting of the inputs AudioChannel, as described above). The input will be audible regardless of the Sequencer running or not.
 
 ### In C++
 
@@ -32,11 +32,11 @@ To record the incoming audio simply toggle the boolean value to monitor the inpu
 
 ### In Java using the MWEngine class
 
-    recordInput( boolean );
+    recordInput( boolean )
 
 ## Recording incoming audio onto device storage
 
-MWEngine allows you to record the incoming audio from the Android device, while the engine is running. When recording incoming audio from the Android device, the pre mix of the input AudioChannel is written to disk, which means audio is written _with the ProcessingChains effects applied, but without the volume_ (the reason being that it might be more convenient to record audio without live monitoring to prevent feedback from occurring). This means that you can record while other instruments are playing, without recording the output of those instruments. 
+MWEngine allows you to record the incoming audio from the Android device, while the Sequencer is running. When recording incoming audio from the Android device, the pre mix of the input AudioChannel is written to disk, which means audio is written _with the ProcessingChains effects applied, but without the volume_ (the reason being that it might be more convenient to record audio without live monitoring to prevent feedback from occurring). This means that you can record while other instruments are playing, without recording the output of those instruments. 
 
 Also consult the page on [Recording and bouncing engine output](https://github.com/igorski/MWEngine/wiki/Recording-and-bouncing-engine-output) for further information.
 
