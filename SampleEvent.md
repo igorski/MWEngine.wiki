@@ -24,13 +24,18 @@ Invokes _removeFromSequencer_-method. Note that base **BaseAudioEvent** destruct
 
 Whether this SampleEvent instance can loop its contents.
 
-    setLoopeable( bool value )
+    void setLoopeable( bool value )
 
-Enable / disable looping for this event instance. When true, as soon as the sequencer has played this SampleEvent buffer in its entirety, the sequencer will immediately play back the events contents from the beginning (in other words making the events buffer contents audible throughout for the duration of _eventLength_ rather than the the (potentially shorter) duration of its AudioBuffer).
+Enable / disable looping for this event instance. When true, as soon as the sequencer has played this SampleEvent buffer in its entirety, the sequencer will immediately play back the events contents from the beginning (in other words making the events buffer contents audible throughout for the duration of _eventLength_ rather than the the (potentially shorter) duration of its **AudioBuffer**).
+
+    int getLoopStartOffset()
+    void setLoopStartOffset( int value )
+
+When looping, you can define the offset at which the loop should occur. This offset is relative to the size of the SampleEvents source **AudioBuffer**. This defaults to 0 to start looping from the beginning. This can be used to artificially "lengthen" notes (for instance: a sample of a plucked string where the transient of the pluck is only played once after which the loop occurs at the sustain phase). When using alternate playback rates, this value is scaled automatically to reflect the transformed offset. As such the value provided here should _always be relative to the raw source buffer_. For best results, define the loop start offset at a zero crossing point to avoid popping.
 
     int getReadPointer()
 
-Retrieves the offset of the SampleEvent internal "playback-head position" when the SampleEvent is loopeable. For instance: if the events duration lasts for 500 samples, but the buffer is only 300 samples long, this pointer will read from the beginning of the buffer for another 200 samples.
+Retrieves the offset of the SampleEvent internal "playback-head position" when the SampleEvent is loopeable. For instance: if the events duration lasts for 500 samples, but the buffer is only 300 samples long, this pointer will read from the beginning of the buffer for another 200 samples. Used internally.
 
     int getBufferRangeStart()
 
