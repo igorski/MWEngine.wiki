@@ -99,6 +99,9 @@ Pre-initializes instance properties.
 ### protected properties
     
     bool _loopeable
+    int _loopStartOffset
+
+Describe the loopeable state and optional range of the event.
 
     int _bufferRangeStart
     int _bufferRangeEnd
