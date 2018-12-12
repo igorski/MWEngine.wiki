@@ -64,7 +64,7 @@ Retrieves the offset at which the AudioEvent stops playing / becomes inaudible. 
 
     setEventEnd( int value )
 
-Sets the offset of the last audible sample for the AudioEvent, beyond this value the event stops playing / becomes inaudible. If an event should play in its entirety (f.i. playing all the samples in its buffer when dealing with a _SampleEvent_), invoking this method is unnecessary ( _setEventStart()_ and _setEventLength()_ will suffice ). If however only a subset of the full buffer contents should be played, you can set the events end to be lower than the full value ( eventStart + eventLength ). Also, for loopeable events, event end can exceed beyond the value of ( eventStart + eventLength ).
+Sets the offset of the last audible sample for the AudioEvent, beyond this value the event stops playing / becomes inaudible. If an event should play in its entirety (f.i. playing all the samples in its buffer when dealing with a _SampleEvent_), invoking this method is unnecessary ( _setEventStart()_ and _setEventLength()_ will suffice ). If however only a subset of the full buffer contents should be played, you can set the events end to be lower than the full value ( eventStart + eventLength ). Also, for loopeable **SampleEvent**s, event end can exceed beyond the value of ( eventStart + eventLength ).
 
 Example : let's assume the Sequencer tempo is 120 BPM in 4/4 time. The output sample rate is 44.1 kHz, meaning a single measure holds 88200 samples. We have an AudioEvent whose audible duration should last for a quarter measure. It's _eventLength_ as such should be ( 88200 / 4 == ) 22050 samples. The maximum read pointer index for this range is (( 88200 - 1 ) == ) 88199 (we subtract 1 because samples start playing at offset 0).
 
@@ -87,18 +87,6 @@ Are the equivalent of _setEventStart()_, _setEventEnd()_ and _setEventLength()_.
     float getDuration()
 
 Are the equivalent of _getEventStart()_, _getEventEnd()_ and _getEventLength()_. Instead of returning a value in samples, a value in seconds is returned. NOTE: when adjusting the tempo in the Sequencer, all existing playback range values are updated by the same ratio.
-
-    bool isLoopeable()
-
-Whether this event instance can loop its contents.
-
-    setLoopeable( bool value )
-
-Enable / disable looping for this event instance. When true, as soon as the sequencer has played this AudioEvents buffer in its entirety, the sequencer will immediately play back the events contents from the beginning (in other words making the events buffer contents audible throughout for the duration of _eventLength_ rather than the the (potentially shorter) duration of its AudioBuffer). See _SampleEvent_.
-
-    int getReadPointer()
-
-Retrieves the offset of the AudioEvents internal "playback-head position" when the AudioEvent is loopeable. For instance: if the events duration lasts for 500 samples, but the buffer is only 300 samples long, this pointer will read from the beginning of the buffer for another 200 samples.
 
     float getVolume()
 
@@ -193,7 +181,6 @@ Whether the event is sequenced, or is a "live" event that is made audible instan
     int  _eventLength
     int  _readPointer
     bool _enabled
-    bool _loopeable
     bool _deleteMe
     bool _locked
     float _volume
