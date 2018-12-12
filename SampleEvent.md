@@ -21,12 +21,9 @@ Invokes _removeFromSequencer_-method. Note that base **BaseAudioEvent** destruct
 ### public methods
 
     bool isLoopeable()
-
-Whether this SampleEvent instance can loop its contents.
-
     void setLoopeable( bool value )
 
-Enable / disable looping for this event instance. When true, as soon as the sequencer has played this SampleEvent buffer in its entirety, the sequencer will immediately play back the events contents from the beginning (in other words making the events buffer contents audible throughout for the duration of _eventLength_ rather than the the (potentially shorter) duration of its **AudioBuffer**).
+Enable / disable looping for this event instance. When true, as soon as this SampleEvents sample buffer has been played back in its entirety, the play back will continue from the beginning of the sample. Note that for sequenced events, the event length must be increased in order to have an audible loop (by default, the event length/duration of a SampleEvent is equal to that of its source **AudioBuffer** and will thus only play once. In order to hear looping, the length must be increased accordingly).
 
     int getLoopStartOffset()
     void setLoopStartOffset( int value )
