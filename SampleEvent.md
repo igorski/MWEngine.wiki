@@ -4,7 +4,7 @@ A SampleEvent is a direct subclass of [BaseAudioEvent](https://github.com/igorsk
 
 Additionally, a SampleEvent can also have its own playback range _relative to its own buffered content_. This means that while the regular _eventStart_, _eventEnd_ and _eventLength_-properties are used to describe the events duration and position to the Sequencer, the internal playback range will allow the event to playback snippets of its own sample buffer contents relative to the **Sequencer** s request.
 
-For instance : you have a sample of a spoken sentence : "I love this engine" and you only want to play back the word "love". You set the internal range start and end to the corresponding positions where the word "love" occurs in the buffer, and listen in awe how only this smaller range of the buffer is played back by the Sequencer, omitting the remainder of the buffer. If you set the base method _setLoopeable()_ to true, this range is now repeated continuously. Note you can alter the values for the buffer range (as well as the loopeable state!) in realtime, creating great glitchy effects. You can see this inner range as an _internal sequencer_ on top of the engine's sequencer.
+For instance : you have a sample of a spoken sentence : "I love this engine" and you only want to play back the word "love". You set the internal range start and end to the corresponding positions where the word "love" occurs in the buffer, and listen in awe how only this smaller range of the buffer is played back by the Sequencer, omitting the remainder of the buffer. If you set _setLoopeable()_ to true, this range is now repeated continuously. Note you can alter the values for the buffer range (as well as the loopeable state!) in realtime, creating great glitchy effects. You can see this inner range as an _internal sequencer_ on top of the engine's sequencer.
 
 The **Instrument** associated with a _SampleEvent_ is the _SampledInstrument_.
 
@@ -19,6 +19,18 @@ Constructs a new SampleEvent and invokes its protected _init_-method. _aInstrume
 Invokes _removeFromSequencer_-method. Note that base **BaseAudioEvent** destructor is also invoked.
 
 ### public methods
+
+    bool isLoopeable()
+
+Whether this SampleEvent instance can loop its contents.
+
+    setLoopeable( bool value )
+
+Enable / disable looping for this event instance. When true, as soon as the sequencer has played this SampleEvent buffer in its entirety, the sequencer will immediately play back the events contents from the beginning (in other words making the events buffer contents audible throughout for the duration of _eventLength_ rather than the the (potentially shorter) duration of its AudioBuffer).
+
+    int getReadPointer()
+
+Retrieves the offset of the SampleEvent internal "playback-head position" when the SampleEvent is loopeable. For instance: if the events duration lasts for 500 samples, but the buffer is only 300 samples long, this pointer will read from the beginning of the buffer for another 200 samples.
 
     int getBufferRangeStart()
 
@@ -83,6 +95,8 @@ Mix in the contents of the SampleEvents buffer starting at given _readPos_, retu
 Pre-initializes instance properties.
 
 ### protected properties
+    
+    bool _loopeable
 
     int _bufferRangeStart
     int _bufferRangeEnd
