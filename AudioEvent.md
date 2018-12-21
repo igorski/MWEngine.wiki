@@ -124,15 +124,19 @@ Unlocks the AudioEvent. If protected property _updateAfterUnlock_ is true, it im
 
 Whether the AudioEvent is locked. Queried by the engine prior to mixing in the events buffer contents. See _lock_().
 
-    mixBuffer( AudioBuffer* outputBuffer, int bufferPos,
-               int minBufferPosition, int maxBufferPosition,
-               bool loopStarted, int loopOffset, bool useChannelRange )
+    void mixBuffer( AudioBuffer* outputBuffer, int bufferPos,
+                    int minBufferPosition, int maxBufferPosition,
+                    bool loopStarted, int loopOffset, bool useChannelRange )
 
-Queried by the **Sequencer** when the AudioEvent is audible (i.e. _eventStart_ and _eventEnd_ are within range of the current sequencer position) and its contents should be mixed into its associated **AudioChannel** buffer by the **AudioEngine**. As such, you shouldn't call this method manually.
+Invoked by the **Sequencer** for sequenced AudioEvents that are currently audible, (e.g.. _eventStart_ and _eventEnd_ are within range of the current sequencer position as implied by _bufferPos_ and _min-_ & _maxBufferPosition_).
 
-Given _outputBuffer_ is the **AudioBuffer** the events contents should be mixed into. _bufferPos_ describes the _sequencers playback position_, and is queried against the AudioEvents _eventStart_ to verify at which offset the buffer mix operation should occur. _minBufferPosition_ and _maxBufferPosition_ describe the Sequencers playback range, which are queried to determine whether the AudioEvent is audible because the Sequencer has started its loop and the event is at the opposite end of the loop range (see arguments _loopStarted_ and _loopOffset_ which describe this situation and the amount of samples that should be rendered from the range's start after the loop commences). Additionally, _useChannelRange_ describes whether the event is part of an **AudioChannel** that has its own loop range, separated from the Sequencers range.
+Given _outputBuffer_ is the **AudioBuffer** (belonging to the **AudioChannel** associated with this events Instrument) that the event will mix its contents into. _bufferPos_ describes the _sequencers current playback position_, and is queried against the AudioEvents _eventStart_ to verify at which offset the buffer mix operation should occur. _minBufferPosition_ and _maxBufferPosition_ describe the Sequencers playback range, which are queried to determine whether the AudioEvent is audible because the Sequencer has started its loop and the event is at the opposite end of the loop range (see arguments _loopStarted_ and _loopOffset_ which describe this situation and the amount of samples that should be rendered from the range's start after the loop commences). Additionally, _useChannelRange_ describes whether the event is part of an **AudioChannel** that has its own loop range, separated from the Sequencers range.
 
 This function is what makes an event "play" when it is a sequenced event. Note that during execution the AudioEvent is _locked_.
+
+    void mixBuffer( AudioBuffer* outputBuffer )
+
+Invoked by the **Sequencer** for non-sequenced AudioEvents that are currently audible, (e.g. "live events" whose playback is triggered in "note on" / "note off" fashion). The AudioEvents contents will be mixed into provided _outputBuffer_ (belonging to the **AudioChannel** associated with this events Instrument).
 
     BaseInstrument* getInstrument()
 
@@ -141,10 +145,6 @@ Returns the instrument that is responsible for playing back the event.
     void setInstrument( BaseInstrument* instrument )
 
 Sets the instrument that is responsible for playing back the event. The instrument has the responsibility of playing back the event using either the sequencer or instantaneously as a live event. You are free to assign an existing audioEvent to a different instrument at any time. Note: certain subclasses of AudioEvents require that appropriate Instrument subclass (e.g. _SynthInstrument_ for a _(Base)SynthEvent_, _SampledInstrument_ for a _SampleEvent_, etc).
-
-    AudioBuffer* synthesize( int aBufferLength )
-
-Returns an **AudioBuffer** whose contents are rendered by this invocation. This method can be used to describe a "live event" (e.g. a synthesizer event that should be made audible on the spot, for instance after pressing a key on a keyboard).
 
     AudioBuffer* getBuffer()
 
