@@ -42,13 +42,12 @@ Also consult the page on [Recording and bouncing engine output](https://github.c
 
 ### Recording incoming audio in C++ using SequencerController
 
-    void setRecordingFromDeviceState( bool aRecording, int aMaxBuffers, char* aOutputDirectory )
+    void setRecordingFromDeviceState( bool record, int maxBuffers, char* outputFileName )
 
-Given boolean _aRecording_ toggles the recording state, integer _aMaxBuffers_ describes the maximum amount of buffers that each recorded snippet should hold. String _aOutputDirectory_ describes the absolute path to the output folder to write in (NOTE : this directory must be created prior to invoking this method).
+Given boolean _record_ toggles the recording state, integer _maxBuffers_ describes the maximum amount of buffers that each recorded snippet should hold. String _outputFileName_ describes the desired filename of the .wav-file that will be recorded (NOTE : its directory must be created prior to invoking this method).
 
 ### Recording incoming audio in Java using the MWEngine class
 
-    setRecordFromDeviceInputState( boolean value, String outputDirectory, int maxDurationInMilliSeconds )
-
+    setRecordFromDeviceInputState( boolean value, String outputFileName, int maxDurationInMilliSeconds )
 
 Same as above.
