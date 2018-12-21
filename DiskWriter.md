@@ -8,7 +8,7 @@ DiskWriter provides a namespace with static methods allowing you to store record
 void prepare( std::string outputFilename, int chunkSize, int amountOfChannels )
 ```
 
-Prepare for a new recording. Recordings can consist of multiple iterations (snippets), each of given _chunkSize_ in buffer size. A recording can use a maximum of two snippet buffers during its lifetime. Whenever a snippet buffer is full, it should be written to disk and flushed so it can be used when the other buffer has filled up. As such you can reuse the two buffers continuously during a recording. Ideally _chunkSize_ is a multiple of the buffer size of the buffers provided to _appendBuffer()_.
+Prepare for a new recording. Recordings can consist of multiple iterations (snippets), each of given _chunkSize_ in buffer size. A recording can use a maximum of two snippet buffers during its lifetime. Whenever a snippet buffer is full, it should be written to disk and flushed so it can be used when the other buffer has filled up. As such you can reuse the two buffers continuously during a recording (e.g. until _finish()_ is called). Ideally _chunkSize_ is a multiple of the buffer size of the buffers provided to _appendBuffer()_.
 
 _amountOfChannels_ specifies the channel amount of the recorded snippet (usually equal to _AudioEngineProps::OUTPUT_CHANNELS_ when recording the engine output, or equal to amount _AudioEngineProps::INPUT_CHANNELS_ when recording from the device inputs).
 
