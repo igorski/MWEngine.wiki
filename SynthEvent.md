@@ -49,12 +49,9 @@ This method calculates the (new) position and duration of the SynthEvent instanc
 
 If caching was enabled and auto cache is true, this method will automatically invoke _cache_() (in turn invoking a _render_()-request).
 
-    AudioBuffer* synthesize( int aBufferLength )
-
-Invoked by the **Sequencer** for _"live" SynthEvents_. This will invoke a _render_request for the length of given _aBufferLength_.
-
 **override**
 
+    void mixBuffer( AudioBuffer* outputBuffer )
     mixBuffer( AudioBuffer* outputBuffer, int bufferPos,
                int minBufferPosition, int maxBufferPosition,
                bool loopStarted, int loopOffset, bool useChannelRange )
