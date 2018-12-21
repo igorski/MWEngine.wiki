@@ -1,10 +1,8 @@
 When writing audio for use in a musical context, you're likely to think using paradigms such as bars/measures, 16th notes, quavers, etc. All of these paradigms are linked to the concepts of meter, time signature and tempo.
 
-However, translating a musical piece consisting of two bars in 4/4 time at 120 BPM into the digital domain is a job that requires accurate positioning. This can be done either in _buffer samples_ or in _seconds_, depending on preference. Under the hood MWEngine will always define a range in samples (as the *Sequencer* can query such ranges more easily).
+However, translating a musical piece consisting of two bars in 4/4 time at 120 BPM into the digital domain is a job that requires accurate positioning. This can be done either in _buffer samples_ or in _seconds (delta time)_, depending on preference. Under the hood MWEngine will always define a range in samples (as the *Sequencer* can query such ranges more easily).
 
-### Convenience math
-
-The project contains a *BufferUtility* that has convenience methods for translating these concepts of time and musical paradigms to a buffer length in samples.
+### Sample based
 
 Calculate the amount of samples necessary for storing the given length of time in milliseconds at the given sample rate (in Hz.).
 
@@ -46,8 +44,12 @@ A further (event length 11025 - 444) = 10581 samples will be written until the 1
 
 As you can see we're dealing with large numbers (and this is just for a single measure!) and endless iterations of the render loop. Luckily, the convenience math mentioned above and *BufferUtility*-class will ensure you don't need to _consciously_ think about these figures when using the basic MWEngine classes to create an application.
 
-### built-in helpers
+### Built-in helpers
 
 For convenience, MWEngine comes with a [BufferUtility](https://github.com/igorski/MWEngine/wiki/BufferUtility) which provides methods that transform time-based concepts into sample based values and vice versa. This utility can be used whenever you are introducing new custom code to the library.
 
 In practice, it will likely suffice to use the basic methods provided within the [AudioEvent class](https://github.com/igorski/MWEngine/wiki/AudioEvents) which allows you to directly define the playback range in either samples or seconds.
+
+### Creating your own flavours
+
+By understanding the sample based method you can quickly create your own custom helper functions to time audio events in a format of your liking, for instance [floating point beats](https://github.com/igorski/MWEngine/issues/66).
