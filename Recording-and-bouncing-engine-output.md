@@ -24,19 +24,19 @@ As this ensures that MWEngine will compile with all necessary functions to write
 
 MWEngine allows you to record the output of the engine while the Sequencer is running. What will be recorded is essence the "master bus", in other words: all summed audio channels with effects applied, what you hear is what you get.
 
-Recording is toggled by the methods described below, as soon as recording is disabled, the recorded snippets will be concatenated into a single .wav file saved onto the requested location. When stopping recording, all reserved memory and temporary files will be cleared. Be aware though that during recording snippets must be manually saved onto disk as temporary files (see below).
+Recording is toggled by the methods described below, as soon as recording is disabled, the requested output file will contain the recorded audio in .WAV format. As mentioned above, be aware that during recording snippets must be manually saved onto disk as temporary files (see below).
 
 ### Recording audio output in C++ using SequencerController
 
     void setRecordingState( bool isRecording, int maxBuffers, char* outputFilename )
 
-Given boolean _isRecording_ toggles the recording state while integer _maxBuffers_ describes the maximum amount of buffers that each recorded snippet should hold. char* _outputFilename_ describes the desired filename of the resulting .wav file that will be recorded (NOTE : its directory must be created prior to invoking this method).
+Given boolean _isRecording_ toggles the recording state while integer _maxBuffers_ describes the maximum amount of buffers that each recorded snippet should hold. char* _outputFilename_ describes the desired filename of the resulting .WAV file that will be recorded (NOTE : its directory must be created prior to invoking this method).
 
 ### Recording audio output in Java using the MWEngine class
 
     void setRecordingState( boolean value, String outputFilename )
 
-Given boolean _value_ toggles the recording state, String outputFilename describes the desired filename of the resulting .wav file that will be recorded (NOTE : its directory must be created prior to invoking this method).
+Given boolean _value_ toggles the recording state, String outputFilename describes the desired filename of the resulting .WAV file that will be recorded (NOTE : its directory must be created prior to invoking this method). The value for snippet size will default to the amount of buffers necessary to contain 15 seconds of audio.
 
 ## Saving snippets
 
@@ -44,13 +44,13 @@ As soon as a snippet has been recorded, the engine will broadcast _Notifications
 
 Saving the snippet is not a long-running operation (depending on its size), but it is not desired to do this in the audio render loop as buffer under runs can occur which will lead to stuttering audio. As such, saving the snippet should be a manual action _to be executed in a different thread_.
 
-Once the snippet has been saved onto the device storage (see below), the engine will broadcast _Notifications::RECORDED_SNIPPET_SAVED_ with the number of the snippet as its payload (note: this is _not_ the same as the snippets _buffer index_, this is the index number of the snippet). No further action needs to be taken, the snippets buffer has been unloaded from memory and recording will continue until manually halted / bounce completes. Just keep writing subsequent snippets onto storage as they become available.
+Once the snippet has been saved onto the device storage (see below), the engine will broadcast _Notifications::RECORDED_SNIPPET_SAVED_ with the number of the snippet as its payload (note: this is _not_ the same as the snippets _buffer index_, this is the index number of the snippet in chronological order). No further action needs to be taken, the snippets buffer has been unloaded from memory and recording will continue until manually halted / bounce completes. Just keep writing subsequent snippets onto storage as they become available.
 
 ### Saving a snippet in C++ using SequencerController
 
     saveRecordedSnippet( int snippetBufferIndex );
 
-Saves the contents of the DiskWriters buffer at given _snipperBufferIndex_ as a .wav file onto the device's storage. The file will be stored in the same folder as the specified recording output folder (it will be deleted once the recording stops when it is concatenated into the requested output file). By invoking this method the buffer at given index will be flushed to free up memory and to allow subsequent writing upon recording of the next snippet.
+Saves the contents of the DiskWriters buffer at given _snipperBufferIndex_ as a .WAV file onto the device's storage. The file will be temporarily stored in the same folder as the specified recording output folder (it will be deleted once the recording stops when it is automatically concatenated into the requested output file). By invoking this method the buffer at given index will be flushed to free up memory and to allow subsequent writing upon recording of the next snippet.
 
 ### Saving a snippet in Java using MWEngine class
 
@@ -66,7 +66,7 @@ Same as above. Notice the use of _runOnUiThread()_ as a quick and dirty way to s
 
 ## Bouncing audio "offline"
 
-As the engine isn't playing back in this mode, bouncing audio will be as fast as the processor can complete the calculations. When bouncing completes (e.g. when the end of the current loop length has been reached) the and all reserved memory and temporary files will be cleared and the resulting .wav file will be available at the requested output location. Additionally, _Notifications::BOUNCE_COMPLETE_- is broadcast to the Observers.
+As the engine isn't playing back in this mode, bouncing audio will be as fast as the processor can complete the calculations. When bouncing completes (e.g. when the end of the current loop length has been reached) all reserved memory and temporary files will be cleared and the resulting .WAV file will be available at the requested output location. Additionally, _Notifications::BOUNCE_COMPLETE_- is broadcast to the Observers. As bouncing is a synchronous operation _all snippets will automatically be written onto disk without requiring manual action_.
 
 ### In C++ using SequencerController
 
