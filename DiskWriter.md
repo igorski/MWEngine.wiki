@@ -22,7 +22,7 @@ Completes a recording. This will combine all files that have been written to tem
 void prepareSnippet()
 ```
 
-Invoked by _prepare()_ as well as the engine during recording/bouncing whenever a snippet has filled its buffer completely. This method will prepare the next snippet to continue recording audio into, as well as set it as the current snippet. When this is invoked, you can proceed to save the full snippet buffer onto disk as a temporary file so its contents can be freed for memory. This saving should happen in a separate thread to prevent buffer under runs from occurring while the engine continues to render audio while recording large fragments. Saving should however complete before the next snippet has filled its complete buffer to prevent data loss.
+Invoked by _prepare()_ as well as the engine during recording/bouncing whenever a snippet has filled its buffer completely (by querying _bufferFull()_). This method will prepare the next snippet to continue recording audio into. When this is invoked, you can proceed to save the full snippet buffer onto disk as a temporary file so its contents can be freed for memory. This saving should happen in a separate thread to prevent buffer under runs from occurring while the engine continues to render audio while recording large fragments. Saving should however complete before the next snippet has filled its complete buffer to prevent data loss. _In other words: do not call this method in succession without having called _writeBufferToFile()_ in between_.
 
 ```
 void appendBuffer( AudioBuffer* aBuffer )
