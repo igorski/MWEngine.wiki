@@ -48,7 +48,7 @@ As you can see we're dealing with large numbers (and this is just for a single m
 
 For convenience, MWEngine comes with a [BufferUtility](https://github.com/igorski/MWEngine/wiki/BufferUtility) which provides methods that transform time-based concepts into sample based values and vice versa. This utility can be used whenever you are introducing new custom code to the library.
 
-In practice, it will likely suffice to use the basic methods provided within the [AudioEvent class](https://github.com/igorski/MWEngine/wiki/AudioEvents) which allows you to directly define the playback range in either samples or seconds.
+In practice, it will likely suffice to use the basic methods provided within the [AudioEvent class](https://github.com/igorski/MWEngine/wiki/AudioEvent) which allows you to directly define the playback range in either samples or seconds.
 
 ### Creating your own flavours
 
