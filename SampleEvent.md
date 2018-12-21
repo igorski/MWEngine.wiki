@@ -101,10 +101,18 @@ Mix in the contents of the SampleEvents buffer starting at given _readPos_, retu
 
 Pre-initializes instance properties.
 
+    void cacheFades()
+
+Caches the values when crossfading loopeable events.
+
 ### protected properties
     
     bool _loopeable
     int _loopStartOffset
+    int _loopEndOffset
+    int _crossfadeMs
+    int _crossfadeStart
+    int _crossfadeEnd
 
 Describe the loopeable state and optional range of the event.
 
