@@ -2,19 +2,13 @@ MWEngine can record and bounce audio output to .WAV files out of the box (if you
 
 ## Recording snippets
 
-MWEngine does not write audio onto the device's file system during rendering as this will degrade performance, instead MWEngine stores recorded audio within memory, and writes the contents to disk after recording or when the memory allowance is exceeded (at which point the currently recorded snippet is written to a file and memory cleared so recording of the next snippet can continue).
+MWEngine does not write audio onto the device's file system during rendering as this will degrade performance, instead MWEngine stores recorded audio within memory, and only writes the contents to disk after recording complets or when the memory allowance for a single snippet is exceeded.
 
 In order to prevent exhausting all available memory the recording thus works in iterations. When triggering the recording state, a maximum amount of buffers to write should be specified. Note this does _not_ specify the total recording length (recording will continue until the recording state is disabled), but specifies the length of the individually recorded snippets.
 
-When this amount is exceeded, the recorded snippet will be written to disk as a .WAV file with a numerical file identifier. A message (_Notifications::RECORDING_STATE_UPDATED_) is broadcast to the Observers, with the numerical file identifier as its payload. Note the recording process will continue in the background until the recording state is disabled.
+When the snippets buffer is full, a message is broadcast to the Observers, indicating a snippet is ready to be written onto disk (see below). The recording process will continue in the background using a secondary buffer and will revert to using the first buffer as soon as the secondary buffer is filled.
 
-The output folder will hold all snippets of the requested amount of buffers * _AudioEngineProps::BUFFER_SIZE_ in length. As all snippets are created in chronological order you can easily merge them into a single .WAV file should you choose to (the recording will be seamless regardless of where one snippet should be separated from the other).
-
-If you want to have the snippets to be a fraction of a minute in duration, you can calculate the the size of a snippet like so:
-
-    ( int ) (( amountOfMinutes * 60000 ) * ( SAMPLE_RATE / 1000 ));
-
-...where float _amountOfMinutes_ describes the amount of minutes each snippet should hold.
+Once recording completes, all snippets (created in chronological order) will be concatenated into a single .WAV file, creating a seamless recording. The temporary files will be deleted during this process.
 
 We differentiate between _recording_ audio (occurs "live" while the engine is running) and _bouncing_ audio (an "offline" process that can be executed without the engine running). This page will document on how to achieve this either from C++ (using _sequencercontroller.h_) or from Java (using _nl.igorski.audio.lib.MWEngine_).
 
