@@ -32,15 +32,39 @@ MWEngine allows you to record the output of the engine while the Sequencer is ru
 
 ### Recording audio output in C++ using SequencerController
 
-    void setRecordingState( bool aRecording, int aMaxBuffers, char* aOutputDirectory )
+    void setRecordingState( bool isRecording, int maxBuffers, char* outputFilename )
 
-Given boolean _aRecording_ toggles the recording state while integer _aMaxBuffers_ describes the maximum amount of buffers that each recorded snippet should hold. char* _aOutputDirectory_ describes the absolute path to the output folder to write in (NOTE : this directory must be created prior to invoking this method).
+Given boolean _isRecording_ toggles the recording state while integer _maxBuffers_ describes the maximum amount of buffers that each recorded snippet should hold. char* _outputFilename_ describes the desired filename of the resulting .wav file that will be recorded (NOTE : its directory must be created prior to invoking this method).
 
 ### Recording audio output in Java using the MWEngine class
 
-    void setRecordingState( boolean value, String outputDirectory )
+    void setRecordingState( boolean value, String outputFilename )
 
-Given boolean _value_ toggles the recording state, String _outputDirectory_ describes the absolute path to the output folder to write in (NOTE : this directory must be created prior to invoking this method). By default the snippets will hold 30 seconds of audio.
+Given boolean _value_ toggles the recording state, String outputFilename describes the desired filename of the resulting .wav file that will be recorded (NOTE : its directory must be created prior to invoking this method).
+
+## Saving snippets
+
+As soon as a snippet has been recorded, the engine will fire _Notifications::RECORDED_SNIPPET_READY_ to the Observers along with the index of the snippet buffer as its payload. The snippet is at this moment held in memory and needs to be written to the device storage to free up memory. There are a maximum of two snippets that can in exist in memory at a time (the secondary snippet will now be used to continue writing the recording into). The snippet at given buffer index must be written to disk _before the current snippet is full_. Basically save this as soon as possible.
+
+Saving a snippet is not a long-running operation (depending on its size), but it is not desired to do this in the audio render loop as buffer under runs can occur which will lead to stuttering audio. As such, saving the snippet should be a manual action _to be executed in a different thread_.
+
+### Saving a snippet in C++ using SequencerController
+
+    saveRecordedSnippet( int snippetBufferIndex );
+
+Saves the contents of the DiskWriters buffer at given _snipperBufferIndex_ as a .wav file onto the device's storage. The file will be stored in the same folder as the specified recording output folder (it will be deleted once the recording stops when it is concatenated into the requested output file). By invoking this method the buffer at given index will be flushed to free up memory and to allow subsequent writing upon recording of the next snippet.
+
+### Saving a snippet in Java using MWEngine class
+
+```
+    runOnUiThread( new Runnable() {
+        public void run() {
+            saveRecordedSnippet( int bufferIndex )
+        }
+    });
+```
+
+Same as above. Notice the use of _runOnUiThread()_ as a quick and dirty way to store the snippet without interrupting the audio rendering thread.
 
 ## Bouncing audio "offline"
 
@@ -48,15 +72,16 @@ As the engine isn't playing back in this mode, bouncing audio will be as fast as
 
 ### In C++ using SequencerController
 
-    void setBounceState( bool aIsBouncing, int aMaxBuffers, char* aOutputDirectory )
+    void setBounceState( bool isBouncing, int maxBuffers, char* outputFilename )
 
-Given boolean _ aIsBouncing_ toggles the recording state while integer _aMaxBuffers_ describes the maximum amount of buffers that each recorded snippet should hold. char* _aOutputDirectory_ describes the absolute path to the output folder to write in (NOTE : this directory must be created prior to invoking this method).
+Given boolean _ isBouncing_ toggles the recording state while integer _maxBuffers_ describes the maximum amount of buffers that each recorded snippet should hold. char* _outputFilename_ describes the desired filename of the resulting .wav file that will be recorded (NOTE : its directory must be created prior to invoking this method).
 
 ### In Java using the MWEngine class
 
-    void setBouncing( boolean value, String outputDirectory )
+    void setBouncing( boolean value, String outputFilename )
+    void setBouncing( boolean value, String outputFilename, int maxRecordBuffers )
 
-Given boolean _bouncing_ toggles the recording state, String _outputDirectory_ describes the absolute path to the output folder to write in (NOTE : this directory must be created prior to invoking this method). By default the snippets will hold 30 seconds of audio.
+Given boolean _bouncing_ toggles the recording state, String outputFilename describes the desired filename of the resulting .wav file that will be recorded (NOTE : its directory must be created prior to invoking this method). _maxRecordBuffers_ specified the size of a snippet of audio (in buffer samples). At the end of the bounce, all snippets will be combined in a single file, being able to specify snippets allows less memory to be used while bouncing. The overloaded function will by default define snippets to hold 15 seconds of audio (consumer roughly 2.6 Mb of memory for a stereo output at 44.1 kHz).
 
 ## Further reading
 
