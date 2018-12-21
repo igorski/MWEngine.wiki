@@ -30,6 +30,8 @@ As this ensures that MWEngine will compile with all necessary functions to write
 
 MWEngine allows you to record the output of the engine while the Sequencer is running. What will be recorded is essence the "master bus", in other words: all summed audio channels with effects applied, what you hear is what you get.
 
+Recording is toggled by the methods described below, as soon as recording is disabled, the recorded snippets will be concatenated into a single .wav file saved onto the requested location. When stopping recording, all reserved memory and temporary files will be cleared. Be aware though that during recording snippets must be manually saved onto disk as temporary files (see below).
+
 ### Recording audio output in C++ using SequencerController
 
     void setRecordingState( bool isRecording, int maxBuffers, char* outputFilename )
@@ -44,9 +46,11 @@ Given boolean _value_ toggles the recording state, String outputFilename describ
 
 ## Saving snippets
 
-As soon as a snippet has been recorded, the engine will fire _Notifications::RECORDED_SNIPPET_READY_ to the Observers along with the index of the snippet buffer as its payload. The snippet is at this moment held in memory and needs to be written to the device storage to free up memory. There are a maximum of two snippets that can in exist in memory at a time (the secondary snippet will now be used to continue writing the recording into). The snippet at given buffer index must be written to disk _before the current snippet is full_. Basically save this as soon as possible.
+As soon as a snippet has been recorded, the engine will broadcast _Notifications::RECORDED_SNIPPET_READY_ to the Observers along with the index of the snippet buffer as its payload. The snippet is at this moment held in memory and needs to be written to the device storage to free up memory. There are a maximum of two snippets that can exist in memory at any given time (the secondary snippet buffer is used to continue writing the still recording audio while waiting for the first buffer to be saved onto disk). The snippet at the given buffer index must be written to disk _before the current snippet is full_. Basically initiate the saving as soon as the message has broadcast.
 
-Saving a snippet is not a long-running operation (depending on its size), but it is not desired to do this in the audio render loop as buffer under runs can occur which will lead to stuttering audio. As such, saving the snippet should be a manual action _to be executed in a different thread_.
+Saving the snippet is not a long-running operation (depending on its size), but it is not desired to do this in the audio render loop as buffer under runs can occur which will lead to stuttering audio. As such, saving the snippet should be a manual action _to be executed in a different thread_.
+
+Once the snippet has been saved onto the device storage (see below), the engine will broadcast _Notifications::RECORDED_SNIPPET_SAVED_ with the number of the snippet as its payload (note: this is _not_ the same as the snippets _buffer index_, this is the index number of the snippet). No further action needs to be taken, the snippets buffer has been unloaded from memory and recording will continue until manually halted / bounce completes. Just keep writing subsequent snippets onto storage as they become available.
 
 ### Saving a snippet in C++ using SequencerController
 
@@ -68,7 +72,7 @@ Same as above. Notice the use of _runOnUiThread()_ as a quick and dirty way to s
 
 ## Bouncing audio "offline"
 
-As the engine isn't playing back in this mode, bouncing audio will be as fast as the processor can complete the calculations. When bouncing completes (e.g. when the end of the current loop length has been reached) the _Notifications::BOUNCE_COMPLETE_-notification is broadcast to the Observers.
+As the engine isn't playing back in this mode, bouncing audio will be as fast as the processor can complete the calculations. When bouncing completes (e.g. when the end of the current loop length has been reached) the and all reserved memory and temporary files will be cleared and the resulting .wav file will be available at the requested output location. Additionally, _Notifications::BOUNCE_COMPLETE_- is broadcast to the Observers.
 
 ### In C++ using SequencerController
 
@@ -81,7 +85,7 @@ Given boolean _ isBouncing_ toggles the recording state while integer _maxBuffer
     void setBouncing( boolean value, String outputFilename )
     void setBouncing( boolean value, String outputFilename, int maxRecordBuffers )
 
-Given boolean _bouncing_ toggles the recording state, String outputFilename describes the desired filename of the resulting .wav file that will be recorded (NOTE : its directory must be created prior to invoking this method). _maxRecordBuffers_ specified the size of a snippet of audio (in buffer samples). At the end of the bounce, all snippets will be combined in a single file, being able to specify snippets allows less memory to be used while bouncing. The overloaded function will by default define snippets to hold 15 seconds of audio (consumer roughly 2.6 Mb of memory for a stereo output at 44.1 kHz).
+Given boolean _bouncing_ toggles the recording state, String outputFilename describes the desired filename of the resulting .wav file that will be recorded (NOTE : its directory must be created prior to invoking this method). _maxRecordBuffers_ specified the size of a snippet of audio (in buffer samples). At the end of the bounce, all snippets will be combined in a single file, the purpose of being able to specify snippet size is to allow for less memory to be used while bouncing. The overloaded function will by default define snippets to hold 15 seconds of audio (consumes roughly 2.6 Mb of memory for stereo output at 44.1 kHz).
 
 ## Further reading
 
