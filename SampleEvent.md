@@ -21,14 +21,19 @@ Invokes _removeFromSequencer_-method. Note that base **BaseAudioEvent** destruct
 ### public methods
 
     bool isLoopeable()
-    void setLoopeable( bool value )
+    void setLoopeable( bool value, int crossfadeInMilliseconds )
 
-Enable / disable looping for this event instance. When true, as soon as this SampleEvents sample buffer has been played back in its entirety, the play back will continue from the beginning of the sample. Note that for sequenced events, the event length must be increased in order to have an audible loop (by default, the event length/duration of a SampleEvent is equal to that of its source **AudioBuffer** and will thus only play once. In order to hear looping, the length must be increased accordingly).
+Enable / disable looping for this event instance. When true, as soon as this SampleEvents sample buffer has been played back in its entirety, the playback will continue from the beginning of the sample. Note that for sequenced events, the event length must be increased in order to have an audible loop (by default, the event length/duration of a SampleEvent is equal to that of its source **AudioBuffer** and will thus only play once. In order to hear looping, the length must be increased accordingly). Parameter _crossfadeInMilliseconds_ can be used to apply optional cross fading to the samples at the end/beginning of the loop region, where the value corresponds to a total crossfade time in milliseconds. This can be used if the loop points of your sample do not occur at a zero crossing (e.g. when the amplitude of the sample is at 0.0) to prevent popping upon looping. It is recommended to choose zero crossing regions when specifying your sample's loop region and have crossfade be specified as 0 (so none is applied).
 
     int getLoopStartOffset()
     void setLoopStartOffset( int value )
 
-When looping, you can define the offset at which the loop should occur. This offset is relative to the size of the SampleEvents source **AudioBuffer**. This defaults to 0 to start looping from the beginning. This can be used to artificially "lengthen" notes (for instance: a sample of a plucked string where the transient of the pluck is only played once after which the loop occurs at the sustain phase). When using alternate playback rates, this value is scaled automatically to reflect the transformed offset. As such the value provided here should _always be relative to the raw source buffer_. For best results, define the loop start offset at a zero crossing point to avoid popping.
+When looping, you can define the offset at which the loop should occur. This offset is relative to the size of the SampleEvents source **AudioBuffer**. This defaults to 0 to start looping from the beginning. This can be used to artificially "lengthen" notes (for instance: a sample of a plucked string where the transient of the pluck is only played once after which the loop occurs at the sustain phase). When using alternate playback rates, this value is scaled automatically to reflect the transformed offset. As such the value provided here should _always be relative to the raw source buffer_. For best results, define the loop start offset at a zero crossing point to avoid popping (also see _setLoopeable()_)
+
+    int getLoopEndOffset()
+    void setLoopEndOffset( int value )
+
+When looping, you can also define the offset at which playback should end. This offset is relative to the size of the SampleEvents source **AudioBuffer**. This defaults to the last sample available in the source buffer (so the sample is played in full). This can be used to cut off unwanted content from the sample, without using custom buffer ranges. Alternate playback rate and zero crossing rules are the same as for the loops start offset.
 
     int getReadPointer()
 
@@ -84,7 +89,7 @@ Returns the playback speed at which this _SampleEvents_ contents will be rendere
 
 You can think of an adjusted playback rate as the "playback head" of the SampleEvent moving at a different speed than the engine, resulting in pitch shifting and time stretching results similar to those experienced by slowing down a tape recording by pressing your finger against the reel. A default playback rate of _1.f_ will be assigned upon construction.
 
-By increasing this value above 1, the playback rate will increase, this will lead to the pitch of the sample shifting up as well as its duration to decrease accordingly. By setting a playback rate below 1, will lower the pitch of the sample as well as decrease its duration. Also see [Pitch shifting and resampling samples](https://github.com/igorski/MWEngine/wiki/Pitch-shifting-and-resampling-samples). This method is automatically invoked when setting a sample with a sample rate different to the engine (see _setSample()_). NOTE: Adjusting playback rate will accordingly update the values of base methods _getEventLength()_ and _getEventEnd()_ to reflect the changes in altered duration.
+By increasing this value above 1, the playback rate will increase, which will lead to the pitch of the sample shifting up as well as its duration to decrease accordingly. By setting a playback rate below 1, this will lower the pitch of the sample as well as increase its duration. Also see [Pitch shifting and resampling samples](https://github.com/igorski/MWEngine/wiki/Pitch-shifting-and-resampling-samples). This method is automatically invoked when setting a sample with a sample rate different to the engine (see _setSample()_). NOTE: Adjusting playback rate will update the values of base methods _getEventLength()_ and _getEventEnd()_ accordingly to reflect the changes in altered duration, the same goes for looping events with extended duration or when using custom loop start and end offsets, all these values will be scaled to ratio. Therefor there is no need to multiply by the playback rate in any of the range based setters.
 
     bool getBufferForRange( AudioBuffer* buffer, int readPos )
 
