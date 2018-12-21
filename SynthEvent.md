@@ -52,9 +52,9 @@ If caching was enabled and auto cache is true, this method will automatically in
 **override**
 
     void mixBuffer( AudioBuffer* outputBuffer )
-    mixBuffer( AudioBuffer* outputBuffer, int bufferPos,
-               int minBufferPosition, int maxBufferPosition,
-               bool loopStarted, int loopOffset, bool useChannelRange )
+    void mixBuffer( AudioBuffer* outputBuffer, int bufferPos,
+                    int minBufferPosition, int maxBufferPosition,
+                    bool loopStarted, int loopOffset, bool useChannelRange )
 
 Override from **BaseAudioEvent**. Invoked by the **Sequencer** for _sequenced SynthEvents_. If caching is enabled, the base method is invoked. If caching was disabled, this method will invoke a _render_-request for the length of given _outputBuffer_s bufferSize.
 
