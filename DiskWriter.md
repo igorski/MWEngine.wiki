@@ -48,3 +48,11 @@ flushOutput( int bufferIndex )
 ```
 
 Clears the snippet buffer at given _bufferIndex_ and frees allocated memory.
+
+## Public static properties
+
+```
+int currentBufferIndex
+```
+
+Index of the snippet buffer currently in use for the recording.
