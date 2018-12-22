@@ -1,17 +1,35 @@
 See _<utilities/tablepool.h>_
 
-The TablePool provides a namespace containing static methods to retrieve cached instances of **WaveTable** s. This has the benefit that a wave table only has to be pre-calculated _once_ for a unique waveform type and table length, after which its resource can be cloned when desired. For instance : you can have dozens of instruments each spawning dozens of **SynthEvents** sounding sinewaves, by taking a single pre-calculated WaveTable instance as the input, greatly reducing CPU resources.
+The TablePool class provides static methods to retrieve cached instances of **WaveTable**s. This cache provides the benefit that a wave table only has to be pre-calculated _once_ for a unique waveform type and table length, after which its resource can be shared when desired. For instance : you can have dozens of instruments each spawning dozens of **SynthEvents** sounding sinewaves, by taking a single pre-calculated WaveTable instance as the input, greatly reducing both CPU and memory resources.
 
 ### public methods
 
-    void TablePool::getTable( WaveTable* waveTable, int waveformType )
+```
+WaveTable* TablePool::getTable( std::string tableId )
+```
 
-Fills given _waveTable_ with a wave table representing given _waveformType_. Note that _waveformType_ must be a valid value of the **WaveForms**-enumeration (see _global.h_).
+Retrieves the WaveTable registered in the pool under given identifier _tableId_. Returns null pointer if table couldn't be found.
 
-This invocation tells the pool to look for the presence of a table for the given _waveformType_, that was rendered at the _tableLength_ of the given _waveTable_. If it existed, the cached table's buffer is _cloned into the given waveTable_. If it didn't exist, the **WaveGenerator** will render the table after which the result is both applied to the given _waveTable_ as well as stored inside the TablePool. Subsequent requests for the same _waveformType_ for tables with the same _tableLength_ omit the generation of the table and simple clone the cached version into _waveTable_.
+```
+bool setTable( WaveTable* waveTable, std::string tableId )
+```
+
+Registers given _waveTable_ into the pool under given identifier _tableId_, which can be used to retrieve it (see _getTable()_). Returns true when has been inserted successfully, false when a table under given _tableId_ has already been registered.
+
+```
+bool hasTable( std::string tableId )
+```
+
+Queries whether a WaveTable has been registered into the pool under given _tableId_.
+
+```
+bool removeTable( std::string tableId, bool free )
+```
+
+Unregisters the WaveTable registered under given _tableId_ from the pool. Indeed _free_ is true, the WaveTable will also be deleted.
 
 ### "private" properties
 
-    TablePool::std::map<int, WaveTable*> _cachedTables
+    TablePool::std::map<std::string, WaveTable*> _cachedTables
 
 The map used by the _getTable()_-method to load / store previously created WaveTable instances.
