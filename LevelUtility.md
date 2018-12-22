@@ -1,4 +1,6 @@
-LeveUtility provides methods to determine the mean level of an audio signal, which can be used for UI representations (for instance: creation of level meters).
+See _<utilities/levelutility.h>_
+
+LevelUtility provides methods to determine the mean level of an audio signal, which can be used for UI representations (for instance: creation of level meters).
 
 It is up to your implementation to determine when and how often you query these. It is not recommended to do a live update on each of the engine's audio rendering iterations but rather on a scale that human vision can pick up (in other words: no need to go faster than your views frame rate!).
 
