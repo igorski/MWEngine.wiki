@@ -53,11 +53,10 @@ How to follow state changes (i.e. updates of tempo, sequence position) either on
 
  * [BufferPool]
  * [BufferUtility](https://github.com/igorski/MWEngine/wiki/BufferUtility)
- * [LevelUtility]
+ * [LevelUtility](https://github.com/igorski/MWEngine/wiki/LevelUtility)
  * [DiskWriter](https://github.com/igorski/MWEngine/wiki/DiskWriter)
  * [SampleManager](https://github.com/igorski/MWEngine/wiki/SampleManager)
  * [TablePool](https://github.com/igorski/MWEngine/wiki/TablePool)
- * [Utils]
  * [WaveReader](https://github.com/igorski/MWEngine/wiki/WaveReader)
  * [WaveWriter](https://github.com/igorski/MWEngine/wiki/WaveWriter)
 
