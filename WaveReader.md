@@ -9,3 +9,11 @@ The accepted file types are PCM .WAV files using the RIFF bitstream format (in o
     AudioBuffer* WaveReader::fileToBuffer( std::string inputFile );
 
 Where given _inputFile_ should be an absolute path to a .WAV file on the Android filesystem. If the file didn't exist or wasn't of a valid RIFF type, a null pointer is returned. If the file could successfully be opened and parsed into an AudioBuffer, a new AudioBuffer instance is returned.
+
+    WaveTable* WaveReader::fileToTable( std::string inputFile );
+
+Where given _inputFile_ should be an absolute path to a .WAV file on the Android filesystem. If the file didn't exist or wasn't of a valid RIFF type, a null pointer is returned. If the file could successfully be opened and parsed into a WaveTable, a new WaveTable instance is returned. This can be used _Waveforms::TABLE_ to use a sample as a waveform.
+
+    waveFile byteArrayToBuffer( std::vector<char> byteArray )
+
+Converts the contents of given _byteArray_ into a waveFile struct.
