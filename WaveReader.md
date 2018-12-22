@@ -4,6 +4,19 @@ WaveReader is a class that provides static methods allowing you to load a .WAV f
 
 The accepted file types are PCM .WAV files using the RIFF bitstream format (in other words : standard Wave files ;) ). Multiple channel audio is supported and will return a multi channel AudioBuffer.
 
+## Type definitions
+
+```
+typedef struct
+{
+   unsigned int sampleRate;
+   AudioBuffer* buffer;
+
+} waveFile;
+```
+
+Structure to bind an AudioBuffer to a sample rate. This can be used in back-and-forth conversion between in-memory audio and on disk .WAV files.
+
 ## Public static methods
 
     AudioBuffer* WaveReader::fileToBuffer( std::string inputFile );
