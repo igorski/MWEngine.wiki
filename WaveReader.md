@@ -1,4 +1,4 @@
-See _utilities/wavereader.h_
+See _<utilities/wavereader.h>_
 
 WaveReader is a class that provides static methods allowing you to load a .WAV file from the filesystem and read its contents into an **AudioBuffer**, so it can be used for playback within the MWEngine (for instance as a **SampleEvent**).
 
