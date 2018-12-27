@@ -47,13 +47,13 @@ How to follow state changes (i.e. updates of tempo, sequence position) either on
 
 ### Generators
 
- * [Synthesizer](https://github.com/igorski/MWEngine/wiki/Generator---Synthesizer)
+ * [Synthesizer](https://github.com/igorski/MWEngine/wiki/Synthesizer)
  * [WaveGenerator](https://github.com/igorski/MWEngine/wiki/WaveGenerator)
 
 ### Modules
 
  * ADSR
- * [Arpeggiator](https://github.com/igorski/MWEngine/wiki/Module---Arpeggiator)
+ * [Arpeggiator](https://github.com/igorski/MWEngine/wiki/Arpeggiator)
  * Envelope Follower
  * LFO
  * Routeable Oscillator
