@@ -49,6 +49,14 @@ How to follow state changes (i.e. updates of tempo, sequence position) either on
 
  * [WaveGenerator](https://github.com/igorski/MWEngine/wiki/WaveGenerator)
 
+### Modules
+
+ * [ADSR]
+ * [Arpeggiator](https://github.com/igorski/MWEngine/wiki/Module---Arpeggiator)
+ * [Envelope Follower]
+ * [LFO]
+ * [Routeable Oscillator]
+
 ### Utilities
 
  * [BufferPool](https://github.com/igorski/MWEngine/wiki/BufferPool)
