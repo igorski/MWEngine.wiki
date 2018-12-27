@@ -39,6 +39,6 @@ For instance : some devices may report a recommended 4800 samples per buffer-siz
 
 You can query the devices native sample rate and buffer size using the [AudioManager](http://developer.android.com/reference/android/media/AudioManager.html) class.
 
-```
+#### small buffer sizes
+
 It has been noted that devices that report a very low buffer size may not necessarily be honest about their performance. For MikroWave, recommended sample rates that are below 256 samples are doubled until the value exceeds the threshold of 256 samples. When in doubt, provide a facility to adjust the sample rate within your application.
-```
