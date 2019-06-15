@@ -22,7 +22,7 @@ As this ensures that MWEngine will compile with all necessary functions to write
 
 ## Recording audio on-the-fly
 
-MWEngine allows you to record the output of the engine while the Sequencer is running. What will be recorded is essence the "master bus", in other words: all summed audio channels with effects applied, what you hear is what you get.
+MWEngine allows you to record the output of the engine while the Sequencer _is running_. What will be recorded is essence the "master bus", in other words: all summed audio channels with effects applied, what you hear is what you get.
 
 Recording is toggled by the methods described below, as soon as recording is disabled, the requested output file will contain the recorded audio in .WAV format. As mentioned above, be aware that during recording snippets must be manually saved onto disk as temporary files (see below).
 
@@ -70,16 +70,20 @@ As the engine isn't playing back in this mode, bouncing audio will be as fast as
 
 ### In C++ using SequencerController
 
-    void setBounceState( bool isBouncing, int maxBuffers, char* outputFilename )
+    void setBounceState( bool isBouncing, int maxBuffers, char* outputFilename, int rangeStart, int rangeEnd )
 
-Given boolean _ isBouncing_ toggles the recording state while integer _maxBuffers_ describes the maximum amount of buffers that each recorded snippet should hold. char* _outputFilename_ describes the desired filename of the resulting .wav file that will be recorded (NOTE : its directory must be created prior to invoking this method).
+Given boolean _ isBouncing_ toggles the recording state while integer _maxBuffers_ describes the maximum amount of buffers that each recorded snippet should hold. char* _outputFilename_ describes the desired filename of the resulting .wav file that will be recorded (NOTE : its directory must be created prior to invoking this method). Integers _rangeStart_ and _rangeEnd_ define the offsets within the sequence to render (these are defined in buffer samples).
 
 ### In Java using the MWEngine class
 
-    void setBouncing( boolean value, String outputFilename )
-    void setBouncing( boolean value, String outputFilename, int maxRecordBuffers )
+The bounce will by default use snippets that can hold 15 seconds of audio (consumes roughly 2.6 Mb of memory for stereo output at 44.1 kHz). At the end of the bounce, all snippets will be combined in a single file.
 
-Given boolean _bouncing_ toggles the recording state, String outputFilename describes the desired filename of the resulting .wav file that will be recorded (NOTE : its directory must be created prior to invoking this method). _maxRecordBuffers_ specified the size of a snippet of audio (in buffer samples). At the end of the bounce, all snippets will be combined in a single file, the purpose of being able to specify snippet size is to allow for less memory to be used while bouncing. The overloaded function will by default define snippets to hold 15 seconds of audio (consumes roughly 2.6 Mb of memory for stereo output at 44.1 kHz).
+    void setBouncing( boolean isBouncing, String outputFilename )
+    void setBouncing( boolean isBouncing, String outputFilename, int rangeStart, int rangeEnd )
+
+Given boolean _isBouncing_ toggles the recording state, String _outputFilename_ describes the desired filename of the resulting .wav file that will be recorded (NOTE : its directory must be created prior to invoking this method). Integers _rangeStart_ and _rangeEnd_ define the offsets within the sequence to render (these are defined in buffer samples).
+
+The overloaded method without the range parameters will by default render the full sequence.
 
 ## Further reading
 
