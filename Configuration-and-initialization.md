@@ -48,7 +48,7 @@ Which should be invoked from inside a thread as it starts the render cycle. The 
 
     void AudioEngine::stop();
 
-Stops the render thread. This will immediately halt all audio processing and output. Note that if you merely wish to _pause_ your **Sequencer**, use the **SequencerController**.
+Stops the render thread. This will immediately halt all audio processing and output. Note that if you merely wish to _pause_ your **Sequencer**, use the **SequencerController**, this will result in audio tails (such as echoes) to continue to play for their intended lifetime while new events will not be queued. You should only want to stop the thread when _suspending the application_, _closing the application_ or _changing environment setup_ (e.g. loading a "song" implying removal of instruments, processors and events to make room for new ones).
 
     void AudioEngine::reset();
 
@@ -75,3 +75,7 @@ where _aSampleRate_ is the desired sample rate in Hz, _aBufferSize_ the length (
     void start()
 
 Creates a new thread, and starts the render cycle of the native layer **AudioEngine**. The application is now ready to output audio!
+
+    void pause()
+
+Halts the audio rendering thread. This will immediately halt all audio processing and output. Note that if you merely wish to _pause_ your **Sequencer**, use the **SequencerController**, this will result in audio tails (such as echoes) to continue to play for their intended lifetime while new events will not be queued. You should only want to stop the thread when _suspending the application_, _closing the application_ or _changing environment setup_ (e.g. loading a "song" implying removal of instruments, processors and events to make room for new ones).
