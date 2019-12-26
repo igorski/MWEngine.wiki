@@ -1,6 +1,6 @@
 See _<utilities/bufferpool.h>_
 
-The BufferPool provides static methods to retrieve cached instances of audio buffers. This is in use mostly by the **Synthesizer** for **BaseSynthEvents** to improve performance of repeated actions.
+The BufferPool provides static methods to retrieve cached instances of audio buffers. This is in used by the **Synthesizer** for **BaseSynthEvents** to improve performance of repeated actions, or by oscillators to generate their waveforms cycles. Basically, bufferpool is a SampleManager for waveforms.
 
 ## Public methods
 
