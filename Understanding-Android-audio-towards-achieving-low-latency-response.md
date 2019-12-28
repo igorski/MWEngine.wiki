@@ -6,19 +6,19 @@ The reason is that after pressing the key we're likely to start synthesizing (or
 
 Ideally for a "live instrument" feel the latency should be below 70 ms, though most musicians wouldn't deem a latency over 20 ms as acceptable (ideally even preferring <5 ms!) we must remember that we're dealing with consumer hardware here! However, there is a lot to be gained by making the right decisions when programming audio applications.
 
-## So, why not the Java way using AudioTrack ?
+## So, why not use the Android SDK's AudioTrack ?
 
-As the Google Android SDK provides an elegant API for developing using the high level Java language, the interface and model of the MikroWave application was developed entirely in Java. The initial MWEngine was as such written in Java, relying on the [AudioTrack](http://developer.android.com/reference/android/media/AudioTrack.html) class for providing us with a resource for audio output.
+As the Google Android SDK provides an elegant API for developing using the high level Java / Kotlin languages, the interface and model of the MikroWave application was developed entirely in Java. The initial MWEngine was as such written in Java, relying on the [AudioTrack](http://developer.android.com/reference/android/media/AudioTrack.html) class for providing us with a resource for audio output.
 
 While this gave satisfying results when used with the sequencer, the latency was too high (measured at around 250 ms!) when using the on-screen keyboard or when adjusting audio properties during playback, rendering it pretty much useless as it lacked an instantaneous response.
 
 ## Going the native route using C++ and OpenSL
 
-This led to porting the audio engine to C++ to run natively on the Android device ( in other words: outside of the Dalvik virtual machine, omitting the AudioTrack API and the hit of garbage collection ).
+This led to porting the audio engine to C++ to run natively on the Android device ( in other words: outside of the JVM, omitting the AudioTrack API and the hit of garbage collection ).
 
 Using [OpenSL](http://www.khronos.org/opensles/) all audio buffers are written directly to the audio hardware, greatly reducing latency on newer Android versions ( on older Androids the performance will be at least similar to using AudioTrack, but different hardware configurations can still benefit from a greatly increased performance using this native workaround, and read on... there is a lot of benefit to be had on older devices / operating systems as well ! ).
 
-Using SWIG, you can still write an application using Java as all C++ audio modules can be called from the Java layer ( i.e. for use within the user interface and the application model ), and still run natively outside of the VM. This has the added benefit that C++ code remains self-contained and requires no reference to Java, with the exception of a single JNI interface class that acts as a mediator with a single Java Object for processing state updates.
+When Google released AAudio, it could easily be implemented within MWEngine as the programming language and toolchain was now equal.
 
 ## so OpenSL/AAudio means instant low latency?
 
