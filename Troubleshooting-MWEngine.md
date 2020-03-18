@@ -6,7 +6,7 @@ Note: The repository contents should _always_ trigger a stable build. First ensu
 
 This implies that the native layer code has not been built or that SWIG wrapping has failed. The contents of this folder are under .gitignore and should always be generated.
 
-There is a known issue where after successfully building the native layer code, Android Studio does not recognize the generated files as classes (note that builds and deployments should work at this point). Simply close and reopen the project window and all should be fine.
+There is a known issue where after successfully building the native layer code, Android Studio does not recognize the generated files as classes (note that builds and deployments should work at this point). Simply close and reopen the project window and all should be fine. If that should _still_ fail, navigate to the _/java/nl/igorski/mwengine/core/_-folder in the Project panel, right click the folder and _Unmark this directory as sources root_ using the _Mark directory as_ submenu.
 
 ### Crashes on app start / at runtime
 
