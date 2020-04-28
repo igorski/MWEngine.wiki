@@ -81,7 +81,7 @@ If you wish to receive notifications in Java (for instance to update a visual st
 
     #define USE_JNI
 
-On the Java-side, the nl.igorski.lib.audio.**MWEngine**-class acts as the bridge to receive notifications. However, you must implement _your own Observer in Java_, instead of registering Observers inside the Notifier on the native layer. All native layer broadcasts via the Notifier however still function as before, but are transmitted to the MWEngine-bridge.
+On the Java-side, the nl.igorski.mwengine.**MWEngine**-class acts as the bridge to receive notifications. However, you must implement _your own Observer in Java_, instead of registering Observers inside the Notifier on the native layer. All native layer broadcasts via the Notifier however still function as before, but are transmitted to the MWEngine-bridge.
 
 Upon construction of the MWEngine, you pass in a custom implementation of the _MWEngine.IObserver_-interface.
 
