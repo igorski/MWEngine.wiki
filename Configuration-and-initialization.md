@@ -8,6 +8,8 @@ The main MWEngine configuration is described in _global.h_ first up there are a 
 
 **RECORD_TO_DISK** defines whether the engine should be able to write its output onto the device's file system. If this feature is not required, uncomment the definition. Note: writing to disk requires the _android.permissions.READ_EXTERNAL_STORAGE_- and _android.permissions.WRITE_EXTERNAL_STORAGE_- permissions, which on Android M are not granted automatically. The read permission is required as writing a recording happens in snippets, which are temporarily stored on the system (thus required a read permission for the final concatenation). _When attempting to write without the appropriate permissions the process will fail silently_.
 
+**PREVENT_CPU_FREQUENCY_SCALING** can be defined to keep the CPU busy during "idle time" in the render loop. This prevents the OS from reducing the clock speed of the processor which can cause audio glitches if subsequent render iterations require more resources. This is implemented in such a way that there is no visible overhead for your application, rather more stability and consistency in audio performance.
+
 **USE_JNI** defines whether the engine should be used with JNI (so it can be used from Java). If the engine will be solely used from C++ you can uncomment this definition.
 
 The other configuration values you can edit at runtime, but note that the render thread must be restarted when changing these. These configurations are :
@@ -15,22 +17,23 @@ The other configuration values you can edit at runtime, but note that the render
 ```
 namespace AudioEngineProps
 {
-    const int INPUT_CHANNELS   = 1;
-    const bool CHANNEL_CACHING = false;
-
-    extern int SAMPLE_RATE;
-    extern int BUFFER_SIZE;
-    extern int OUTPUT_CHANNELS;
+    unsigned int SAMPLE_RATE;
+    unsigned int BUFFER_SIZE;
+    unsigned int OUTPUT_CHANNELS;
+    unsigned int INPUT_CHANNELS
+    std::vector<int> CPU_CORES;
 }
 ```
 
-**INPUT_CHANNELS** describe how many input we can use for recording audio, this is likely to be 0 (if you don't require audio recording) or 1 (to use the internal microphone of the Android device) in most applications. This property is unused if _RECORD_DEVICE_INPUT_ is undefined to minimize overhead.
+**INPUT_CHANNELS** describe how many inputs we can use for recording audio, this is likely to be either b0 (if you don't require audio recording) or 1 (to use the internal microphone of the Android device) in most applications. This property is unused if _RECORD_DEVICE_INPUT_ is undefined to minimize overhead.
 
 **OUTPUT_CHANNELS** describe how many output channels the engine will render. This value must be 1 at a minimum (mono output) and can be as high as you desire, but most applications will suffice with 2 channels for stereo output.
 
-**CHANNEL_CACHING** describes whether the output of an *AudioChannel* and its *ProcessingChain* can be cached. This has the benefit that a static channel (i.e. repeatedly playing the same contents through the same processing chain) doesn't need to re-render its contents when looping, but can read from a cache. This frees up CPU resources for rendering other channels but comes at the expense of a higher memory consumption. Note that ProcessingChains that contain non-cacheable effects (for instance: delays or oscillated effects) will use the cached buffer until hitting the first processor that isn't cacheable (after which the processor will process the signal as usual).
+**SAMPLE_RATE** (in Hz) and **BUFFER_SIZE** (in samples) must be defined prior to engine start (see _sequencercontroller.h_'s "prepare"-method) and **cannot** be fixed inside the compiled application as optimal sample rates and buffer size differ per device (either query the [Android AudioManager](http://developer.android.com/reference/android/media/AudioManager.html) from the Java SDK or use the methods in _MWEngine.java_ to fetch these).
 
-**SAMPLE_RATE** (in Hz) and **BUFFER_SIZE** (in samples) must be defined prior to engine start (see _sequencercontroller.h_'s "prepare"-method) and **cannot** be fixed inside the compiled application as optimal sample rates and buffer size differ per device (query the [Android AudioManager](http://developer.android.com/reference/android/media/AudioManager.html) from the Java SDK to fetch these).
+**CPU_CORES** describe a list of exclusive CPU cores that can be used to optimize thread performance (from Android N onwards). Use the _android.os.Process_ class to retrieve these from the Java SDK, or use the _optimizePerformance()_ method in _MWEngine.java_ to automatically set these).
+
+**CHANNEL_CACHING** describes whether the output of an *AudioChannel* and its *ProcessingChain* can be cached. This has the benefit that a static channel (i.e. repeatedly playing the same contents through the same processing chain) doesn't need to re-render its contents when looping, but can read from a cache. This frees up CPU resources for rendering other channels but comes at the expense of a higher memory consumption. Note that ProcessingChains that contain non-cacheable effects (for instance: delays or oscillated effects) will use the cached buffer until hitting the first processor that isn't cacheable (after which the processor will process the signal as usual). _Only use this if you know what you are doing_.
 
 ### Engine initialization (in C++)
 
@@ -76,18 +79,33 @@ If you're intending to use the MWEngine for applications written in Java, the in
 Construct a new instance of MWEngine by referencing the app Context (e.g. main Activity) and passing an implementation of IObserver (see [Monitoring state changes of the engine](https://github.com/igorski/MWEngine/wiki/Monitoring-state-changes-of-the-engine)) :
 
 ```
-MWEngine( Context aContext, MWEngine.IObserver aObserver )
+MWEngine( Context context, MWEngine.IObserver observer )
 ```
 
 This will also invoke the public _initJNI()_-method which prepares communication with the native layer code. If the bridge has been established, the static _ handleBridgeConnected()_-method of the MWEngine-class will be invoked.
 
-Proceed to prepare the engine's audio output (will override the associated values described in _global.h_):
+It is recommended to optimize your application performance by calling:
 
 ```
-void createOutput( int aSampleRate, int aBufferSize, int aAmountOfChannels, Drivers.types driverType )
+static boolean optimizePerformance( Activity activity );
 ```
 
-where _aSampleRate_ is the desired sample rate in Hz, _aBufferSize_ the length (in samples) of a single buffer in the audio engine's ringbuffer queue and _aAmountOfChannels_ specifies the amount of output channels to use (1 = mono, 2 = stereo). Remember : the smaller the buffer size, the lower the latency, but potentially the heavier it gets on the CPU. This method also creates a new instance of the **SequencerController** that can be retrieved via _getSequencerController()_. _driverType_ specifies which driver to use (e.g. _OpenSL_ or _AAudio_), note AAudio is only available from Android 8 onwards.
+Which will automatically take measures to optimize the engine in the runtime environment (such as prevention of screen suspension, activating of sustained performance mode, and retrieving the CPU cores exclusive to the foreground application). Note not all of these are available on all supported platforms (some are available only on Android N and up). _Note: you might choose to perform these actions outside of MWEngine to tailor these to the needs of your application)_.
+
+Proceed to prepare the engine's audio output (will set the runtime properties described in _global.h_):
+
+To ensure the audio callbacks are executed at the sample rate and buffer size appropriate for the device, you can determine these values by calling:
+
+```
+static int getRecommendedSampleRate( Context context );
+static int getRecommendedBufferSize( Context context );
+```
+
+```
+void createOutput( int sampleRate, int bufferSize, int amountOfChannels, Drivers.types driverType )
+```
+
+where _sampleRate_ is the desired sample rate in Hz, _bufferSize_ the length (in samples) of a single buffer in the audio engine's ringbuffer queue and _amountOfChannels_ specifies the amount of output channels to use (1 = mono, 2 = stereo). Remember : the smaller the buffer size, the lower the latency, but potentially the heavier it gets on the CPU. This method also creates a new instance of the **SequencerController** that can be retrieved via _getSequencerController()_. _driverType_ specifies which driver to use (e.g. _OpenSL_ or _AAudio_), note AAudio is only available from Android 8 onwards.
 
 ```
 void start()
