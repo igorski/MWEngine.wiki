@@ -92,14 +92,14 @@ static boolean optimizePerformance( Activity activity );
 
 Which will automatically take measures to optimize the engine in the runtime environment (such as prevention of screen suspension, activating of sustained performance mode, and retrieving the CPU cores exclusive to the foreground application). Note not all of these are available on all supported platforms (some are available only on Android N and up). _Note: you might choose to perform these actions outside of MWEngine to tailor these to the needs of your application)_.
 
-Proceed to prepare the engine's audio output (will set the runtime properties described in _global.h_):
-
 To ensure the audio callbacks are executed at the sample rate and buffer size appropriate for the device, you can determine these values by calling:
 
 ```
 static int getRecommendedSampleRate( Context context );
 static int getRecommendedBufferSize( Context context );
 ```
+
+Now you can proceed to prepare the engine's audio output (will set the runtime properties described in _global.h_):
 
 ```
 void createOutput( int sampleRate, int bufferSize, int amountOfChannels, Drivers.types driverType )
