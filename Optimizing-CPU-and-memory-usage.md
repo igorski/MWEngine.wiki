@@ -12,9 +12,9 @@ Initialize all used objects and variables outside of the engines thread loop, an
 
 Use the **SampleManager** to load your projects samples upfront. Create all known **AudioEvents** upfront.
 
-## advanced engine usage using cacheable audio
+## Advanced engine usage using cacheable audio
 
-Disclaimer: the below is a description of a proposal to not keep resynthesizing static audio, but instead cache it and read from the cache instead. You're basically creating a reusable sample from your generated audio. This frees up CPU during audio rendering, but comes at the expense of requiring more memory.
+Disclaimer: the below is a description of a proposal to not keep resynthesizing static audio, but instead cache it and read from the cache instead. You're basically creating a reusable sample from your generated audio. This frees up CPU during audio rendering, but comes at the expense of requiring more memory. This is useful when you are creating an application using runtime synthesis (e.g. _not sample only_) or are creating effects processors with heavy DSP processing.
 
 ### caching of audio events
 
