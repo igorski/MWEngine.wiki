@@ -1,5 +1,7 @@
 You can think of a ChannelGroup as a bus or group track. One or more **AudioChannel**s can be assigned to this group which implies that the collective output of these channels goes through the ChannelGroup, before it hits the master bus. This is especially useful if you want to apply the same effects processing to a group of channels without having to duplicate the same **ProcessingChain** over and over.
 
+You can register and unregister a ChannelGroup into the engine using _add|removeChannelGroup_ in either _audioengine.cpp_ (when using MWEngine in C++) or using _MWEngine.java_ (when using MWEngine from Java).
+
 ### constructors / destructor
 
 ```
