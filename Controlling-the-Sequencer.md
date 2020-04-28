@@ -7,9 +7,11 @@ _sequencercontroller.h_
 
 When using the engine solely in C++, you can construct a new instance of SequencerController directly : 
 
-    SequencerController::SequencerController()
+```
+SequencerController::SequencerController()
+```
 
-When using the engine through JNI in Java, you cannot construct a SequencerController directly as it is part of the initialization of the _nl.igorski.lib.audio._**MWEngine**-class (see below).
+When using the engine through JNI in Java, you cannot construct a SequencerController directly as it is part of the initialization of the _nl.igorski.mwengine._**MWEngine**-class (see below).
 
 ### public methods
 
@@ -107,16 +109,20 @@ Retrieves the BulkCacher instance which can be used in conjunction with _cacheAu
 
 Can be used to precache all instances of **BaseCacheableAudioEvent** that are present in given _aMeasure_ (number of the measure). This can be used to pre-render AudioEvents that have an expensive render-routine, ensuring that their contents are _ready for playback_ when the Sequencers playback position enters the given measure. Most applications don't require this, especially when working solely with **SampleEvents** or **BaseSynthEvents** that use a **WaveTable**.
 
-## Using SequencerController in Java via nl.igorski.lib.audio.MWEngine
+## Using SequencerController in Java via nl.igorski.mwengine.MWEngine
 
-This is _exactly the same_ as in the steps mentioned above, apart from the little fact mentioned in the [configuration of the engine](https://github.com/igorski/MWEngine/wiki/Configuration-and-initialization)-page, that the _nl.igorski.lib.audio.**MWEngine**_-class acts as a wrapper for the **AudioEngine** and creates its own instance of **SequencerController**.
+This is _exactly the same_ as in the steps mentioned above, apart from the little fact mentioned in the [configuration of the engine](https://github.com/igorski/MWEngine/wiki/Configuration-and-initialization)-page, that the _nl.igorski.mwengine.**MWEngine**_-class acts as a wrapper for the **AudioEngine** and creates its own instance of **SequencerController**.
 
 ### public methods
 
-    void createOutput( int aSampleRate, int aBufferSize )
+```
+void createOutput( int sampleRate, int bufferSize, int outputChannels, Drivers.types audioDriver );
+```
 
-Should be invoked prior to calling _start()_ (which starts the render thread to output audio). Given _aSampleRate_ is the desired sample rate, where _aBufferSize_ is the desired output buffer size. This method will create a new instance of SequencerController.
+Should be invoked prior to calling _start()_ (which starts the render thread to output audio). Given _sampleRate_ is the desired sample rate, where _bufferSize_ is the desired output buffer size. This method will create a new instance of SequencerController, making the engine ready for use
 
-    SequencerController getSequencerController()
+```
+SequencerController getSequencerController()
+```
 
 Returns the **SequencerController**-instance wrapped inside the MWEngine.
