@@ -20,6 +20,7 @@ In this wiki, the API for the MWEngine and related objects is exposed and additi
 * [Controlling volume / preventing output signal clipping](https://github.com/igorski/MWEngine/wiki/Controlling-volume)
 * [Controlling the Sequencer](https://github.com/igorski/MWEngine/wiki/Controlling-the-Sequencer)
 * [Processors / applying effects / DSP](https://github.com/igorski/MWEngine/wiki/Processors)
+* [Making changes to the environment and audio events during playback](https://github.com/igorski/MWEngine/wiki/Making-changes-to-the-environment-and-audio-events-during-playback)
 
 ### Monitoring changes of the engine
 
