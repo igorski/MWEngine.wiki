@@ -36,6 +36,7 @@ How to follow state changes (i.e. updates of tempo, sequence position) either on
 
  * [AudioBuffer](https://github.com/igorski/MWEngine/wiki/AudioBuffer)
  * [AudioChannel](https://github.com/igorski/MWEngine/wiki/AudioChannel)
+ * [ChannelGroup](https://github.com/igorski/MWEngine/wiki/ChannelGroup)
  * [AudioEvent](https://github.com/igorski/MWEngine/wiki/AudioEvent)
     * [SampleEvent](https://github.com/igorski/MWEngine/wiki/SampleEvent)
     * [SynthEvent](https://github.com/igorski/MWEngine/wiki/SynthEvent)
