@@ -25,26 +25,26 @@ Java:
 
     void enqueueSample( SampleEvent sample, int startMeasure, int offset )
     {
-        final int bytesPerBar = AudioRenderer.BYTES_PER_BAR; // will always match current tempo, time sig at right sample rate
+        final int samplesPerBar = sequencerController.getSamplesPerBar(); // will always match current tempo, time sig at right sample rate
   
-        int startOffset = bytesPerBar * startMeasure; // is start of given measure
-        startOffset   += ( bytesPerBar / MEASURE_SUBDIVISIONS ) * offset;
+        int startOffset = samplesPerBar * startMeasure; // is start of given measure
+        startOffset   += ( samplesPerBar / MEASURE_SUBDIVISIONS ) * offset;
 
-        sample.setSampleStart( startOffset );
-        sample.setSampleEnd( sample.getSampleStart() + sample.getSampleLength() );
+        sample.setEventStart( startOffset );
+        sample.setEventEnd( startOffset + sample.getSampleLength() );
     }
 
 C++:
 
     void enqueueSample( SampleEvent* sample, int startMeasure, int offset )
     {
-        int bytesPerBar = AudioEngine::bytes_per_bar; // will always match current tempo, time sig at right sample rate
+        int samplesPerBar = AudioEngine::samples_per_bar; // will always match current tempo, time sig at right sample rate
   
-        int startOffset = bytesPerBar * startMeasure; // is start of given measure
-        startOffset   += ( bytesPerBar / MEASURE_SUBDIVISIONS ) * offset;
+        int startOffset = samplesPerBar * startMeasure; // is start of given measure
+        startOffset   += ( samplesPerBar / MEASURE_SUBDIVISIONS ) * offset;
 
-        sample->setSampleStart( startOffset );
-        sample->setSampleEnd( sample->getSampleStart() + sample->getSampleLength() );
+        sample->setEventStart( startOffset );
+        sample->setEventEnd( startOffset + sample->getSampleLength() );
     }
 
 
