@@ -1,6 +1,6 @@
 This page looks into a practical example in sequencing sample based content using nothing but the MWEngine's core library. You can easily extend the core classes for creating your custom glitchy triggers, or to create an element of randomness (i.e. randomly choosing between different sample types to avoid a static sounding retrigger, for instance: different snares).
 
-Recommended reading concerning MWEngine classes : [SampleEvent](https://github.com/igorski/MWEngine/wiki/AudioEvents)
+Recommended reading concerning MWEngine classes : [SampleEvent](https://github.com/igorski/MWEngine/wiki/SampleEvent)
 
 ### SampleManager
 
