@@ -62,8 +62,8 @@ To get something more musical going, let's enhance this example by timing the ev
 
 By default the engine sets the Sequencer tempo to 120 bpm and the default amount of measures/bars is set at 1. If your devices' preferred sample rate is at 44100 Hz, this would mean a single buffer is 88200 samples long (a single measure at 120 bpm lasts 2 seconds). Let's create a terribly interesting "rhythm" by having the snare play on the second beat of the bar (instead of simultaneously with the kick) on the first. Simply set the Event position like this:
 
-    snareEvent->setSampleStart( 22050 );
-    snareEvent->setSampleEnd( snareEvent->getSampleStart() + snareEvent->getSampleLength() );
+    snareEvent->setEventStart( 22050 );
+    snareEvent->setEventEnd( snareEvent->getEventStart() + snareEvent->getSampleLength() );
 
 22050 samples is the offset of the second beat in 120 bpm bar at 44.1 kHz. We update the sample end position (after which the sample is "cut off" and won't continue playing) by adding the sampleLength to the new sampleStart offset. That's it.
 
