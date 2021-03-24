@@ -8,7 +8,7 @@ The example assumes your application will be built in Java using the JNI wrapper
 
 ### Setting up a SynthInstrument
 
-We'll create a single SynthInstrument to play back all keyboard note events:
+We'll create a single SynthInstrument to play back all keyboard notes:
 
 ```
 SynthInstrument instrument = new SynthInstrument();
@@ -19,7 +19,7 @@ ADSR synthEnvelopes = instrument.getAdsr();
 synthEnvelopes.setReleaseTime( 0.25f );
 ```
 
-Now we have a basic synthesizer capable using a single oscillator to generate waveforms using pulse width modulation and with a subtle release envelope.
+Now we have a basic single oscillator synthesizer generating pulse width modulated waveforms while applying a subtle release envelope.
 
 ### Setting up the SynthEvents
 
@@ -43,7 +43,7 @@ Now you can map the key by index to the event by its index (e.g. "D" key is the 
 
 #### Approach #2 : creating a pool restricted to the maximum amount of simultaneous notes
 
-Let's say you want to restrict the polyphony to a max of four simultaneous voices, you can do so:
+Let's say you want to restrict the polyphony to a max of four simultaneous voices, you can achieve this like so:
 
 ```
 Vector<SynthEvent> notes = new Vector<SynthEvent>();
@@ -53,7 +53,7 @@ for ( i = 0; i < MAX_VOICES; ++i ) {
 }
 ```
 
-Now you can create a getter method that retrieves a SynthEvent which will return null when the amount of currently playing notes equals MAX_VOICES. You may notice that all the SynthEvents notes are set to A at 440 Hz. When retrieving the note, you can adjust the frequency to the one corresponding to the key using ```synthEvent.setFrequency( valueInHz )``` (inside the _noteOn_ handler).
+Now you can create a getter method that retrieves a SynthEvent which will return null when the amount of currently playing notes equals MAX_VOICES. You may notice that all the SynthEvents frequencies are set to A at 440 Hz as a default. This is because in this approach events are not unique to a specific key but assigned when available. As such, when retrieving the note for playback, you can adjust the frequency to the one corresponding to the key using ```synthEvent.setFrequency( valueInHz )``` (inside your _noteOn_ handler).
 
 ### Triggering event playback on noteOn/noteOff
 
@@ -100,7 +100,7 @@ There you go, a basic keyboard.
 Maybe it would be nice to get a little more fancy. What if your index finger is playing the first C note but you drag it up to F# ? It would be nice to have a glissando / pitch slide. To do this we must apply a little more logic when handling the noteOn/noteOff events:
 
 ```
-HashMap<Integer, MyObject> fingerMap = new HashMap<Integer, SynthEvent>();
+HashMap<Integer, SynthEvent> fingerMap = new HashMap<Integer, SynthEvent>();
 
 private boolean noteOn( MotionEvent event ) {
     // grab a reference to which finger triggered the event
