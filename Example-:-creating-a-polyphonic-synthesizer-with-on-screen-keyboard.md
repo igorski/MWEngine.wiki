@@ -1,6 +1,6 @@
 ### What we're making
 
-In this example we'll be looking at controlling a synthesizer via an on-screen keyboard using touch events. The synthesizer is _polyphonic_, meaning that multiple notes can sound at the same time. Each key corresponds to a unique note and we'll assume a 13 key keyboard (spanning a full octave from C to C).
+In this example we'll be looking at controlling a synthesizer via an on-screen keyboard using touch events. The synthesizer is _polyphonic_, meaning that multiple notes can sound at the same time. Each key corresponds to a unique note and we'll assume a 13 key keyboard (spanning a full octave from C3 to C4).
 
 We will not go into the details of how the UI is rendered as that can be down to your preference / framework of choice. We'll merely delve into the concepts of mapping touch events to MWEngine events. A down press on a key we will refer to as "_noteOn_" and a release of the key we will refer to as "_noteOff_". The lifetime of a note is thus restricted to the time that a key is held down (excluding the release phase of the synths ADSR properties).
 
