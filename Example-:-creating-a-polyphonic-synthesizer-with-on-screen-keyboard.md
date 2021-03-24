@@ -25,7 +25,7 @@ now we have an instrument that plays back waves with modulated pulse width and w
 
 We can consider an approach where we create SynthEvents on noteOn and dispose off them on noteOff but with only 13 keys there is no real need to continuously allocate events when we can just pool them up front and trigger their playback state on noteOn/noteOff accordingly.
 
-#### Example 1 : creating a pool of 13 notes
+#### Approach #1 : creating a pool of 13 notes
 
 ```
 Vector<SynthEvent> notes = new Vector<SynthEvent>();
@@ -39,7 +39,7 @@ for ( i = 0; i < 13; ++i ) {
 
 Now you can map the key by index to the event by its index (e.g. "D" key is third key so it maps to the event at index 2).
 
-#### Example 2 : creating a pool restricted to the max amount of simultaneous notes
+#### Approach #2 : creating a pool restricted to the max amount of simultaneous notes
 
 Let's say you want to restrict the polyphony to a max of four simultaneous voices, you can do so:
 
@@ -52,3 +52,81 @@ for ( i = 0; i < MAX_VOICES; ++i ) {
 ```
 
 Now you can create a getter method that retrieves a SynthEvent which will return null when the amount of currently playing notes equals MAX_VOICES. You may notice that all the SynthEvents notes are set to A at 440 Hz. When retrieving the note you can adjust the frequency to the one corresponding to the key using ```synthEvent.setFrequency( valueInHz )```
+
+### Triggering event playback on noteOn/noteOff
+
+Regardless of the approach you took when setting up the SynthEvents, we'll assume you can get an available SynthEvent using a getter _getEventForKeyIndex( int index )_ that returns an appropriate event to synthesize the note represented by the key at given _index_.
+
+Your noteOn handler would look like this :
+
+```
+private boolean noteOn( MotionEvent event ) {
+    // custom to your view, get the key index corresponding to the event / touch coordinate
+    int index = getKeyIndexByEvent( event );
+    // get the synth event
+    SynthEvent event = getEventForKeyIndex( index );
+    if ( event != null ) {
+        event.play(); // let's heard some sweet sound
+        return true;  // note playback has started
+    }
+    return false; // no note (left) to play
+}
+```
+
+Your noteOff handler:
+
+```
+private boolean noteOff( MotionEvent event ) {
+    // custom to your view, get the key index corresponding to the event / touch coordinate
+    int index = getKeyIndexByEvent( event );
+    // get the synth event
+    SynthEvent event = getEventForKeyIndex( index );
+    if ( event != null ) {
+        event.stop(); // trigger note end (initializes release phase)
+    }
+    return true; // at this point we know there is no note playing for this event
+}
+```
+
+There you go, a basic keyboard.
+
+### Using legato / pitch sliders
+
+Maybe it would be nice to get a little more fancy. What if your index finger is playing the first C note but you drag it up to F# ? It would be nice to have a glissando / pitch slide. To do this we must apply a little more logic when handling the noteOn/noteOff events:
+
+```
+HashMap<Integer, MyObject> fingerMap = new HashMap<Integer, SynthEvent>();
+
+private boolean noteOn( MotionEvent event ) {
+    // grab a reference to which finger triggered the event
+    int pointerId = event.getActionIndex();
+    // get event that is currently playing back for the pointerId
+    SynthEvent event = fingerMap.get( pointerId );
+    if ( event ) {
+         // there is already an event playing for this note
+         // when you determine that the event should be playing a new pitch you can do either:
+         // 1. piano like approach (kill current note for key and play new note for next key)
+         event.stop(); // stop playback of original event
+         event = null; // will retrieve next key event in clause below
+         // 2. legato approach (change pitch of currently playing note)
+         event.setFrequency( frequencyOfNewNoteInHz );
+    }
+    if ( event == null ) {
+        ...retrieval of SynthEvent and playback start as described in original noteOn example
+        // map the SynthEvent to the pointerId
+        fingerMap.put( pointerId, synthEvent );
+    };
+    return event != null;
+}
+
+private boolean noteOff( MotionEvent event ) {
+    // grab a reference to which finger triggered the event
+    int pointerId = event.getActionIndex();
+    // get event that is currently playing back for the pointerId
+    SynthEvent event = fingerMap.get( pointerId );
+    if ( event != null ) {
+        event.stop(); // halt playback
+        fingerMap.remove( pointerId ); // remove from map
+    }
+}
+```
