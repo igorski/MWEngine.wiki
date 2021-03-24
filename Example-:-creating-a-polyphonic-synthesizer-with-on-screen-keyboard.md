@@ -53,7 +53,7 @@ for ( i = 0; i < MAX_VOICES; ++i ) {
 }
 ```
 
-Now you can create a getter method that retrieves a SynthEvent which will return null when the amount of currently playing notes equals MAX_VOICES. You may notice that all the SynthEvents notes are set to A at 440 Hz. When retrieving the note you can adjust the frequency to the one corresponding to the key using ```synthEvent.setFrequency( valueInHz )```
+Now you can create a getter method that retrieves a SynthEvent which will return null when the amount of currently playing notes equals MAX_VOICES. You may notice that all the SynthEvents notes are set to A at 440 Hz. When retrieving the note, you can adjust the frequency to the one corresponding to the key using ```synthEvent.setFrequency( valueInHz )``` (inside the _noteOn_ handler).
 
 ### Triggering event playback on noteOn/noteOff
 
