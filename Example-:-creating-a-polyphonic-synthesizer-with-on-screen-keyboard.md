@@ -95,7 +95,7 @@ private boolean noteOff( MotionEvent event ) {
 
 There you go, a basic keyboard.
 
-### Using legato / pitch sliders
+### Using legato / pitch sliders (or mapping notes to touch pointers)
 
 Maybe it would be nice to get a little more fancy. What if your index finger is playing the first C note but you drag it up to F# ? It would be nice to have a glissando / pitch slide. To do this we must apply a little more logic when handling the noteOn/noteOff events:
 
