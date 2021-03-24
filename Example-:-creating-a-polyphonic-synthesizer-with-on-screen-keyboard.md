@@ -57,14 +57,17 @@ Now you can create a getter method that retrieves a SynthEvent which will return
 
 ### Triggering event playback on noteOn/noteOff
 
-Regardless of the approach you took when setting up the SynthEvents, we'll assume you can get an available SynthEvent using a getter _getSynthEventForKeyIndex( int index )_ that returns an appropriate event to synthesize the note represented by the key at given _index_.
+Regardless of the approach you took when setting up the SynthEvents, we'll assume the following methods are provided:
 
-Your noteOn handler would look like this :
+* getter _getSynthEventForKeyIndex( int index )_ that returns an appropriate SynthEvent to synthesize the note represented by the key at given _index_
+* _getKeyIndexByInteractionEvent( MotionEvent event )_ that retrieves the index of the keyboard key corresponding to the (Motion)Event (maybe you have a unique event per key, or maybe you use a single event for a single Object and relate the events touch coordinates to the key, etc.)
+
+Your noteOn handler would then look like this :
 
 ```
 private boolean noteOn( MotionEvent event ) {
-    // custom to your view, get the key index corresponding to the event / touch coordinate
-    int index = getKeyIndexByMotionEvent( event );
+    // custom to your view, get the key index corresponding to the event
+    int index = getKeyIndexByInteractionEvent( event );
     // get the synth event
     SynthEvent event = getSynthEventForKeyIndex( index );
     if ( event != null ) {
@@ -75,12 +78,12 @@ private boolean noteOn( MotionEvent event ) {
 }
 ```
 
-Your noteOff handler:
+And your noteOff handler:
 
 ```
 private boolean noteOff( MotionEvent event ) {
-    // custom to your view, get the key index corresponding to the event / touch coordinate
-    int index = getKeyIndexByMotionEvent( event );
+    // custom to your view, get the key index corresponding to the event
+    int index = getKeyIndexByInteractionEvent( event );
     // get the synth event
     SynthEvent event = getSynthEventForKeyIndex( index );
     if ( event != null ) {
