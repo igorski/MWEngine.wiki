@@ -60,7 +60,7 @@ Now you can create a getter method that retrieves a SynthEvent which will return
 Regardless of the approach you took when setting up the SynthEvents, we'll assume the following methods are provided:
 
 * getter _getSynthEventForKeyIndex( int index )_ that returns an appropriate SynthEvent to synthesize the note represented by the key at given _index_
-* _getKeyIndexByInteractionEvent( MotionEvent event )_ that retrieves the index of the keyboard key corresponding to the (Motion)Event (maybe you have a unique event per key, or maybe you use a single event for a single Object and relate the events touch coordinates to the key, etc.)
+* _getKeyIndexByInteractionEvent( MotionEvent event )_ that retrieves the index of the keyboard key corresponding to the (Motion)Event (maybe you have a unique event per key, or maybe you use a single event for the entire keyboard object and relate the events touch coordinates to the key, etc.)
 
 Your noteOn handler would then look like this :
 
