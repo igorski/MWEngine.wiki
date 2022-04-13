@@ -12,7 +12,7 @@ In this wiki, the API for the MWEngine and related objects is exposed and additi
 
 * [Configuration and initialization](https://github.com/igorski/MWEngine/wiki/Configuration-and-initialization)
 * [Configuring for two-way JNI communication](https://github.com/igorski/MWEngine/wiki/Configuring-for-two-way-JNI-communication)
-* [Troubleshooting MWEngine](https://github.com/igorski/MWEngine/wiki/Troubleshooting-MWEngine)
+* [Troubleshooting MWEngine / missing .core classes](https://github.com/igorski/MWEngine/wiki/Troubleshooting-MWEngine)
 
 ### API overview:
 
