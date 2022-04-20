@@ -2,7 +2,9 @@
 
 In order to record audio from the device input (either attached sound module or the internal microphone), you first need to compile the engine to be able to record audio by making sure the following definition inside _global.h_ is uncommented:
 
-    #define RECORD_DEVICE_INPUT
+```
+#define RECORD_DEVICE_INPUT
+```
 
 Also be aware of the [required permissions](https://github.com/igorski/MWEngine/wiki/Configuration-and-initialization) that need to be defined within the applications manifest.
 
@@ -10,7 +12,9 @@ Also be aware of the [required permissions](https://github.com/igorski/MWEngine/
 
 In case you also wish to write the incoming audio onto the device storage, make sure to uncomment the following line as well:
 
-    #define RECORD_TO_DISK
+```
+#define RECORD_TO_DISK
+```
 
 Once more taking heed of the required permission necessary to access the file system.
 
@@ -28,11 +32,15 @@ To record the incoming audio simply toggle the boolean value to monitor the inpu
 
 ### In C++
 
-    AudioEngine::recordDeviceInput = boolean
+```c++
+AudioEngine::recordDeviceInput = boolean;
+```
 
 ### In Java using the MWEngine class
 
-    recordInput( boolean )
+```java
+MWEngine.recordInput( boolean );
+```
 
 ## Recording incoming audio onto device storage
 
@@ -42,12 +50,17 @@ Also consult the page on [Recording and bouncing engine output](https://github.c
 
 ### Recording incoming audio in C++ using SequencerController
 
-    void setRecordingFromDeviceState( bool record, int maxBuffers, char* outputFileName )
+```c++
+void setRecordingFromDeviceState( bool record, int maxBuffers, char* outputFileName );
+```
 
 Given boolean _record_ toggles the recording state, integer _maxBuffers_ describes the maximum amount of buffers that each recorded snippet should hold. String _outputFileName_ describes the desired filename of the .wav-file that will be recorded (NOTE : its directory must be created prior to invoking this method).
 
 ### Recording incoming audio in Java using the MWEngine class
 
-    setRecordFromDeviceInputState( boolean value, String outputFileName, int maxDurationInMilliSeconds )
+```java
+MWEngine.startInputRecording( String outputFileName );
+MWEngine.stopInputRecording();
+```
 
-Same as above.
+As with the C++ version, the directory for given _outputFileName_ should exist prior to invoking this method.
