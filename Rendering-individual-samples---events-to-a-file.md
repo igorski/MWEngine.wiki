@@ -33,7 +33,7 @@ Similar to the `renderEvent` method, you can easily render a sample file using a
 In C++:
 
 ```c++
-bool AudioRenderer::renderFile( std::string inputFileName, std::string outputFile, BaseAudioEvent* audioEvent, ProcessingChain* chain );
+bool AudioRenderer::renderFile( std::string inputFileName, std::string outputFile, ProcessingChain* chain );
 ```
 
 or in Java:
