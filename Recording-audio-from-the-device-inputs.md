@@ -24,7 +24,7 @@ A dedicated **AudioChannel** is available to process the incoming audio. It is a
 
 The benefit of having an AudioChannel for the input is that this allows you to use all the properties associated with an AudioChannel, such as volume, pan and its **ProcessingChain** on your incoming audio stream. This means you can apply effects in real time while recording.
 
-Also be aware of the benefit of muting the input channel by setting its volume to 0. When the audio is recorded from the device's microphone and no headphones are plugged in, this is an open invitation for getting a feedback loop. By setting a positive value for the input channels volume, you allow live monitoring of the input as it is being recorded.
+Also be aware of the benefit of muting the input channel (or lowering its volume). When the audio is recorded from the device's microphone and no headphones are plugged in, this is an open invitation for getting a feedback loop. By having a positive value for the input channels volume, you allow live monitoring of the input as it is being recorded.
 
 ## Recording incoming audio
 
