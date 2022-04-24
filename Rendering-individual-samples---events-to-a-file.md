@@ -11,15 +11,31 @@ The AudioRenderer class is located in the utilities namespace and has the same s
 You can easily render an AudioEvent to a WAV file using the `renderEvent` method:
 
 ```c++
-int AudioRenderer::renderEvent( std::string outputFile, BaseAudioEvent* audioEvent, ProcessingChain* chain );
+bool AudioRenderer::renderEvent( std::string outputFile, BaseAudioEvent* audioEvent, ProcessingChain* chain );
 ```
 
 or in Java:
 
 ```java
-int AudioRenderer.renderEvent( String outputFile, BaseAudioEvent audioEvent, @Nullable ProcessingChain chain );
+boolean AudioRenderer.renderEvent( String outputFile, BaseAudioEvent audioEvent, @Nullable ProcessingChain chain );
 ```
 
 `outputFile` is a String describing the path and filename of the file to generate (note that paths will not be automatically created and need to be created upfront). `audioEvent` is an instance of a BaseAudioEvent to render. `chain` is an optional ProcessingChain (you can pass nullptr/null accordingly).
 
 When a ProcessingChain is provided, all active processors in the chain are applied onto the audio event being rendered.
+
+### Rendering an external sample file
+
+Similar to the `renderEvent` method, you can easily render a sample file using a ProcessingChain and save the output as a WAV file. For this there is the `renderFile` method:
+
+```c++
+bool AudioRenderer::renderFile( std::string inputFileName, std::string outputFile, BaseAudioEvent* audioEvent, ProcessingChain* chain );
+```
+
+or in Java:
+
+```java
+boolean AudioRenderer.renderEvent( String inputFileName, String outputFile, ProcessingChain chain );
+```
+
+`inputFileName` is a String path to the input WAV file. `outputFile` is a String describing the path and filename of the file to generate (note that paths will not be automatically created and need to be created upfront). `chain` is a ProcessingChain instance (cannot be null as otherwise this function is useless). All active processors in the chain are applied onto the audio event being rendered.
