@@ -35,7 +35,7 @@ bool AudioRenderer::renderFile( std::string inputFileName, std::string outputFil
 or in Java:
 
 ```java
-boolean AudioRenderer.renderEvent( String inputFileName, String outputFile, ProcessingChain chain );
+boolean AudioRenderer.renderFile( String inputFileName, String outputFile, ProcessingChain chain );
 ```
 
 `inputFileName` is a String path to the input WAV file. `outputFile` is a String describing the path and filename of the file to generate (note that paths will not be automatically created and need to be created upfront). `chain` is a ProcessingChain instance (cannot be null as otherwise this function is useless). All active processors in the chain are applied onto the audio event being rendered.
