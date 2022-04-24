@@ -10,6 +10,8 @@ The AudioRenderer class is located in the utilities namespace and has the same s
 
 You can easily render an AudioEvent to a WAV file using the `renderEvent` method:
 
+In C++:
+
 ```c++
 bool AudioRenderer::renderEvent( std::string outputFile, BaseAudioEvent* audioEvent, ProcessingChain* chain );
 ```
@@ -27,6 +29,8 @@ When a ProcessingChain is provided, all active processors in the chain are appli
 ### Rendering an external sample file
 
 Similar to the `renderEvent` method, you can easily render a sample file using a ProcessingChain and save the output as a WAV file. For this there is the `renderFile` method:
+
+In C++:
 
 ```c++
 bool AudioRenderer::renderFile( std::string inputFileName, std::string outputFile, BaseAudioEvent* audioEvent, ProcessingChain* chain );
