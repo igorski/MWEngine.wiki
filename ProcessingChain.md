@@ -1,4 +1,6 @@
-A ProcessingChain can be interpreted as a list of effects processors, belonging to an **AudioChannel**. The effects are applied in series to the AudioChannels buffer, and will only affect the buffer of that AudioChannel (making it possible two have an AudioChannel that contains unprocessed audio, while another AudioChannel has).
+A ProcessingChain can be interpreted as a list of effects processors, belonging to an **AudioChannel**. The effects are applied in series to the AudioChannels output buffer.
+
+If multiple AudioChannels should have similarly configured effects, it is possible to reuse the same **BaseProcessor** instances across separate ProcessingChains to reduce memory usage / programming complexity.
 
 ### constructor / destructor
 
