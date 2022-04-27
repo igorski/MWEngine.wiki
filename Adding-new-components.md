@@ -6,7 +6,7 @@ So how do you go about adding new components to the library ?
 
 ## Updating make file
 
-When adding new C(++) classes that should be part of the compiled library, be sure to add them to the makefile in `./CMakeLists.txt`, which is something you'd probably knew anyways, but if you wish to use the engine within a Java application be sure to remember:
+When adding new C(++) classes that should be part of the compiled library, be sure to add them to the makefile in `CMakeLists.txt`, which is something you'd probably knew anyways, but if you wish to use the engine within a Java application be sure to remember:
 
 ## ...updating the SWIG interface file
 
