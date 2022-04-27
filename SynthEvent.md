@@ -35,19 +35,11 @@ Set the frequency (in Hz) of the note the SynthEvent instance should render to _
 
 Returns a pointer to the ADSR instance that will apply the envelopes onto the events contents.
 
-    invalidateProperties( int aPosition, float aLength, SynthInstrument *aInstrument )
+```
+void invalidateProperties()
+```
 
-Requests an update of the SynthEvent instances properties. _aPosition_ and _aLength_ will override the values given during construction, while _aInstrument_ describes the **SynthInstrument** the event belongs to. If _aInstrument_ is a different pointer than the one supplied during construction, the SynthEvent will remove itself from the previous instruments sequence, and attach itself to the new instruments sequence (this allows you to exchange sequenced patterns between different instruments).
-
-If the SynthEvent was busy rendering its contents, _update will be set to true to request a delayed invocation of protected method _updateProperties_() when it is safe to do so (e.g. when no operations requiring the events _buffer are running). If the SynthEvent was idle _updateProperties_() is invoked immediately.
-
-Note that if caching was enabled and the event is caching, a _cancel will be requested to abort the current rendering operation requested by the cache.
-
-    calculateBuffers()
-
-This method calculates the (new) position and duration of the SynthEvent instance from its length and position, as well as allocate the events _buffer at the size necessary to render the events contents.
-
-If caching was enabled and auto cache is true, this method will automatically invoke _cache_() (in turn invoking a _render_()-request).
+Re-initializes properties of the event related to its synthesis mode (for instance to generate ring buffers for Karplus Strong synthesized events). This method is deferred to be invoked after a render to ensure memory can be freed outside of a read cycle.
 
 **override**
 
