@@ -51,15 +51,15 @@ Also consult the page on [Recording and bouncing engine output](https://github.c
 ### Recording incoming audio in C++ using SequencerController
 
 ```c++
-void setRecordingFromDeviceState( bool record, int maxBuffers, char* outputFileName );
+void setRecordingFromDeviceState( bool record, int maxBuffers, char* outputFileName, bool skipProcessing );
 ```
 
-Given boolean _record_ toggles the recording state, integer _maxBuffers_ describes the maximum amount of buffers that each recorded snippet should hold. String _outputFileName_ describes the desired filename of the .wav-file that will be recorded (NOTE : its directory must be created prior to invoking this method).
+Given boolean _record_ toggles the recording state, integer _maxBuffers_ describes the maximum amount of buffers that each recorded snippet should hold. String _outputFileName_ describes the desired filename of the .wav-file that will be recorded (NOTE : its directory must be created prior to invoking this method). When the input channels ProcessingChain contains effects, boolean _skipProcessing_ can be used to determine whether to omit the processing prior to writing the input to the file (thus recording the dry "pre-mix" buffer). When set to false, the input plus applied effects ("post-mix") are written to a file.
 
 ### Recording incoming audio in Java using the MWEngine class
 
 ```java
-MWEngine.startInputRecording( String outputFileName );
+MWEngine.startInputRecording( String outputFileName, boolean skipProcessing );
 MWEngine.stopInputRecording();
 ```
 
