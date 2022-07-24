@@ -10,7 +10,7 @@ When the snippets buffer is full, a message is broadcast to the Observers, indic
 
 Once recording completes, all snippets (created in chronological order) will be concatenated into a single .WAV file, creating a seamless recording. The temporary files will be deleted during this process.
 
-We differentiate between _recording_ audio (occurs "live" while the engine is running) and _bouncing_ audio (an "offline" process that can be executed without the engine running). This page will document on how to achieve this either from C++ (using _sequencercontroller.h_) or from Java (using _nl.igorski.audio.lib.MWEngine_).
+We differentiate between _recording_ audio (occurs "live" while the engine is running) and _bouncing_ audio (an "offline" process that can be executed without the engine running). This page will document on how to achieve this either from C++ (using _audioengine.h_) or from Java (using _nl.igorski.audio.lib.MWEngine_).
 
 ## Configuring the engine to write audio to the device storage:
 
