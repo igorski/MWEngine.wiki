@@ -62,26 +62,26 @@ _Technically you can achieve this by recording the engine output together with a
 
 ### Understanding roundtrip latency
 
-Roundtrip latency is basically the time it takes between recording a sound and hearing the sound being played back. On most Android devices this is nowadays pretty good with low latency recording paths available. However, the Android ecosystem is quite fragmented and certain device will struggle with providing a low latency audio path. In this case, you will hear a mismatch between the timing of the input channel and the sequenced audio. For instance, consider a karaoke application where a user must sing along to a beat. Where the user times their singing with the beat, the roundtrip latency would lead to the device only "hearing" the vocal much later (sometimes as large as 400 milliseconds).
+Roundtrip latency is basically the time it takes between recording a sound and hearing the sound being played back. On most Android devices this is nowadays pretty good with low latency recording paths being available. However, as the Android ecosystem is quite fragmented, certain devices will struggle with providing a low latency audio path. In this case, you will hear a mismatch between the timing of the input channel and the sequenced audio. For instance, consider a karaoke application where a user must sing along to a beat. When the user is timing their singing with the beat, the roundtrip latency would lead to the device only "hearing" the vocal much later (sometimes as large as 400 milliseconds, which _makes the performance out of time with the music_).
 
 ### Addressing roundtrip latency
 
-To address roundtrip latency, MWEngine must align the recorded input signal with the recorded sequenced audio (basically pulling the recording forward by the latency size).
+To address roundtrip latency, MWEngine must align the recorded input signal with the recorded sequenced audio (basically "pulling" the recording forward by the latency size).
 
-As mentioned, latency is device specific so should be calculated for each unique device (there is no "magic" constant number we can use, sadly). The easiest (and most accurate) way to do this is by using a [loopback adapter](https://source.android.com/docs/core/audio/latency/loopback). However, this is a physical hardware device you can't expect each user of your application to have in their possession.
+As mentioned, latency is device specific so should be calculated for each unique device (there is sadly no "magic" constant number we can use). The easiest (and most accurate) way to do this is by using a [loopback adapter](https://source.android.com/docs/core/audio/latency/loopback). However, note that this is a physical hardware device you can't expect each user of your applications users to have in their possession.
 
 To overcome this, you can add a (one-time) setup phase to your application:
 
-The user needs to sing along to a very short clip (maybe a four bar loop of a constant drum pulse where they say a short word to align with the timing of the pulse) and match their recorded input with the sequenced drum. The setup for that recording being:
+The user needs to sing along to a very short clip (maybe a four bar loop of a constant drum pulse where they say a short word to align with the timing of the pulse) and afterwards match their recorded input with the sequenced drum. The setup for that recording being:
 
-* Present start button, upon click the sequencer starts playback while at the same `startInputRecording` is invoked (so we are only recording the device input, _not_ full duplex with the output)
-* Track the progress for four bars using the Notifier mechanism also seen in the example Activity (once four bars have elapsed, you will be stopping both the sequencer and invoking `stopInputRecording` to stop recording and save it to storage)
+* Present user with "start" button, upon click the sequencer starts playback while at the same `startInputRecording` is invoked (so we are only recording the device input, _not_ the sequenced output of the drum)
+* Track the progress for four bars using the Notifier mechanism (also seen in the example Activity). Once four bars have elapsed, you will be stopping both the sequencer and invoking `stopInputRecording` to stop recording and save it to storage)
 * Load the written input recording from storage, and load it into the **SampleManager**
-* Present user with UI where you have a "play" button which at the same time starts the sequencer from the beginning, but also plays a **SampleEvent** (where the sample is the input recording) at 0 samples offset
-* The UI also contains a slider where the user can adjust the offset of the input recording (you want the sliders value to generate a number in milliseconds)
-* This value in milliseconds you convert to an amount in samples (using **BufferUtility** for the conversion) and set it as the `startOffset` for the SampleEvent playing back the recording (note that when its supplied as startOffset you must pass the number as a negative value as we are pulling its playback "forward" (e.g. it starts at an earlier point in time).
-* When the user is satisfied with the alignment they click a save button and the value in milliseconds is stored on their device storage (which you can provide to the `startFullDuplexRecording`-method when recording begins for a performance).
-* This setup screen is not shown again (unless user decides to reconfigure it through a settings menu or something)
+* Present user with UI where you have a "play" button which at the same time starts the sequencer from the beginning, but also plays a **SampleEvent** (where the sample is the input recording) at 0 samples offset. So basically the drum is playing again, but the recorded vocal is now playing alongside it.
+* The UI should also contain a slider where the user can adjust the offset of the input recording (you want the sliders value to generate a number in milliseconds)
+* This value in milliseconds must be converted to an amount in samples (you can use **BufferUtility::millisecondsToBuffer** for the conversion) and set it as the `eventStart` for the SampleEvent playing back the recording (note that when its supplied as a start offset you must pass the number as a _negative value_ as we are pulling its playback "forward" (e.g. it starts at an earlier point in time).
+* When the user is satisfied with the alignment, they click a "save" button and the value in milliseconds should be stored on their device storage (which you can subsequently read and provide to the `startFullDuplexRecording`-method when recording begins for a performance).
+* This setup screen is not shown again (unless user decides to reconfigure it through a settings menu)
 
 So this becomes a one time setup where all subsequent sessions for the user require no further setup (as the latency will not change for their device). This avoids making this a repetitive task upon each performance (also it will be more honest as people tend to overestimate their timing skills and will have differences in accuracy between performances).
 
