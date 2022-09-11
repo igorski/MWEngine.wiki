@@ -14,7 +14,7 @@ The main MWEngine configuration is described in _global.h_ first up there are a 
 
 The other configuration values you can edit at runtime, but note that the render thread must be restarted when changing these. These configurations are :
 
-```
+```c++
 namespace AudioEngineProps
 {
     unsigned int SAMPLE_RATE;
@@ -41,7 +41,7 @@ The audio engine runs as a daemon, in that it is _continuously processing audio 
 
 Note that when using a dynamic configuration for the buffer size and sample rate (thus overriding the values inside **AudioEngineProps** defined in _global.h_) you must first setup the engine like so:
 
-```
+```c++
 void AudioEngine::setup( int bufferSize, int sampleRate, int amountOfChannels );
 ```
 
@@ -49,7 +49,7 @@ Where all arguments will override the corresponding values inside _global.h_, yo
 
 The engine is started using the **AudioEngine** namespace (_audioengine.h_) and has the following public methods:
 
-```
+```c++
 void AudioEngine::start();
 void AudioEngine::start( Drivers::types driver )
 ```
@@ -58,13 +58,13 @@ Which should be invoked from inside a thread as it starts the render cycle. The 
 
 You can specify the driver to use for output (e.g. _OpenSL_ or _AAudio_), though you must be sure that AAudio is available (requires Android 8 and up). When no driver is specified this will default to using OpenSL for widest support.
 
-```
+```c++
 void AudioEngine::stop();
 ```
 
 Stops the render thread. This will immediately halt all audio processing and output. Note that if you merely wish to _pause_ your **Sequencer**, use the **SequencerController**, this will result in audio tails (such as echoes) to continue to play for their intended lifetime while new events will not be queued. You should only want to stop the thread when _suspending the application_, _closing the application_ or _changing environment setup_ (e.g. loading a "song" implying removal of instruments, processors and events to make room for new ones).
 
-```
+```c++
 void AudioEngine::reset();
 ```
 
@@ -78,7 +78,7 @@ If you're intending to use the MWEngine for applications written in Java, the in
 
 Construct a new instance of MWEngine by referencing the app Context (e.g. main Activity) and passing an implementation of IObserver (see [Monitoring state changes of the engine](https://github.com/igorski/MWEngine/wiki/Monitoring-state-changes-of-the-engine)) :
 
-```
+```java
 MWEngine( Context context, MWEngine.IObserver observer )
 ```
 
@@ -86,7 +86,7 @@ This will also invoke the public _initJNI()_-method which prepares communication
 
 It is recommended to optimize your application performance by calling:
 
-```
+```java
 static boolean optimizePerformance( Activity activity );
 ```
 
@@ -94,32 +94,32 @@ Which will automatically take measures to optimize the engine in the runtime env
 
 To ensure the audio callbacks are executed at the sample rate and buffer size appropriate for the device, you can determine these values by calling:
 
-```
+```java
 static int getRecommendedSampleRate( Context context );
 static int getRecommendedBufferSize( Context context );
 ```
 
 Now you can proceed to prepare the engine's audio output (will set the runtime properties described in _global.h_):
 
-```
+```java
 void createOutput( int sampleRate, int bufferSize, int amountOfChannels, Drivers.types driverType )
 ```
 
 where _sampleRate_ is the desired sample rate in Hz, _bufferSize_ the length (in samples) of a single buffer in the audio engine's ringbuffer queue and _amountOfChannels_ specifies the amount of output channels to use (1 = mono, 2 = stereo). Remember : the smaller the buffer size, the lower the latency, but potentially the heavier it gets on the CPU. This method also creates a new instance of the **SequencerController** that can be retrieved via _getSequencerController()_. _driverType_ specifies which driver to use (e.g. _OpenSL_ or _AAudio_), note AAudio is only available from Android 8 onwards.
 
-```
+```java
 void start()
 ```
 
 Creates a new thread, and starts the render cycle of the native layer **AudioEngine**. The application is now ready to output audio!
 
-```
+```java
 void pause()
 ```
 
 Halts the audio rendering thread. This will immediately halt all audio processing and output. Note that if you merely wish to _pause_ your **Sequencer**, use the **SequencerController**, this will result in audio tails (such as echoes) to continue to play for their intended lifetime while new events will not be queued. You should only want to stop the thread when _suspending the application_, _closing the application_ or _changing environment setup_ (e.g. loading a "song" implying removal of instruments, processors and events to make room for new ones).
 
-```
+```java
 void setAudioDriver( Drivers.types audioDriver )
 ```
 
