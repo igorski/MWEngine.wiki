@@ -14,13 +14,25 @@ We differentiate between _recording_ audio (occurs "live" while the engine is ru
 
 ## Configuring the engine to write audio to the device storage:
 
+Note that both the example Activity in this repository as well as the engine configuration are by default set up to record and write audio output. The following is just to outline the process:
+
 Make sure that inside _global.h_ the following definition is uncommented : 
 
-```
+```c++
 #define RECORD_TO_DISK
 ```
 
 As this ensures that MWEngine will compile with all necessary functions to write audio to the devices storage. Also see [Configuration and initialization](https://github.com/igorski/MWEngine/wiki/Configuration-and-initialization)
+
+### Configuring the engine to record audio using the device inputs:
+
+In case you also want to record incoming audio from the Androids microphone / attached input device, make sure that the following definition is uncommented in _global.h_:
+
+```c++
+#define RECORD_DEVICE_INPUT
+```
+
+Also be aware of the [required permissions](https://github.com/igorski/MWEngine/wiki/Configuration-and-initialization) that need to be defined within the applications manifest in order to gain access to the microphone.
 
 ## Recording audio on-the-fly
 
