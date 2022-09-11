@@ -89,7 +89,7 @@ So this becomes a one time setup where all subsequent sessions for the user requ
 
 ```c++
 void AudioEngine::setRecordFullDuplexState( float roundtripLatencyInMs, int maxBuffers, char* outputFile );
-void AudioEngine:: unsetRecordFullDuplexState();
+void AudioEngine::unsetRecordFullDuplexState();
 ```
 
 Given float `roundtripLatencyInMs` describes the calculated latency in milliseconds. This is used to align the input and sequenced audio streams. The remaining arguments are equal in function to the other recording methods.
