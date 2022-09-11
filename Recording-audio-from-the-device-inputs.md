@@ -88,7 +88,7 @@ So this becomes a one time setup where all subsequent sessions for the user requ
 ### Recording full duplex audio in C++
 
 ```c++
-void AudioEngine::setRecordFullDuplexState( float roundtripLatencyInMs, int maxBuffers, char* outputFile )
+void AudioEngine::setRecordFullDuplexState( float roundtripLatencyInMs, int maxBuffers, char* outputFile );
 void AudioEngine:: unsetRecordFullDuplexState();
 ```
 
