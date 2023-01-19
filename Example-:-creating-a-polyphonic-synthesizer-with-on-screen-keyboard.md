@@ -10,7 +10,7 @@ The example assumes your application will be built in Java using the JNI wrapper
 
 We'll create a single SynthInstrument to play back all keyboard notes:
 
-```
+```java
 SynthInstrument instrument = new SynthInstrument();
 // use PWM waveform (see enumeration)
 instrument.getOscillatorProperties( 0 ).setWaveform( 5 );
@@ -29,7 +29,7 @@ We can consider an approach where we create SynthEvents on _noteOn_ and dispose 
 
 #### Approach #1 : creating a pool of 13 notes
 
-```
+```java
 Vector<SynthEvent> notes = new Vector<SynthEvent>();
 static int BASE_OCTAVE = 3;
 static List<String> noteNames = Arrays.asList( "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B" );
@@ -45,7 +45,7 @@ Now you can map the key by index to the event by its index (e.g. "D" key is the 
 
 Let's say you want to restrict the polyphony to a max of four simultaneous voices, you can achieve this like so:
 
-```
+```java
 Vector<SynthEvent> notes = new Vector<SynthEvent>();
 static int MAX_VOICES = 4;
 for ( i = 0; i < MAX_VOICES; ++i ) {
@@ -64,7 +64,7 @@ Regardless of the approach you took when setting up the SynthEvents, we'll assum
 
 Your noteOn handler would then look like this :
 
-```
+```java
 private boolean noteOn( MotionEvent event ) {
     // custom to your view, get the key index corresponding to the event
     int index = getKeyIndexByInteractionEvent( event );
@@ -80,7 +80,7 @@ private boolean noteOn( MotionEvent event ) {
 
 And your noteOff handler:
 
-```
+```java
 private boolean noteOff( MotionEvent event ) {
     // custom to your view, get the key index corresponding to the event
     int index = getKeyIndexByInteractionEvent( event );
@@ -99,7 +99,7 @@ There you go, a basic keyboard.
 
 Maybe it would be nice to get a little more fancy. What if your index finger is playing the first C note but you drag it up to F# ? It would be nice to have a glissando / pitch slide. To do this we must apply a little more logic when handling the noteOn/noteOff events:
 
-```
+```java
 HashMap<Integer, SynthEvent> fingerMap = new HashMap<Integer, SynthEvent>();
 
 private boolean noteOn( MotionEvent event ) {
