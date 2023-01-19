@@ -2,7 +2,9 @@
 
 For all explanations on this page, we'll assume we're working with a sample rate of 44.1 kHz (although note that all examples on this page have been written to take the actual device sample rate into account). In our example we'd like to create a loop consisting of 8 measures in 4/4 time at 100 BPM. For simplicity we are creating a sixteen step sequencer, so a full measure is subdivided into 16 steps. We'll refer to this using constant:
 
-    int MEASURE_SUBDIVISIONS = 16;
+```c++
+int MEASURE_SUBDIVISIONS = 16;
+```
 
 If you desire more precision (such as for working with 64th notes, you can change this number accordingly).
 
@@ -12,8 +14,10 @@ This example also assumes you're familiar with [loading audio content into the S
 
 First up we instruct the sequencer that it should loop through 8 measures, run at a tempo of 100 BPM and we are using 4/4 time.
 
-    _sequencerControllerInstance->setTempo( 100, 4, 4 );
-    _sequencerControllerInstance->updateMeasures( 8, MEASURE_SUBDIVISIONS );
+```c++
+_sequencerControllerInstance->setTempo( 100, 4, 4 );
+_sequencerControllerInstance->updateMeasures( 8, MEASURE_SUBDIVISIONS );
+```
 
 What has happened now is that the engine's Sequencer will adjust its tempo to 100 BPM at the time signature of 4/4 upon the next iteration of the render loop (in case the engine hasn't been running yet, you can use its "setTempoNow"-method instead). The reason for this delayed approach is that it ensures it is possible to change tempo and time signature while running.
 
@@ -23,30 +27,33 @@ The sample start offset of the first note of the second bar would be at position
 
 Java:
 
-    void enqueueSample( SampleEvent sample, int startMeasure, int offset )
-    {
-        final int samplesPerBar = sequencerController.getSamplesPerBar(); // will always match current tempo, time sig at right sample rate
+```java
+void enqueueSample( SampleEvent sample, int startMeasure, int offset )
+{
+    final int samplesPerBar = sequencerController.getSamplesPerBar(); // will always match current tempo, time sig at right sample rate
   
-        int startOffset = samplesPerBar * startMeasure; // is start of given measure
-        startOffset   += ( samplesPerBar / MEASURE_SUBDIVISIONS ) * offset;
+    int startOffset = samplesPerBar * startMeasure; // is start of given measure
+    startOffset   += ( samplesPerBar / MEASURE_SUBDIVISIONS ) * offset;
 
-        sample.setEventStart( startOffset );
-        sample.setEventEnd( startOffset + sample.getSampleLength() );
-    }
+    sample.setEventStart( startOffset );
+    sample.setEventEnd( startOffset + sample.getSampleLength() );
+}
+```
 
 C++:
 
-    void enqueueSample( SampleEvent* sample, int startMeasure, int offset )
-    {
-        int samplesPerBar = AudioEngine::samples_per_bar; // will always match current tempo, time sig at right sample rate
+```c++
+void enqueueSample( SampleEvent* sample, int startMeasure, int offset )
+{
+    int samplesPerBar = AudioEngine::samples_per_bar; // will always match current tempo, time sig at right sample rate
   
-        int startOffset = samplesPerBar * startMeasure; // is start of given measure
-        startOffset   += ( samplesPerBar / MEASURE_SUBDIVISIONS ) * offset;
+    int startOffset = samplesPerBar * startMeasure; // is start of given measure
+    startOffset   += ( samplesPerBar / MEASURE_SUBDIVISIONS ) * offset;
 
-        sample->setEventStart( startOffset );
-        sample->setEventEnd( startOffset + sample->getSampleLength() );
-    }
-
+    sample->setEventStart( startOffset );
+    sample->setEventEnd( startOffset + sample->getSampleLength() );
+}
+```
 
 Where the use case is that you pass in the SampleEvent you'd like to work with (loaded with a valid AudioBuffer sample and with a valid sampleLength-value!), the measure in which the SampleEvent should be played (note that the first measure starts at 0, just think of it as an Array index) and where offset is a bar subdivision relative to MEASURE_SUBDIVISIONS, stating the offset of the note within the given measure (where 0 is the first note). So for a single bar subdivided into 16th notes, the strong beats occur on indices 0, 4, 8 and 12 :
 
@@ -56,7 +63,9 @@ By having set MEASURE_SUBDIVISIONS to be 16 (as mentioned above) valid values fo
 
 So, assuming you wish to queue a SampleEvent to play on the second beat of the third measure, you would invoke the above method like so:
 
-    enqueueSample( sampleEvent, 2, 4 );
+```c++
+enqueueSample( sampleEvent, 2, 4 );
+```
 
 Once more : first argument is the SampleEvent, the two indicates the third measure ( remember to subtract 1 ), the 4 indicates the second beat.
 
@@ -74,14 +83,17 @@ Note all references to samples inside the SampleManager can be shared. For insta
 
 Let's first enqueue all the kick drums:
 
-    enqueueSample( kickEvent1, 0, 0 );  // first measure, first beat
-    enqueueSample( kickEvent2, 0, 4 );  // first measure, second beat
-    enqueueSample( kickEvent3, 0, 8 );  // first measure, third beat
-    enqueueSample( kickEvent3, 0, 12 ); // first measure, fourth beat
-
+```c++
+enqueueSample( kickEvent1, 0, 0 );  // first measure, first beat
+enqueueSample( kickEvent2, 0, 4 );  // first measure, second beat
+enqueueSample( kickEvent3, 0, 8 );  // first measure, third beat
+enqueueSample( kickEvent3, 0, 12 ); // first measure, fourth beat
+```
 and now the snare drums:
 
-    enqueueSample( snareEvent1, 0, 6 );  // first measure, seventh sixteenth note
-    enqueueSample( snareEvent2, 0, 14 ); // first measure, fifteenth sixteenth note
+```c++
+enqueueSample( snareEvent1, 0, 6 );  // first measure, seventh sixteenth note
+enqueueSample( snareEvent2, 0, 14 ); // first measure, fifteenth sixteenth note
+```
 
 Et voila. We now have a sequencer looping through eight measures, playing a simple drum pattern during the first measure ;)
