@@ -28,7 +28,7 @@ Creates a new instance of BaseAudioEvent and instantly associates given _instrum
 ~BaseAudioEvent()
 ```
 
-Will invoke protected property _destroy_() (see below).
+C++ destructor which will invoke `dispose()` (see below, especially for Java/Kotlin only usage).
 
 ### public methods
 
@@ -221,6 +221,12 @@ bool hasBuffer()
 ```
 
 Whether the AudioEvent contains an AudioBuffer. A BaseAudioEvent contains no buffer after construction until manually setting the buffer.
+
+```jave
+void dispose()
+```
+
+When using Java/Kotlin: to be invoked when the event will be removed from the application, meaning: it should stop playing and will not be reused (otherwise, consider using `removeFromSequencer()` and pooling the event). You can break references to this event so it will be garbage collected. This will also dispose of the event buffer if it was managed by the event.
 
 ### protected methods
 
