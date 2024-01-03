@@ -226,7 +226,7 @@ Whether the AudioEvent contains an AudioBuffer. A BaseAudioEvent contains no buf
 void dispose()
 ```
 
-When using Java/Kotlin: to be invoked when the event will be removed from the application, meaning: it should stop playing and will not be reused (otherwise, consider using `removeFromSequencer()` and pooling the event). You can break references to this event so it will be garbage collected. This will also dispose of the event buffer if it was managed by the event.
+When using Java/Kotlin: to be invoked when the event will be removed from the application, meaning: it should stop playing and will not be reused (otherwise, consider using `removeFromSequencer()` and pooling the event). You can break references to this event so it will be garbage collected. This will also dispose of the event buffer if it was managed by the event, note that this does not dispose buffers for `SampleEvents`, see `SampleManager`.
 
 ### protected methods
 
